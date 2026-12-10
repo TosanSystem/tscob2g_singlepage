@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <html
-            lang="en"
+            lang="fa"
             className={cn(
                 "h-full",
                 "antialiased",
@@ -27,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 "font-sans",
                 inter.variable,
             )}
+            dir="rtl"
         >
             <body className="min-h-full flex flex-col">
                 <DirectionProvider direction="rtl">
