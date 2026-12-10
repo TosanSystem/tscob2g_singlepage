@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Inter } from "next/font/google";
 import "./globals.css";
 import { DirectionProvider } from "@/components/ui/direction";
 import { cn } from "@/lib/utils";
+import localFont from "next/font/local";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-
-const geistSans = Geist({
-    variable: "--font-geist-sans",
-    subsets: ["latin"],
+const YekanBakh = localFont({
+    src: "../assets/fonts/YekanBakh/YekanBakhFaNum.woff2",
+    display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -23,9 +21,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             className={cn(
                 "h-full",
                 "antialiased",
-                geistSans.variable,
                 "font-sans",
-                inter.variable,
+                YekanBakh.className,
             )}
             dir="rtl"
         >
