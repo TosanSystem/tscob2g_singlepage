@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Inter } from "next/font/google";
 import "./globals.css";
+import { DirectionProvider } from "@/components/ui/direction";
+import { cn } from "@/lib/utils";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -14,8 +18,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
-        <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
-            <body className="min-h-full flex flex-col">{children}</body>
+        <html
+            lang="en"
+            className={cn(
+                "h-full",
+                "antialiased",
+                geistSans.variable,
+                "font-sans",
+                inter.variable,
+            )}
+        >
+            <body className="min-h-full flex flex-col">
+                <DirectionProvider direction="rtl">
+                    {children}
+                </DirectionProvider>
+            </body>
         </html>
     );
 }
