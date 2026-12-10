@@ -6,12 +6,16 @@ const GiftPage = () => {
             <Card className="w-full">
                 <CardContent>
                     <div className="text-center">
-                        <h1 className="text-2xl font-bold text-foreground">
-                            اندازه جعبه خود را انتخاب کنید
+                        <h1 className="text-2xl font-semibold text-foreground">
+                           1 . اندازه جعبه خود را انتخاب کنید
                         </h1>
                         <p className="text-sm text-muted-foreground">
                             هر جعبه ظرفیت مشخصی دارد
                         </p>
+                    </div>
+
+                    <div className="">
+                        
                     </div>
                 </CardContent>
             </Card>
