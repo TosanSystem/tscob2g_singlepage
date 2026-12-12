@@ -102,8 +102,8 @@
   --popover-foreground: oklch(0.22 0.008 270);
 
   /* Primary — TSCO Crimson */
-  --primary: oklch(0.53 0.22 25);
-  --primary-foreground: oklch(1 0 0);
+  --primary: oklch(0.68 0.23 2);
+--primary-foreground: oklch(1 0 0);
 
   /* Secondary — Neutral Gray */
   --secondary: oklch(0.965 0.002 260);

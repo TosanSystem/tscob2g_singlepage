@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model box_sizes {
+  id            Int             @id @default(autoincrement()) @db.UnsignedInt
+  code          box_sizes_code  @unique(map: "code")
+  name          String          @db.VarChar(100)
+  created_at    DateTime?       @default(now()) @db.Timestamp(0)
+  updated_at    DateTime?       @default(now()) @db.Timestamp(0)
+  gift_requests gift_requests[]
+}
+
+model companies {
+  id                  Int             @id @default(autoincrement()) @db.UnsignedInt
+  company_name        String          @db.VarChar(255)
+  registration_number String?         @unique(map: "registration_number") @db.VarChar(100)
+  created_at          DateTime?       @default(now()) @db.Timestamp(0)
+  gift_requests       gift_requests[]
+
+  @@index([company_name], map: "idx_company_name")
+}
+
+model gift_request_items {
+  id                    Int           @id @default(autoincrement()) @db.UnsignedInt
+  gift_request_id       Int           @db.UnsignedInt
+  product_id            Int           @db.UnsignedInt
+  product_name_snapshot String        @db.VarChar(255)
+  sku_snapshot          String        @db.VarChar(100)
+  quantity              Int           @default(1) @db.UnsignedInt
+  created_at            DateTime?     @default(now()) @db.Timestamp(0)
+  products              products      @relation(fields: [product_id], references: [id], map: "fk_items_product")
+  gift_requests         gift_requests @relation(fields: [gift_request_id], references: [id], map: "fk_items_request")
+
+  @@unique([gift_request_id, product_id], map: "uq_request_product")
+  @@index([product_id], map: "idx_items_product")
+}
+
+model gift_requests {
+  id                                              Int                  @id @default(autoincrement()) @db.UnsignedInt
+  tracking_code                                   String               @unique(map: "tracking_code") @db.VarChar(40)
+  company_id                                      Int                  @db.UnsignedInt
+  box_size_id                                     Int                  @db.UnsignedInt
+  company_name_snapshot                           String               @db.VarChar(255)
+  registration_number_snapshot                    String?              @db.VarChar(100)
+  contact_name                                    String               @db.VarChar(150)
+  contact_job_title                               String?              @db.VarChar(150)
+  contact_phone                                   String               @db.VarChar(30)
+  contact_email                                   String?              @db.VarChar(255)
+  customer_notes                                  String?              @db.Text
+  visitor_requests                                Json?
+  status                                          gift_requests_status @default(AWAITING_CONFIRMATION)
+  assigned_to_user_id                             Int?                 @db.UnsignedInt
+  confirmed_by_user_id                            Int?                 @db.UnsignedInt
+  confirmed_at                                    DateTime?            @db.DateTime(0)
+  delivered_at                                    DateTime?            @db.DateTime(0)
+  submitted_at                                    DateTime?            @default(now()) @db.Timestamp(0)
+  updated_at                                      DateTime?            @default(now()) @db.Timestamp(0)
+  gift_request_items                              gift_request_items[]
+  users_gift_requests_assigned_to_user_idTousers  users?               @relation("gift_requests_assigned_to_user_idTousers", fields: [assigned_to_user_id], references: [id], onDelete: Restrict, map: "fk_requests_assigned_user")
+  box_sizes                                       box_sizes            @relation(fields: [box_size_id], references: [id], map: "fk_requests_box")
+  companies                                       companies            @relation(fields: [company_id], references: [id], map: "fk_requests_company")
+  users_gift_requests_confirmed_by_user_idTousers users?               @relation("gift_requests_confirmed_by_user_idTousers", fields: [confirmed_by_user_id], references: [id], onDelete: Restrict, map: "fk_requests_confirmed_user")
+  request_history                                 request_history[]
+
+  @@index([box_size_id], map: "fk_requests_box")
+  @@index([confirmed_by_user_id], map: "fk_requests_confirmed_user")
+  @@index([assigned_to_user_id], map: "idx_requests_assigned")
+  @@index([company_id], map: "idx_requests_company")
+  @@index([status], map: "idx_requests_status")
+  @@index([submitted_at], map: "idx_requests_submitted")
+}
+
+model product_categories {
+  id          Int        @id @default(autoincrement()) @db.UnsignedInt
+  name        String     @db.VarChar(150)
+  slug        String     @unique(map: "slug") @db.VarChar(160)
+  description String?    @db.Text
+  is_active   Boolean    @default(true)
+  created_at  DateTime?  @default(now()) @db.Timestamp(0)
+  updated_at  DateTime?  @default(now()) @db.Timestamp(0)
+  products    products[]
+}
+
+model products {
+  id                 Int                  @id @default(autoincrement()) @db.UnsignedInt
+  category_id        Int                  @db.UnsignedInt
+  sku                String               @unique(map: "sku") @db.VarChar(100)
+  name               String               @db.VarChar(255)
+  description        String?              @db.Text
+  image_url          String?              @db.VarChar(500)
+  is_active          Boolean              @default(true)
+  created_at         DateTime?            @default(now()) @db.Timestamp(0)
+  updated_at         DateTime?            @default(now()) @db.Timestamp(0)
+  gift_request_items gift_request_items[]
+  product_categories product_categories   @relation(fields: [category_id], references: [id], map: "fk_products_category")
+
+  @@index([is_active], map: "idx_products_active")
+  @@index([category_id], map: "idx_products_category")
+}
+
+model request_history {
+  id              Int           @id @default(autoincrement()) @db.UnsignedInt
+  gift_request_id Int           @db.UnsignedInt
+  description     String?       @db.Text
+  created_at      DateTime?     @default(now()) @db.Timestamp(0)
+  gift_requests   gift_requests @relation(fields: [gift_request_id], references: [id], map: "fk_history_request")
+
+  @@index([gift_request_id], map: "idx_history_request")
+}
+
+model roles {
+  id         Int       @id @default(autoincrement()) @db.UnsignedInt
+  name       String    @unique(map: "name") @db.VarChar(60)
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  users      users[]
+}
+
+model users {
+  id                                                      Int             @id @default(autoincrement()) @db.UnsignedInt
+  first_name                                              String          @db.VarChar(120)
+  last_name                                               String          @db.VarChar(120)
+  username                                                String          @unique(map: "username") @db.VarChar(60)
+  password                                                String          @db.VarChar(255)
+  role_id                                                 Int             @db.UnsignedInt
+  is_active                                               Boolean         @default(true)
+  created_at                                              DateTime?       @default(now()) @db.Timestamp(0)
+  updated_at                                              DateTime?       @default(now()) @db.Timestamp(0)
+  gift_requests_gift_requests_assigned_to_user_idTousers  gift_requests[] @relation("gift_requests_assigned_to_user_idTousers")
+  gift_requests_gift_requests_confirmed_by_user_idTousers gift_requests[] @relation("gift_requests_confirmed_by_user_idTousers")
+  roles                                                   roles           @relation(fields: [role_id], references: [id], map: "fk_users_roles")
+
+  @@index([role_id], map: "idx_users_role")
+}
+
+enum box_sizes_code {
+  S
+  M
+  L
+}
+
+enum gift_requests_status {
+  AWAITING_CONFIRMATION
+  CONFIRMED
+  PREPARING
+  READY_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}

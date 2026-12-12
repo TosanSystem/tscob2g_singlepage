@@ -1,0 +1,118 @@
+"use client";
+
+import Image from "next/image";
+import { Check, Gift } from "lucide-react";
+
+import BoxImage from "@/assets/images/box/gift-box.png";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardFooter,
+    CardHeader,
+    CardTitle,
+} from "@/components/ui/card";
+import { useConfigurationStore } from "@/features/gift-configurator/stores/configuration-store";
+import {
+    getBoxProductLimit,
+    type GiftBox,
+} from "@/features/gift-configurator/types";
+
+export function BoxSelection({ boxes }: { boxes: GiftBox[] }) {
+    const box = useConfigurationStore((state) => state.box);
+    const selectBox = useConfigurationStore((state) => state.selectBox);
+
+    return (
+        <section id="box-size">
+            <Card className="py-6 sm:py-8">
+                <CardHeader className="px-4 pb-2 text-center sm:px-6">
+                    <CardTitle className="text-lg font-bold sm:text-xl">
+                        ۱. اندازه جعبه هدیه خود را انتخاب کنید
+                    </CardTitle>
+
+                    <CardDescription className="text-xs">
+                        برای هر اندازه جعبه، تعداد محصولات مشخص است
+                    </CardDescription>
+                </CardHeader>
+
+                <CardContent className="px-4 sm:px-6">
+                    <div className="grid gap-4 md:grid-cols-3">
+                        {boxes.map((item) => {
+                            const active = box?.id === item.id;
+                            const size = item.code;
+
+                            return (
+                                <Card
+                                    key={item.id}
+                                    className={`relative justify-between py-4 transition ${
+                                        active
+                                            ? "bg-primary/5 ring-2 ring-primary"
+                                            : "hover:ring-primary/50"
+                                    }`}
+                                >
+                                    {size === "M" && (
+                                        <Badge className="absolute left-3 top-3 z-10 text-[10px] font-bold">
+                                            محبوب‌ترین
+                                        </Badge>
+                                    )}
+
+                                    {/* Box image + information */}
+                                    <CardContent className="flex min-w-0 items-center gap-3 pt-2">
+                                        <div className="relative h-16 w-16 shrink-0">
+                                            <Image
+                                                src={BoxImage.src}
+                                                alt={`جعبه ${item.name}`}
+                                                fill
+                                                sizes="64px"
+                                                className="object-contain"
+                                            />
+                                        </div>
+
+                                        <div className="min-w-0">
+                                            <span className="font-mono text-4xl font-black italic leading-none text-foreground">
+                                                {size}
+                                            </span>
+
+                                            <p className="mt-2 text-sm font-semibold">
+                                                {item.name}
+                                            </p>
+
+                                            <Badge
+                                                variant="ghost"
+                                                className="mt-1.5 text-[11px] font-bold text-primary"
+                                            >
+                                                حداکثر{" "}
+                                                {getBoxProductLimit(size)} محصول
+                                            </Badge>
+                                        </div>
+                                    </CardContent>
+
+                                    <CardFooter className="border-0 bg-transparent px-4 pb-4 pt-2">
+                                        <Button
+                                            type="button"
+                                            variant={
+                                                active ? "default" : "outline"
+                                            }
+                                            aria-pressed={active}
+                                            onClick={() => selectBox(item)}
+                                            className="w-full text-xs font-semibold"
+                                        >
+                                            {active ? (
+                                                <Check data-icon="inline-start" />
+                                            ) : (
+                                                <Gift data-icon="inline-start" />
+                                            )}
+                                            انتخاب جعبه {size}
+                                        </Button>
+                                    </CardFooter>
+                                </Card>
+                            );
+                        })}
+                    </div>
+                </CardContent>
+            </Card>
+        </section>
+    );
+}

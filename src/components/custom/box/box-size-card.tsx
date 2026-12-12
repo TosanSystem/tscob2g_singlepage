@@ -1,6 +1,7 @@
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { BoxSizeCardProps } from "@/types/components/box";
+import { BoxSizeCardProps, sizeConfig } from "@/types/components/box";
 import { GiftIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
@@ -10,21 +11,7 @@ type Props = BoxSizeCardProps & {
     onSelect: () => void;
 };
 
-const sizeConfig = {
-    small: {
-        label: "S",
-        text: "کوچک",
-    },
-    medium: {
-        label: "M",
-        text: "متوسط",
-        featured: true,
-    },
-    large: {
-        label: "L",
-        text: "بزرگ",
-    },
-} as const;
+
 
 const BoxSizeCard = ({
     id,
@@ -47,9 +34,7 @@ const BoxSizeCard = ({
             }`}
         >
             {featured == true && (
-                <span className="absolute left-2 top-2  rounded-md bg-red-600 px-3 py-1 text-[10px] font-medium text-white">
-                    محبوب‌ترین
-                </span>
+                <Badge className="absolute left-2 top-2">محبوب‌ترین</Badge>
             )}
 
             <CardContent className="flex flex-1 flex-row items-center gap-2 p-3 sm:gap-3 sm:p-3.5">
