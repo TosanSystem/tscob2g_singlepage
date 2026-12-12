@@ -3,4 +3,5 @@ export type BoxSizeCardProps = {
     size: "small" | "medium" | "large";
     compatibleFor: string;
     imageUrl: string;
+    featured?: boolean;
 };
