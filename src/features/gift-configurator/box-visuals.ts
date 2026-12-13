@@ -1,3 +1,7 @@
+import type { StaticImageData } from "next/image";
+
+import boxBodyImage from "@/assets/images/box/box-body.png";
+import boxLidImage from "@/assets/images/box/box-lid.png";
 import type {
     BoxSizeCode,
     Product,
@@ -5,8 +9,8 @@ import type {
 } from "@/features/gift-configurator/types";
 
 export type BoxVisualConfig = {
-    openImage: string;
-    lidImage: string;
+    openImage: StaticImageData | string;
+    lidImage: StaticImageData | string;
     aspectClass: string;
     maxWidthClass: string;
     innerInsetClass: string;
@@ -15,27 +19,27 @@ export type BoxVisualConfig = {
 
 export const BOX_VISUALS: Record<BoxSizeCode, BoxVisualConfig> = {
     S: {
-        openImage: "/images/boxes/box-s-open.svg",
-        lidImage: "/images/boxes/box-s-lid.svg",
-        aspectClass: "aspect-[3/2]",
-        maxWidthClass: "max-w-[340px]",
-        innerInsetClass: "inset-[13%]",
+        openImage: boxBodyImage,
+        lidImage: boxLidImage,
+        aspectClass: "aspect-[4/3]",
+        maxWidthClass: "max-w-[360px]",
+        innerInsetClass: "inset-x-[17%] inset-y-[16%]",
         gridClass: "grid-cols-2",
     },
     M: {
-        openImage: "/images/boxes/box-m-open.svg",
-        lidImage: "/images/boxes/box-m-lid.svg",
+        openImage: boxBodyImage,
+        lidImage: boxLidImage,
         aspectClass: "aspect-[4/3]",
-        maxWidthClass: "max-w-[440px]",
-        innerInsetClass: "inset-[12%]",
+        maxWidthClass: "max-w-[460px]",
+        innerInsetClass: "inset-x-[17%] inset-y-[16%]",
         gridClass: "grid-cols-3",
     },
     L: {
-        openImage: "/images/boxes/box-l-open.svg",
-        lidImage: "/images/boxes/box-l-lid.svg",
-        aspectClass: "aspect-[16/10]",
-        maxWidthClass: "max-w-[540px]",
-        innerInsetClass: "inset-[11%]",
+        openImage: boxBodyImage,
+        lidImage: boxLidImage,
+        aspectClass: "aspect-[4/3]",
+        maxWidthClass: "max-w-[560px]",
+        innerInsetClass: "inset-x-[17%] inset-y-[16%]",
         gridClass: "grid-cols-3",
     },
 };

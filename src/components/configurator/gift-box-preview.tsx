@@ -64,8 +64,11 @@ export function GiftBoxPreview({
                 src={visual.openImage}
                 alt={`${label} (نمای باز از بالا)`}
                 fill
-                unoptimized={visual.openImage.endsWith(".svg")}
-                sizes={compact ? "300px" : "(max-width: 640px) 90vw, 540px"}
+                unoptimized={
+                    typeof visual.openImage === "string" &&
+                    visual.openImage.endsWith(".svg")
+                }
+                sizes={compact ? "300px" : "(max-width: 640px) 90vw, 560px"}
                 className="select-none object-contain"
                 priority
             />
@@ -140,9 +143,9 @@ export function GiftBoxPreview({
                         key={`empty-slot-${idx}`}
                         data-box-slot="empty"
                         aria-hidden="true"
-                        className="flex h-full w-full max-h-24 items-center justify-center rounded-lg border border-dashed border-border/70 bg-background/35"
+                        className="flex h-full w-full max-h-24 items-center justify-center rounded-lg border border-dashed border-primary-foreground/25 bg-primary-foreground/10"
                     >
-                        <span className="text-[10px] text-muted-foreground/60">
+                        <span className="text-[10px] text-primary-foreground/60">
                             +
                         </span>
                     </div>
@@ -174,8 +177,11 @@ export function GiftBoxPreview({
                     src={visual.lidImage}
                     alt={`${label} (درب بسته)`}
                     fill
-                    unoptimized={visual.lidImage.endsWith(".svg")}
-                    sizes={compact ? "300px" : "(max-width: 640px) 90vw, 540px"}
+                    unoptimized={
+                        typeof visual.lidImage === "string" &&
+                        visual.lidImage.endsWith(".svg")
+                    }
+                    sizes={compact ? "300px" : "(max-width: 640px) 90vw, 560px"}
                     className="select-none object-contain"
                 />
             </div>

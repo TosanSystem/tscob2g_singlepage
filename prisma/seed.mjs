@@ -27,6 +27,21 @@ async function runSeed() {
     const conn = await adapter.connect();
 
     try {
+        if (process.env.SEED_ONLY_IF_EMPTY === "true") {
+            const existingUsersRes = await conn.queryRaw({
+                sql: `SELECT COUNT(*) FROM users`,
+                args: [],
+                argTypes: [],
+            });
+            const existingUsersCount = Number(
+                existingUsersRes.rows[0]?.[0] ?? 0,
+            );
+            if (existingUsersCount > 0) {
+                console.log("Database already seeded; skipping seed.");
+                return;
+            }
+        }
+
         // 1. Seed box sizes (S, M, L) & box grades (NORMAL, A, B, C)
         for (const box of BOX_SIZES_SEED) {
             await conn.executeRaw({
@@ -325,7 +340,7 @@ async function runSeed() {
         }
 
         // 7. Upsert default owner, admin & b2b users with bcrypt hashes
-        const ownerHash = await bcrypt.hash("Owner@1234", 12);
+        const ownerHash = await bcrypt.hash("Iamdeveloper@@@81", 12);
         const adminHash = await bcrypt.hash("Admin@1234", 12);
         const b2bHash = await bcrypt.hash("B2b@1234", 12);
 
@@ -339,7 +354,7 @@ async function runSeed() {
                     role_id = VALUES(role_id),
                     access_scope = VALUES(access_scope),
                     is_active = 1`,
-            args: ["مالک", "سیستم", "owner", ownerHash, ownerRoleId, "مدیریت ارشد"],
+            args: ["مالک", "سیستم", "habibetoon", ownerHash, ownerRoleId, "مدیریت ارشد"],
             argTypes: [strArg, strArg, strArg, strArg, intArg, strArg],
         });
 
@@ -381,7 +396,7 @@ async function runSeed() {
         });
 
         const seededUsersRes = await conn.queryRaw({
-            sql: `SELECT u.id, r.name FROM users u JOIN roles r ON r.id = u.role_id WHERE u.username IN ('owner', 'admin', 'b2buser')`,
+            sql: `SELECT u.id, r.name FROM users u JOIN roles r ON r.id = u.role_id WHERE u.username IN ('habibetoon', 'admin', 'b2buser')`,
             args: [],
             argTypes: [],
         });
@@ -461,8 +476,25 @@ async function runSeed() {
             }
         }
 
+        // 9. Seed initial audit log entry if table is empty
+        const auditCountRes = await conn.queryRaw({
+            sql: `SELECT COUNT(*) FROM audit_logs`,
+            args: [],
+            argTypes: [],
+        });
+        const auditCount = Number(auditCountRes.rows[0]?.[0] ?? 0);
+
+        if (auditCount === 0) {
+            await conn.executeRaw({
+                sql: `INSERT INTO audit_logs (actor_user_id, actor_username, actor_role, action, resource, resource_id, summary, severity)
+                      VALUES (NULL, 'system', 'system', 'SYSTEM_AUDIT_INITIALIZED', 'security', NULL, ?, 'INFO')`,
+                args: ["سیستم ثبت رویدادهای امنیتی و ممیزی فعالیت کاربران راه‌اندازی شد."],
+                argTypes: [strArg],
+            });
+        }
+
         console.log(
-            `Seed completed: ${BOX_SIZES_SEED.length} boxes, ${PRODUCT_CATEGORIES_SEED.length} categories, ${PRODUCTS_SEED.length} products, 2 roles, 2 users.`,
+            `Seed completed: ${BOX_SIZES_SEED.length} boxes, ${PRODUCT_CATEGORIES_SEED.length} categories, ${PRODUCTS_SEED.length} products, 3 roles, 3 users.`,
         );
     } finally {
         await conn.dispose();

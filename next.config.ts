@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+    output: "standalone",
     allowedDevOrigins: ["192.168.24.137"],
     /* config options here */
     images: {

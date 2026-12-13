@@ -11,10 +11,14 @@ import {
 
 export async function setSessionCookie(token: string) {
     const cookieStore = await cookies();
+    const secureCookie =
+        process.env.COOKIE_SECURE !== undefined
+            ? process.env.COOKIE_SECURE === "true"
+            : process.env.NODE_ENV === "production";
 
     cookieStore.set(SESSION_COOKIE_NAME, token, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
+        secure: secureCookie,
         sameSite: "lax",
         path: "/",
         maxAge: SESSION_MAX_AGE_SECONDS,
