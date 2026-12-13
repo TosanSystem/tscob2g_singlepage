@@ -1,13 +1,33 @@
-export const BOX_PRODUCT_LIMITS: Record<string, number> = { S: 3, M: 5, L: 8 };
+import type { BoxGradeCode } from "@/features/gift-configurator/pricing";
+
+export type BoxSizeCode = "S" | "M" | "L";
+
+export const BOX_PRODUCT_LIMITS: Record<BoxSizeCode, number> = {
+    S: 2,
+    M: 3,
+    L: 5,
+};
 
 export function getBoxProductLimit(size: string) {
-    return BOX_PRODUCT_LIMITS[size] ?? 0;
+    if (size === "S" || size === "M" || size === "L") {
+        return BOX_PRODUCT_LIMITS[size];
+    }
+    return 0;
 }
+
+export type BoxGrade = {
+    id: number;
+    box_size_id: number;
+    grade: BoxGradeCode;
+    label: string;
+    price: number;
+};
 
 export type GiftBox = {
     id: number;
-    code: "S" | "M" | "L";
+    code: BoxSizeCode;
     name: string;
+    box_grades: BoxGrade[];
 };
 
 export type Product = {
@@ -16,6 +36,7 @@ export type Product = {
     sku: string;
     name: string;
     description: string | null;
+    price: number;
     image_url: string | null;
     is_active: boolean;
     created_at: string;
@@ -46,19 +67,8 @@ export type ProductCategory = {
 
 export const VISITOR_REQUEST_OPTIONS = [
     {
-        value: "corporate_gifts_price_list",
-        prefix: "الف",
-        label: "دریافت لیست قیمت هدایای سازمانی",
-    },
-    {
-        value: "computer_accessories_price_list",
-        prefix: "ب",
-        label: "دریافت لیست قیمت لوازم جانبی کامپیوتر",
-    },
-    {
-        value: "corporate_catalog",
-        prefix: "ج",
-        label: "دریافت کاتالوگ سازمانی",
+        value: "corporate_catalog_and_price_list",
+        label: "دریافت کاتالوگ سازمانی و قیمت محصولات",
     },
 ] as const;
 
@@ -74,7 +84,6 @@ export type ConfigurationDetails = {
 };
 
 export type SelectedProduct = {
-    productId: string;
-    quantity: number;
+    productId: number;
     customization?: string;
 };

@@ -8,6 +8,13 @@ const SIZE_ORDER = ["S", "M", "L"];
 export async function GET() {
     try {
         const boxes = await prisma.box_sizes.findMany({
+            include: {
+                box_grades: {
+                    orderBy: {
+                        id: "asc",
+                    },
+                },
+            },
             orderBy: {
                 id: "asc",
             },

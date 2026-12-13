@@ -109,9 +109,9 @@
   --secondary: oklch(0.965 0.002 260);
   --secondary-foreground: oklch(0.32 0.008 270);
 
-  /* Accent — Soft Red */
-  --accent: oklch(0.965 0.025 25);
-  --accent-foreground: oklch(0.48 0.19 25);
+  /* Accent — Derived from Primary */
+  --accent: color-mix(in oklch, var(--primary) 10%, var(--background));
+  --accent-foreground: var(--primary);
 
   /* Muted */
   --muted: oklch(0.97 0.002 260);
@@ -135,7 +135,7 @@
   /* Borders and Inputs */
   --border: oklch(0.92 0.004 260);
   --input: oklch(0.92 0.004 260);
-  --ring: oklch(0.53 0.22 25);
+  --ring: var(--primary);
 
   /* Charts */
   --chart-1: oklch(0.53 0.22 25);
@@ -150,12 +150,12 @@
   /* Sidebar */
   --sidebar: oklch(0.985 0.002 260);
   --sidebar-foreground: oklch(0.22 0.008 270);
-  --sidebar-primary: oklch(0.53 0.22 25);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.965 0.025 25);
-  --sidebar-accent-foreground: oklch(0.48 0.19 25);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: color-mix(in oklch, var(--primary) 12%, var(--sidebar));
+  --sidebar-accent-foreground: var(--primary);
   --sidebar-border: oklch(0.92 0.004 260);
-  --sidebar-ring: oklch(0.53 0.22 25);
+  --sidebar-ring: var(--primary);
 }
 
 /* =========================================
@@ -186,8 +186,8 @@
   --secondary-foreground: oklch(0.94 0.003 260);
 
   /* Accent */
-  --accent: oklch(0.29 0.055 25);
-  --accent-foreground: oklch(0.85 0.13 25);
+  --accent: color-mix(in oklch, var(--primary) 10%, var(--background));
+  --accent-foreground: var(--primary);
 
   /* Muted */
   --muted: oklch(0.25 0.008 270);
@@ -211,7 +211,7 @@
   /* Borders and Inputs */
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.62 0.21 25);
+  --ring: var(--primary);
 
   /* Charts */
   --chart-1: oklch(0.62 0.21 25);
@@ -223,12 +223,12 @@
   /* Sidebar */
   --sidebar: oklch(0.19 0.009 270);
   --sidebar-foreground: oklch(0.94 0.003 260);
-  --sidebar-primary: oklch(0.62 0.21 25);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.29 0.055 25);
-  --sidebar-accent-foreground: oklch(0.85 0.13 25);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: color-mix(in oklch, var(--primary) 12%, var(--sidebar));
+  --sidebar-accent-foreground: var(--primary);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.62 0.21 25);
+  --sidebar-ring: var(--primary);
 }
 
 /* =========================================
@@ -252,4 +252,68 @@
   html {
     @apply font-sans;
   }
+}
+
+@keyframes box-item-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(-8px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.06) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-box-item-in {
+  animation: box-item-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes product-fly-x {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(var(--fly-dx), 0, 0);
+  }
+}
+
+@keyframes product-fly-y {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(0, -48px, 0) scale(1.24);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.72, 0.95);
+  }
+  78% {
+    opacity: 1;
+    transform: translate3d(0, calc(var(--fly-dy) + 5px), 0) scale(1.14);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  90% {
+    opacity: 1;
+    transform: translate3d(0, var(--fly-dy), 0) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, var(--fly-dy), 0) scale(1.04);
+  }
+}
+
+.animate-product-fly-x {
+  animation: product-fly-x 760ms cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+  will-change: transform;
+}
+
+.animate-product-fly-y {
+  animation: product-fly-y 760ms forwards;
+  will-change: transform, opacity;
 }

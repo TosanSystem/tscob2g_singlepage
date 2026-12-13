@@ -3,23 +3,26 @@ import { randomUUID } from "node:crypto";
 import { z } from "zod";
 
 import { configurationSchema } from "@/features/gift-configurator/schemas/configuration-schema";
+import { BOX_GRADE_CODES } from "@/features/gift-configurator/pricing";
 import { getBoxProductLimit } from "@/features/gift-configurator/types";
+import { recordAuditLog } from "@/lib/audit/log-activity";
 import { prisma } from "@/lib/prisma";
 
 export const runtime = "nodejs";
 
 const requestSchema = configurationSchema.extend({
     boxId: z.coerce.number().int().positive(),
+    boxGrade: z.enum(BOX_GRADE_CODES).default("NORMAL"),
 
     selections: z
         .array(
             z.object({
                 productId: z.coerce.number().int().positive(),
-                quantity: z.number().int().min(1).max(8),
+                quantity: z.literal(1).default(1),
             }),
         )
         .min(1)
-        .max(8),
+        .max(5),
 });
 
 const SIZE_ORDER = ["S", "M", "L"];
@@ -97,6 +100,9 @@ export async function POST(request: Request) {
         const [box, products] = await Promise.all([
             prisma.box_sizes.findUnique({
                 where: { id: boxId },
+                include: {
+                    box_grades: true,
+                },
             }),
 
             prisma.products.findMany({
@@ -128,6 +134,16 @@ export async function POST(request: Request) {
             );
         }
 
+        const matchedGrade = box.box_grades.find(
+            (g) => g.grade === input.boxGrade,
+        );
+        const boxPriceSnapshot = matchedGrade?.price ?? 0;
+        const productsTotal = products.reduce(
+            (sum, product) => sum + product.price,
+            0,
+        );
+        const totalPriceSnapshot = boxPriceSnapshot + productsTotal;
+
         // 7. Create company and gift request transactionally
         const configuration = await prisma.$transaction(async (tx) => {
             // Find existing company or register a new one
@@ -152,6 +168,9 @@ export async function POST(request: Request) {
 
                     company_id: company.id,
                     box_size_id: box.id,
+                    box_grade: input.boxGrade,
+                    box_price_snapshot: boxPriceSnapshot,
+                    total_price_snapshot: totalPriceSnapshot,
 
                     company_name_snapshot: input.companyName,
                     contact_name: input.contactName,
@@ -170,7 +189,8 @@ export async function POST(request: Request) {
                                 product_id: product.id,
                                 product_name_snapshot: product.name,
                                 sku_snapshot: product.sku,
-                                quantity: selection.quantity,
+                                unit_price_snapshot: product.price,
+                                quantity: 1,
                             };
                         }),
                     },
@@ -182,10 +202,60 @@ export async function POST(request: Request) {
                 },
             });
 
+            const managerRoles = await tx.roles.findMany({
+                where: {
+                    OR: [
+                        { name: "owner" },
+                        {
+                            role_permissions: {
+                                some: {
+                                    permissions: {
+                                        code: "gift_requests:read_all",
+                                    },
+                                },
+                            },
+                        },
+                    ],
+                },
+                select: { id: true },
+            });
+
+            if (managerRoles.length > 0) {
+                await tx.notifications.createMany({
+                    data: managerRoles.map((role) => ({
+                        target_role_id: role.id,
+                        gift_request_id: giftRequest.id,
+                        type: "NEW_REQUEST",
+                        title: "درخواست هدیه جدید ثبت شد",
+                        description: `${input.contactName} از ${input.companyName} درخواست جدید ثبت کرد.`,
+                        link_url: `/admin/requests?q=${giftRequest.tracking_code}`,
+                    })),
+                });
+            }
+
             return giftRequest;
         });
 
         // 8. Return successful response
+        await recordAuditLog({
+            actorUsername: input.contactName,
+            actorRole: "visitor",
+            action: "GIFT_REQUEST_SUBMITTED",
+            resource: "gift_requests",
+            resourceId: configuration.id,
+            summary: `ثبت درخواست هدیه جدید ${configuration.tracking_code} برای شرکت «${input.companyName}»`,
+            details: {
+                trackingCode: configuration.tracking_code,
+                companyName: input.companyName,
+                boxCode: box.code,
+                boxGrade: input.boxGrade,
+                totalPriceSnapshot,
+                itemCount: products.length,
+            },
+            request,
+            severity: "INFO",
+        });
+
         return NextResponse.json({ configuration }, { status: 201 });
     } catch (error) {
         console.error("[POST /api/configurations]", error);

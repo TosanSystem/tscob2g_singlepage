@@ -5,12 +5,10 @@ import {
     Check,
     CircleHelp,
     ImageIcon,
-    Minus,
     Package,
-    Plus,
     Trash2,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import BoxImage from "@/assets/images/box/gift-box.png";
 import { Badge } from "@/components/ui/badge";
@@ -25,7 +23,12 @@ import {
 } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 
+import {
+    calculateBoxPricing,
+    formatToman,
+} from "@/features/gift-configurator/pricing";
 import { useConfigurationStore } from "@/features/gift-configurator/stores/configuration-store";
+import { useFlyAnimationStore } from "@/features/gift-configurator/stores/fly-animation-store";
 
 import {
     getBoxProductLimit,
@@ -43,21 +46,25 @@ export function ProductSelection({
     const [activeCategory, setActiveCategory] = useState<number | null>(
         categories[0]?.id ?? null,
     );
+    const productImageRefs = useRef<Record<number, HTMLDivElement | null>>({});
+    const launchToBox = useFlyAnimationStore((state) => state.launchToBox);
 
     const box = useConfigurationStore((state) => state.box);
+    const grade = useConfigurationStore((state) => state.grade);
     const selected = useConfigurationStore((state) => state.selected);
     const toggleProduct = useConfigurationStore((state) => state.toggleProduct);
     const removeProduct = useConfigurationStore((state) => state.removeProduct);
-    const setQuantity = useConfigurationStore((state) => state.setQuantity);
 
     const selectedProducts = useMemo(
         () => products.filter((product) => selected[product.id]),
         [products, selected],
     );
 
-    const productCount = selectedProducts.reduce(
-        (sum, product) => sum + (selected[product.id]?.quantity ?? 1),
-        0,
+    const productCount = selectedProducts.length;
+
+    const { totalPrice } = useMemo(
+        () => calculateBoxPricing(box, grade, selectedProducts),
+        [box, grade, selectedProducts],
     );
 
     const productLimit = getBoxProductLimit(box?.code ?? "M");
@@ -145,7 +152,14 @@ export function ProductSelection({
                                         }`}
                                     >
                                         <CardContent className="flex flex-col items-center px-3.5">
-                                            <div className="relative flex h-20 w-full items-center justify-center overflow-hidden rounded-lg bg-muted/50 text-foreground">
+                                            <div
+                                                ref={(el) => {
+                                                    productImageRefs.current[
+                                                        product.id
+                                                    ] = el;
+                                                }}
+                                                className="relative flex h-20 w-full items-center justify-center overflow-hidden rounded-lg bg-muted/50 text-foreground"
+                                            >
                                                 {product.image_url ? (
                                                     <Image
                                                         src={product.image_url}
@@ -195,9 +209,26 @@ export function ProductSelection({
                                                 }
                                                 disabled={wouldExceedLimit}
                                                 className="w-full text-xs"
-                                                onClick={() =>
-                                                    toggleProduct(product)
-                                                }
+                                                onClick={() => {
+                                                    if (
+                                                        !active &&
+                                                        !wouldExceedLimit
+                                                    ) {
+                                                        launchToBox({
+                                                            productId:
+                                                                product.id,
+                                                            sourceEl:
+                                                                productImageRefs
+                                                                    .current[
+                                                                    product.id
+                                                                ] ?? null,
+                                                            imageUrl:
+                                                                product.image_url,
+                                                            alt: product.name,
+                                                        });
+                                                    }
+                                                    toggleProduct(product);
+                                                }}
                                             >
                                                 {active ? (
                                                     <>
@@ -277,6 +308,17 @@ export function ProductSelection({
                                             className="mt-2"
                                         />
 
+                                        {selectedProducts.length > 0 && (
+                                            <div className="mt-3 flex items-center justify-between border-t border-border/60 pt-2.5 text-[11px]">
+                                                <span className="text-muted-foreground">
+                                                    جمع کل باکس
+                                                </span>
+                                                <span className="font-bold text-primary tabular-nums">
+                                                    {formatToman(totalPrice)}
+                                                </span>
+                                            </div>
+                                        )}
+
                                         {productCount > productLimit && (
                                             <p className="mt-2 text-[10px] font-medium text-primary">
                                                 تعداد محصولات از حد جعبه بیشتر
@@ -345,89 +387,20 @@ export function ProductSelection({
                                                                     </div>
                                                                 </div>
 
-                                                                <div className="flex shrink-0 items-center gap-1">
-                                                                    <Button
-                                                                        type="button"
-                                                                        variant="outline"
-                                                                        size="icon-xs"
-                                                                        aria-label={`کاهش تعداد ${product.name}`}
-                                                                        disabled={
-                                                                            (selected[
-                                                                                product
-                                                                                    .id
-                                                                            ]
-                                                                                ?.quantity ??
-                                                                                1) <=
-                                                                            1
-                                                                        }
-                                                                        onClick={() =>
-                                                                            setQuantity(
-                                                                                product.id,
-                                                                                Math.max(
-                                                                                    1,
-                                                                                    (selected[
-                                                                                        product
-                                                                                            .id
-                                                                                    ]
-                                                                                        ?.quantity ??
-                                                                                        1) -
-                                                                                        1,
-                                                                                ),
-                                                                            )
-                                                                        }
-                                                                    >
-                                                                        <Minus />
-                                                                    </Button>
-
-                                                                    <span className="min-w-4 text-center text-[10px]">
-                                                                        {selected[
-                                                                            product
-                                                                                .id
-                                                                        ]
-                                                                            ?.quantity ??
-                                                                            1}
-                                                                    </span>
-
-                                                                    <Button
-                                                                        type="button"
-                                                                        variant="outline"
-                                                                        size="icon-xs"
-                                                                        aria-label={`افزایش تعداد ${product.name}`}
-                                                                        disabled={
-                                                                            productCount >=
-                                                                            productLimit
-                                                                        }
-                                                                        onClick={() =>
-                                                                            setQuantity(
-                                                                                product.id,
-                                                                                (selected[
-                                                                                    product
-                                                                                        .id
-                                                                                ]
-                                                                                    ?.quantity ??
-                                                                                    1) +
-                                                                                    1,
-                                                                            )
-                                                                        }
-                                                                    >
-                                                                        <Plus />
-                                                                    </Button>
-
-                                                                    <Button
-                                                                        type="button"
-                                                                        variant="ghost"
-                                                                        size="icon-xs"
-                                                                        aria-label={`حذف ${product.name}`}
-                                                                        onClick={() =>
-                                                                            removeProduct(
-                                                                                product.id,
-                                                                            )
-                                                                        }
-                                                                        className="text-destructive"
-                                                                    >
-                                                                        <Trash2 />
-                                                                    </Button>
-                                                                </div>
+                                                                <Button
+                                                                    type="button"
+                                                                    variant="ghost"
+                                                                    size="icon-xs"
+                                                                    aria-label={`حذف ${product.name}`}
+                                                                    onClick={() =>
+                                                                        removeProduct(
+                                                                            product.id,
+                                                                        )
+                                                                    }
+                                                                    className="shrink-0 text-destructive"
+                                                                >
+                                                                    <Trash2 />
+                                                                </Button>
                                                             </CardContent>
                                                         </Card>
                                                     ),

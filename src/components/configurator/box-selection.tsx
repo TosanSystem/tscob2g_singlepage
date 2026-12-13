@@ -14,6 +14,10 @@ import {
     CardHeader,
     CardTitle,
 } from "@/components/ui/card";
+import {
+    BOX_GRADE_LABELS,
+    SELECTABLE_BOX_GRADES,
+} from "@/features/gift-configurator/pricing";
 import { useConfigurationStore } from "@/features/gift-configurator/stores/configuration-store";
 import {
     getBoxProductLimit,
@@ -86,6 +90,32 @@ export function BoxSelection({ boxes }: { boxes: GiftBox[] }) {
                                                 حداکثر{" "}
                                                 {getBoxProductLimit(size)} محصول
                                             </Badge>
+
+                                            <ul
+                                                aria-label={`گریدهای قابل انتخاب ${item.name}`}
+                                                className="mt-2.5 flex flex-col gap-1.5 text-[11px] text-muted-foreground"
+                                            >
+                                                {SELECTABLE_BOX_GRADES.map(
+                                                    (tier) => (
+                                                        <li
+                                                            key={tier}
+                                                            className="flex items-center gap-1.5 rounded-md bg-muted/50 px-2 py-1 font-medium text-foreground"
+                                                        >
+                                                            <span
+                                                                aria-hidden="true"
+                                                                className="size-1.5 shrink-0 rounded-full bg-primary"
+                                                            />
+                                                            <span>
+                                                                {
+                                                                    BOX_GRADE_LABELS[
+                                                                        tier
+                                                                    ]
+                                                                }
+                                                            </span>
+                                                        </li>
+                                                    ),
+                                                )}
+                                            </ul>
                                         </div>
                                     </CardContent>
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <defs>
+    <linearGradient id="l-lid" x1="0" y1="0" x2="480" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="l-ribbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#BE123C"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="464" height="284" rx="24" fill="url(#l-lid)" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="18" y="18" width="444" height="264" rx="16" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="223" y="8" width="34" height="284" fill="url(#l-ribbon)"/>
+  <rect x="8" y="133" width="464" height="34" fill="url(#l-ribbon)"/>
+  <rect x="223" y="133" width="34" height="34" fill="#9F1239"/>
+  <path d="M240 150 C204 114, 178 126, 200 150 C178 174, 204 186, 240 150 Z" fill="#FB7185" stroke="#9F1239" stroke-width="1.5"/>
+  <path d="M240 150 C276 114, 302 126, 280 150 C302 174, 276 186, 240 150 Z" fill="#FB7185" stroke="#9F1239" stroke-width="1.5"/>
+  <circle cx="240" cy="150" r="13" fill="#E11D48" stroke="#9F1239" stroke-width="1.5"/>
+  <rect x="368" y="236" width="72" height="26" rx="7" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="404" y="254" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="900" fill="#BE123C">TSCO</text>
+</svg>

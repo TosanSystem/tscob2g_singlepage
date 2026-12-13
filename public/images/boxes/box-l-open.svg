@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <defs>
+    <linearGradient id="l-rim" x1="0" y1="0" x2="480" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E5E7EB"/>
+    </linearGradient>
+    <linearGradient id="l-cavity" x1="0" y1="0" x2="0" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <filter id="l-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect x="10" y="10" width="460" height="280" rx="22" fill="url(#l-rim)" stroke="#CBD5E1" stroke-width="2" filter="url(#l-shadow)"/>
+  <rect x="26" y="24" width="428" height="252" rx="14" fill="url(#l-cavity)" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M28 38 L42 24 L438 24 L452 38 L452 48 L438 34 L42 34 L28 48 Z" fill="#0F172A" fill-opacity="0.05"/>
+  <rect x="34" y="32" width="412" height="236" rx="10" fill="#FFFFFF" fill-opacity="0.68" stroke="#E2E8F0" stroke-dasharray="5 5"/>
+</svg>

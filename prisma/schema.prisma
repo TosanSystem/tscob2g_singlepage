@@ -13,7 +13,22 @@ model box_sizes {
   name          String          @db.VarChar(100)
   created_at    DateTime?       @default(now()) @db.Timestamp(0)
   updated_at    DateTime?       @default(now()) @db.Timestamp(0)
+  box_grades    box_grades[]
   gift_requests gift_requests[]
+}
+
+model box_grades {
+  id          Int             @id @default(autoincrement()) @db.UnsignedInt
+  box_size_id Int             @db.UnsignedInt
+  grade       box_grades_code
+  label       String          @db.VarChar(80)
+  price       Int             @default(0) @db.UnsignedInt
+  created_at  DateTime?       @default(now()) @db.Timestamp(0)
+  updated_at  DateTime?       @default(now()) @db.Timestamp(0)
+  box_sizes   box_sizes       @relation(fields: [box_size_id], references: [id], onDelete: Cascade, map: "fk_box_grades_box_size")
+
+  @@unique([box_size_id, grade], map: "uq_box_size_grade")
+  @@index([box_size_id], map: "idx_box_grades_box_size")
 }
 
 model companies {
@@ -22,6 +37,7 @@ model companies {
   registration_number String?         @unique(map: "registration_number") @db.VarChar(100)
   created_at          DateTime?       @default(now()) @db.Timestamp(0)
   gift_requests       gift_requests[]
+  users               users[]
 
   @@index([company_name], map: "idx_company_name")
 }
@@ -32,6 +48,7 @@ model gift_request_items {
   product_id            Int           @db.UnsignedInt
   product_name_snapshot String        @db.VarChar(255)
   sku_snapshot          String        @db.VarChar(100)
+  unit_price_snapshot   Int           @default(0) @db.UnsignedInt
   quantity              Int           @default(1) @db.UnsignedInt
   created_at            DateTime?     @default(now()) @db.Timestamp(0)
   products              products      @relation(fields: [product_id], references: [id], map: "fk_items_product")
@@ -46,6 +63,9 @@ model gift_requests {
   tracking_code                                   String               @unique(map: "tracking_code") @db.VarChar(40)
   company_id                                      Int                  @db.UnsignedInt
   box_size_id                                     Int                  @db.UnsignedInt
+  box_grade                                       box_grades_code      @default(NORMAL)
+  box_price_snapshot                              Int                  @default(0) @db.UnsignedInt
+  total_price_snapshot                            Int                  @default(0) @db.UnsignedInt
   company_name_snapshot                           String               @db.VarChar(255)
   registration_number_snapshot                    String?              @db.VarChar(100)
   contact_name                                    String               @db.VarChar(150)
@@ -66,6 +86,7 @@ model gift_requests {
   box_sizes                                       box_sizes            @relation(fields: [box_size_id], references: [id], map: "fk_requests_box")
   companies                                       companies            @relation(fields: [company_id], references: [id], map: "fk_requests_company")
   users_gift_requests_confirmed_by_user_idTousers users?               @relation("gift_requests_confirmed_by_user_idTousers", fields: [confirmed_by_user_id], references: [id], onDelete: Restrict, map: "fk_requests_confirmed_user")
+  notifications                                   notifications[]
   request_history                                 request_history[]
 
   @@index([box_size_id], map: "fk_requests_box")
@@ -93,6 +114,7 @@ model products {
   sku                String               @unique(map: "sku") @db.VarChar(100)
   name               String               @db.VarChar(255)
   description        String?              @db.Text
+  price              Int                  @default(0) @db.UnsignedInt
   image_url          String?              @db.VarChar(500)
   is_active          Boolean              @default(true)
   created_at         DateTime?            @default(now()) @db.Timestamp(0)
@@ -115,33 +137,177 @@ model request_history {
 }
 
 model roles {
-  id         Int       @id @default(autoincrement()) @db.UnsignedInt
-  name       String    @unique(map: "name") @db.VarChar(60)
-  created_at DateTime? @default(now()) @db.Timestamp(0)
-  users      users[]
+  id                          Int                           @id @default(autoincrement()) @db.UnsignedInt
+  name                        String                        @unique(map: "name") @db.VarChar(60)
+  description                 String?                       @db.VarChar(255)
+  created_at                  DateTime?                     @default(now()) @db.Timestamp(0)
+  notifications               notifications[]
+  role_attribute_permissions  role_attribute_permissions[]
+  role_permissions            role_permissions[]
+  users                       users[]
+}
+
+model role_attribute_permissions {
+  id         Int                @id @default(autoincrement()) @db.UnsignedInt
+  role_id    Int                @db.UnsignedInt
+  resource   String             @db.VarChar(80)
+  attribute  String             @db.VarChar(80)
+  can_read   Boolean            @default(true)
+  can_edit   Boolean            @default(false)
+  scope_rule users_access_scope @default(OWN)
+  created_at DateTime?          @default(now()) @db.Timestamp(0)
+  updated_at DateTime?          @default(now()) @db.Timestamp(0)
+  roles      roles              @relation(fields: [role_id], references: [id], onDelete: Cascade, map: "fk_attr_perm_role")
+
+  @@unique([role_id, resource, attribute], map: "uq_role_resource_attribute")
+  @@index([resource], map: "idx_attr_perm_resource")
+}
+
+model app_settings {
+  id          Int       @id @default(autoincrement()) @db.UnsignedInt
+  key         String    @unique(map: "uq_app_settings_key") @db.VarChar(100)
+  value       String    @db.Text
+  label       String    @db.VarChar(150)
+  description String?   @db.VarChar(300)
+  group_name  String    @default("general") @db.VarChar(60)
+  updated_at  DateTime? @default(now()) @db.Timestamp(0)
+}
+
+model permissions {
+  id               Int                @id @default(autoincrement()) @db.UnsignedInt
+  code             String             @unique(map: "code") @db.VarChar(100)
+  description      String?            @db.VarChar(255)
+  created_at       DateTime?          @default(now()) @db.Timestamp(0)
+  role_permissions role_permissions[]
+}
+
+model role_permissions {
+  role_id       Int         @db.UnsignedInt
+  permission_id Int         @db.UnsignedInt
+  permissions   permissions @relation(fields: [permission_id], references: [id], onDelete: Cascade, map: "fk_rp_permission")
+  roles         roles       @relation(fields: [role_id], references: [id], onDelete: Cascade, map: "fk_rp_role")
+
+  @@id([role_id, permission_id])
+  @@index([permission_id], map: "idx_rp_permission")
 }
 
 model users {
-  id                                                      Int             @id @default(autoincrement()) @db.UnsignedInt
-  first_name                                              String          @db.VarChar(120)
-  last_name                                               String          @db.VarChar(120)
-  username                                                String          @unique(map: "username") @db.VarChar(60)
-  password                                                String          @db.VarChar(255)
-  role_id                                                 Int             @db.UnsignedInt
-  is_active                                               Boolean         @default(true)
-  created_at                                              DateTime?       @default(now()) @db.Timestamp(0)
-  updated_at                                              DateTime?       @default(now()) @db.Timestamp(0)
-  gift_requests_gift_requests_assigned_to_user_idTousers  gift_requests[] @relation("gift_requests_assigned_to_user_idTousers")
-  gift_requests_gift_requests_confirmed_by_user_idTousers gift_requests[] @relation("gift_requests_confirmed_by_user_idTousers")
-  roles                                                   roles           @relation(fields: [role_id], references: [id], map: "fk_users_roles")
+  id                                                      Int                @id @default(autoincrement()) @db.UnsignedInt
+  first_name                                              String             @db.VarChar(120)
+  last_name                                               String             @db.VarChar(120)
+  username                                                String             @unique(map: "username") @db.VarChar(60)
+  password                                                String             @db.VarChar(255)
+  role_id                                                 Int                @db.UnsignedInt
+  company_id                                              Int?               @db.UnsignedInt
+  department                                              String?            @db.VarChar(100)
+  access_scope                                            users_access_scope @default(OWN)
+  is_active                                               Boolean            @default(true)
+  created_at                                              DateTime?          @default(now()) @db.Timestamp(0)
+  updated_at                                              DateTime?          @default(now()) @db.Timestamp(0)
+  gift_requests_gift_requests_assigned_to_user_idTousers  gift_requests[]    @relation("gift_requests_assigned_to_user_idTousers")
+  gift_requests_gift_requests_confirmed_by_user_idTousers gift_requests[]            @relation("gift_requests_confirmed_by_user_idTousers")
+  notifications                                           notifications[]
+  audit_logs                                              audit_logs[]
+  user_attribute_permissions                              user_attribute_permissions[]
+  companies                                               companies?                   @relation(fields: [company_id], references: [id], onDelete: SetNull, map: "fk_users_company")
+  roles                                                   roles                        @relation(fields: [role_id], references: [id], map: "fk_users_roles")
 
+  @@index([company_id], map: "idx_users_company")
   @@index([role_id], map: "idx_users_role")
+}
+
+model user_attribute_permissions {
+  id         Int                @id @default(autoincrement()) @db.UnsignedInt
+  user_id    Int                @db.UnsignedInt
+  resource   String             @db.VarChar(80)
+  attribute  String             @db.VarChar(80)
+  can_read   Boolean            @default(true)
+  can_edit   Boolean            @default(false)
+  scope_rule users_access_scope @default(OWN)
+  created_at DateTime?          @default(now()) @db.Timestamp(0)
+  updated_at DateTime?          @default(now()) @db.Timestamp(0)
+  users      users              @relation(fields: [user_id], references: [id], onDelete: Cascade, map: "fk_user_attr_perm_user")
+
+  @@unique([user_id, resource, attribute], map: "uq_user_resource_attribute")
+  @@index([resource], map: "idx_user_attr_perm_resource")
+}
+
+model notifications {
+  id              Int                @id @default(autoincrement()) @db.UnsignedInt
+  user_id         Int?               @db.UnsignedInt
+  target_role_id  Int?               @db.UnsignedInt
+  gift_request_id Int?               @db.UnsignedInt
+  type            notifications_type @default(INFO)
+  title           String             @db.VarChar(180)
+  description     String             @db.VarChar(500)
+  link_url        String?            @db.VarChar(255)
+  is_read         Boolean            @default(false)
+  created_at      DateTime?          @default(now()) @db.Timestamp(0)
+  gift_requests   gift_requests?     @relation(fields: [gift_request_id], references: [id], onDelete: SetNull, map: "fk_notifications_request")
+  roles           roles?             @relation(fields: [target_role_id], references: [id], onDelete: Cascade, map: "fk_notifications_role")
+  users           users?             @relation(fields: [user_id], references: [id], onDelete: Cascade, map: "fk_notifications_user")
+
+  @@index([created_at], map: "idx_notifications_created")
+  @@index([is_read], map: "idx_notifications_read")
+  @@index([gift_request_id], map: "idx_notifications_request")
+  @@index([target_role_id], map: "idx_notifications_role")
+  @@index([user_id], map: "idx_notifications_user")
+}
+
+enum users_access_scope {
+  ALL
+  COMPANY
+  ASSIGNED
+  OWN
+}
+
+enum notifications_type {
+  NEW_REQUEST
+  STATUS_CHANGE
+  SYSTEM
+  INFO
 }
 
 enum box_sizes_code {
   S
   M
   L
+}
+
+enum box_grades_code {
+  NORMAL
+  A
+  B
+  C
+}
+
+enum audit_logs_severity {
+  INFO
+  WARNING
+  CRITICAL
+}
+
+model audit_logs {
+  id             Int                 @id @default(autoincrement()) @db.UnsignedInt
+  actor_user_id  Int?                @db.UnsignedInt
+  actor_username String              @db.VarChar(80)
+  actor_role     String              @db.VarChar(60)
+  action         String              @db.VarChar(80)
+  resource       String              @db.VarChar(80)
+  resource_id    String?             @db.VarChar(100)
+  summary        String              @db.VarChar(500)
+  details        Json?
+  ip_address     String?             @db.VarChar(64)
+  user_agent     String?             @db.VarChar(300)
+  severity       audit_logs_severity @default(INFO)
+  created_at     DateTime?           @default(now()) @db.Timestamp(0)
+  users          users?              @relation(fields: [actor_user_id], references: [id], onDelete: SetNull, map: "fk_audit_logs_actor_user")
+
+  @@index([actor_user_id], map: "idx_audit_actor_user")
+  @@index([action], map: "idx_audit_action")
+  @@index([resource], map: "idx_audit_resource")
+  @@index([severity], map: "idx_audit_severity")
+  @@index([created_at], map: "idx_audit_created")
 }
 
 enum gift_requests_status {

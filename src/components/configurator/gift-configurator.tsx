@@ -5,10 +5,12 @@ import { useEffect } from "react";
 import { ArrowLeft, PackageCheck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { BoxSelection } from "@/components/configurator/box-selection";
 import { ProductSelection } from "@/components/configurator/product-selection";
 import { ConfigurationReview } from "@/components/configurator/configuration-review";
 import { CustomerForm } from "@/components/configurator/customer-form";
+import { FlyingProductLayer } from "@/components/configurator/flying-product-layer";
 import { useConfigurationStore } from "@/features/gift-configurator/stores/configuration-store";
 import type {
     GiftBox,
@@ -27,11 +29,26 @@ type BoxResponse = { boxes: GiftBox[] };
 
 function LoadingCatalog() {
     return (
-        <Card role="status">
-            <CardContent className="py-10 text-center text-sm text-muted-foreground">
-                در حال بارگذاری محصولات و جعبه‌ها...
-            </CardContent>
-        </Card>
+        <div role="status" className="flex flex-col gap-5">
+            <Card className="py-6 sm:py-8">
+                <CardContent className="grid gap-4 px-6 md:grid-cols-3">
+                    <Skeleton className="h-36 rounded-xl" />
+                    <Skeleton className="h-36 rounded-xl" />
+                    <Skeleton className="h-36 rounded-xl" />
+                </CardContent>
+            </Card>
+            <Card className="py-6 sm:py-8">
+                <CardContent className="grid gap-6 px-6 lg:grid-cols-[185px_minmax(0,1fr)_250px]">
+                    <Skeleton className="h-64 rounded-xl" />
+                    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                        {Array.from({ length: 6 }).map((_, idx) => (
+                            <Skeleton key={idx} className="h-44 rounded-xl" />
+                        ))}
+                    </div>
+                    <Skeleton className="h-72 rounded-xl" />
+                </CardContent>
+            </Card>
+        </div>
     );
 }
 
@@ -54,6 +71,7 @@ export function GiftConfigurator() {
 
     return (
         <div id="gift-top" className="min-h-screen bg-background">
+            <FlyingProductLayer />
             <main className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-3 pb-12 pt-4 sm:gap-6 sm:px-6 sm:pt-6">
                 {loading ? (
                     <LoadingCatalog />
