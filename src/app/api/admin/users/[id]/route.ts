@@ -319,7 +319,21 @@ export async function DELETE(request: Request, { params }: RouteContext) {
             );
         }
 
-        await prisma.users.delete({ where: { id } });
+        await prisma.$transaction(async (tx) => {
+            await tx.gift_requests.updateMany({
+                where: { confirmed_by_user_id: id },
+                data: { confirmed_by_user_id: null },
+            });
+            await tx.gift_requests.updateMany({
+                where: { assigned_to_user_id: id },
+                data: { assigned_to_user_id: null },
+            });
+            await tx.audit_logs.updateMany({
+                where: { actor_user_id: id },
+                data: { actor_user_id: null },
+            });
+            await tx.users.delete({ where: { id } });
+        });
 
         await recordAuditLog({
             actor,

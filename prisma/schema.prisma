@@ -82,10 +82,10 @@ model gift_requests {
   submitted_at                                    DateTime?            @default(now()) @db.Timestamp(0)
   updated_at                                      DateTime?            @default(now()) @db.Timestamp(0)
   gift_request_items                              gift_request_items[]
-  users_gift_requests_assigned_to_user_idTousers  users?               @relation("gift_requests_assigned_to_user_idTousers", fields: [assigned_to_user_id], references: [id], onDelete: Restrict, map: "fk_requests_assigned_user")
+  users_gift_requests_assigned_to_user_idTousers  users?               @relation("gift_requests_assigned_to_user_idTousers", fields: [assigned_to_user_id], references: [id], onDelete: SetNull, map: "fk_requests_assigned_user")
   box_sizes                                       box_sizes            @relation(fields: [box_size_id], references: [id], map: "fk_requests_box")
   companies                                       companies            @relation(fields: [company_id], references: [id], map: "fk_requests_company")
-  users_gift_requests_confirmed_by_user_idTousers users?               @relation("gift_requests_confirmed_by_user_idTousers", fields: [confirmed_by_user_id], references: [id], onDelete: Restrict, map: "fk_requests_confirmed_user")
+  users_gift_requests_confirmed_by_user_idTousers users?               @relation("gift_requests_confirmed_by_user_idTousers", fields: [confirmed_by_user_id], references: [id], onDelete: SetNull, map: "fk_requests_confirmed_user")
   notifications                                   notifications[]
   request_history                                 request_history[]
 
