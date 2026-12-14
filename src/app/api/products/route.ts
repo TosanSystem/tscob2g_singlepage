@@ -23,7 +23,11 @@ export async function GET() {
                 include: {
                     _count: {
                         select: {
-                            products: true,
+                            products: {
+                                where: {
+                                    is_active: true,
+                                },
+                            },
                         },
                     },
                 },

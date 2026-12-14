@@ -243,6 +243,7 @@ async function runSeed() {
             "gift_requests:update",
             "notifications:read",
             "search:use",
+            "catalog:manage",
             "prices:manage",
         ];
 

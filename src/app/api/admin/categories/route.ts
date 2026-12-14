@@ -4,6 +4,7 @@ import { categoryApiCreateSchema } from "@/features/admin/catalog-types";
 import {
     NO_STORE_HEADERS,
     requireCatalogManager,
+    requireCatalogOrPricesManager,
     serializeAdminCategory,
 } from "@/lib/admin/catalog-server";
 import { recordAuditLog } from "@/lib/audit/log-activity";
@@ -12,7 +13,7 @@ import { prisma } from "@/lib/prisma";
 export const runtime = "nodejs";
 
 export async function GET() {
-    const auth = await requireCatalogManager();
+    const auth = await requireCatalogOrPricesManager();
     if ("errorResponse" in auth) return auth.errorResponse;
 
     try {
