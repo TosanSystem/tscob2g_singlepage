@@ -66,6 +66,7 @@ export const AUDIT_ACTION_LABELS: Record<string, string> = {
     GIFT_REQUEST_STATUS_CHANGED: "تغییر وضعیت درخواست",
     GIFT_REQUEST_UPDATED: "ویرایش درخواست هدیه",
     GIFT_REQUEST_DELETED: "حذف درخواست هدیه",
+    GIFT_REQUESTS_EXPORTED: "خروجی اکسل درخواست‌ها",
     PRODUCT_CREATED: "افزودن محصول",
     PRODUCT_UPDATED: "ویرایش محصول",
     PRODUCT_PRICE_UPDATED: "تغییر قیمت محصول",

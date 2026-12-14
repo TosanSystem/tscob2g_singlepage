@@ -6,7 +6,9 @@ import {
     ArrowUpLeft,
     ChevronDown,
     Eye,
+    FileSpreadsheet,
     Filter,
+    Loader2,
     MoreHorizontal,
     Package,
     Pencil,
@@ -116,6 +118,7 @@ export function RequestsTable({
     const [deleteRequest, setDeleteRequest] =
         useState<AdminGiftRequestRow | null>(null);
     const [deleting, setDeleting] = useState(false);
+    const [exporting, setExporting] = useState(false);
 
     useEffect(() => {
         setRows(initialRequests);
@@ -219,6 +222,50 @@ export function RequestsTable({
             setActionError("خطا در ارتباط با سرور.");
         } finally {
             setDeleting(false);
+        }
+    }
+
+    async function handleExportExcel() {
+        setActionError(null);
+        setExporting(true);
+
+        try {
+            const params = new URLSearchParams();
+            if (initialQuery) params.set("q", initialQuery);
+            if (activeStatus) params.set("status", activeStatus);
+            if (activeBoxCode) params.set("box", activeBoxCode);
+            const qs = params.toString();
+
+            const response = await fetch(
+                qs
+                    ? `/api/admin/requests/export?${qs}`
+                    : "/api/admin/requests/export",
+            );
+
+            if (!response.ok) {
+                const body = (await response.json().catch(() => null)) as {
+                    error?: string;
+                } | null;
+                setActionError(
+                    body?.error ?? "تهیه خروجی اکسل درخواست‌ها انجام نشد.",
+                );
+                return;
+            }
+
+            const blob = await response.blob();
+            const url = URL.createObjectURL(blob);
+            const anchor = document.createElement("a");
+            const dateStamp = new Date().toISOString().slice(0, 10);
+            anchor.href = url;
+            anchor.download = `tsco-gift-requests-${dateStamp}.xlsx`;
+            document.body.appendChild(anchor);
+            anchor.click();
+            anchor.remove();
+            URL.revokeObjectURL(url);
+        } catch {
+            setActionError("خطا در دانلود فایل اکسل.");
+        } finally {
+            setExporting(false);
         }
     }
 
@@ -384,6 +431,29 @@ export function RequestsTable({
                                     پاک کردن فیلترها
                                 </Link>
                             )}
+
+                            <Button
+                                type="button"
+                                variant="default"
+                                size="sm"
+                                onClick={handleExportExcel}
+                                disabled={exporting || rows.length === 0}
+                                className="h-9 gap-1.5 text-xs"
+                            >
+                                {exporting ? (
+                                    <Loader2
+                                        size={14}
+                                        className="animate-spin"
+                                    />
+                                ) : (
+                                    <FileSpreadsheet size={14} />
+                                )}
+                                <span>
+                                    {exporting
+                                        ? "در حال آماده‌سازی..."
+                                        : "خروجی اکسل"}
+                                </span>
+                            </Button>
                         </div>
                     </CardContent>
                 </Card>

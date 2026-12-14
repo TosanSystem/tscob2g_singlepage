@@ -102,3 +102,14 @@ export const ACCESS_SCOPE_LABELS: Record<string, string> = {
     ASSIGNED: "ارجاع‌شده به کاربر (ASSIGNED)",
     OWN: "فقط موارد شخصی (OWN)",
 };
+
+const VISITOR_REQUEST_LABELS: Record<string, string> = {
+    corporate_catalog_and_price_list: "دریافت کاتالوگ سازمانی و قیمت محصولات",
+    corporate_gifts_price_list: "دریافت لیست قیمت هدایای سازمانی",
+    computer_accessories_price_list: "دریافت لیست قیمت لوازم جانبی کامپیوتر",
+    corporate_catalog: "دریافت کاتالوگ سازمانی",
+};
+
+export function resolveVisitorRequestLabel(code: string): string {
+    return VISITOR_REQUEST_LABELS[code] ?? code;
+}
