@@ -57,19 +57,32 @@ function createPrismaClient() {
     return new PrismaClient({ adapter });
 }
 
-const hasFreshClient =
-    globalForPrisma.prisma !== undefined &&
-    globalForPrisma.prismaSchemaSignature === SCHEMA_SIGNATURE;
+function getPrismaClient(): PrismaClient {
+    const hasFreshClient =
+        globalForPrisma.prisma !== undefined &&
+        globalForPrisma.prismaSchemaSignature === SCHEMA_SIGNATURE;
 
-if (!hasFreshClient && globalForPrisma.prisma) {
-    void globalForPrisma.prisma.$disconnect();
-}
+    if (hasFreshClient) {
+        return globalForPrisma.prisma!;
+    }
 
-export const prisma = hasFreshClient
-    ? globalForPrisma.prisma!
-    : createPrismaClient();
+    if (globalForPrisma.prisma) {
+        void globalForPrisma.prisma.$disconnect();
+    }
 
-if (process.env.NODE_ENV !== "production") {
-    globalForPrisma.prisma = prisma;
+    const client = createPrismaClient();
+    globalForPrisma.prisma = client;
     globalForPrisma.prismaSchemaSignature = SCHEMA_SIGNATURE;
+    return client;
 }
+
+export const prisma: PrismaClient = new Proxy({} as PrismaClient, {
+    get(_target, prop) {
+        if (prop === "then") {
+            return undefined;
+        }
+        const client = getPrismaClient();
+        const value = Reflect.get(client, prop, client);
+        return typeof value === "function" ? value.bind(client) : value;
+    },
+});

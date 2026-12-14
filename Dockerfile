@@ -25,7 +25,7 @@ FROM deps AS builder
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN DATABASE_URL="mysql://placeholder:placeholder@localhost:3306/tscob2g_singlepage" pnpm db:generate
-RUN pnpm build
+RUN DATABASE_URL="mysql://placeholder:placeholder@localhost:3306/tscob2g_singlepage" pnpm build
 RUN rm -f /app/.next/standalone/.env*
 
 # 4. Minimal production runtime image
