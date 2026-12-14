@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { Prisma } from "@/../generated/prisma/client";
+import { B2B_DEFAULT_EDITABLE_GIFT_ATTRIBUTES } from "@/features/admin/request-types";
 import {
     normalizeAccessScope,
     normalizeUserRole,
@@ -135,7 +136,12 @@ export function canEditAttribute(
         (item) => item.resource === resource && item.attribute === attribute,
     );
     if (match) return match.canEdit;
-    return actor.role === "admin";
+    if (actor.role === "admin") return true;
+    return (
+        actor.role === "b2b" &&
+        resource === "gift_requests" &&
+        B2B_DEFAULT_EDITABLE_GIFT_ATTRIBUTES.has(attribute)
+    );
 }
 
 export function buildGiftRequestScopeWhere(

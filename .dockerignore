@@ -17,4 +17,5 @@ Dockerfile*
 docker-compose*
 README.md
 skills-lock.json
+docker
 *.log

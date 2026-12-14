@@ -93,6 +93,15 @@ export function actorCanReadAttribute(
     return actor.role === "admin";
 }
 
+export const B2B_DEFAULT_EDITABLE_GIFT_ATTRIBUTES: ReadonlySet<string> = new Set([
+    "status",
+    "contact_name",
+    "contact_job_title",
+    "contact_phone",
+    "customer_notes",
+    "visitor_requests",
+]);
+
 export function actorCanEditAttribute(
     actor: AuthActor,
     resource: string,
@@ -103,5 +112,10 @@ export function actorCanEditAttribute(
         (p) => p.resource === resource && p.attribute === attribute,
     );
     if (match) return match.canEdit;
-    return actor.role === "admin";
+    if (actor.role === "admin") return true;
+    return (
+        actor.role === "b2b" &&
+        resource === "gift_requests" &&
+        B2B_DEFAULT_EDITABLE_GIFT_ATTRIBUTES.has(attribute)
+    );
 }

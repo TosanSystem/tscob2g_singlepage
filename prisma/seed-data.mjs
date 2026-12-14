@@ -425,8 +425,8 @@ export const GIFT_REQUEST_ATTRIBUTE_PERMISSIONS_SEED = [
     { role: "admin", attribute: "visitor_requests", canRead: 1, canEdit: 1, scopeRule: "ALL" },
     { role: "admin", attribute: "assigned_to_user_id", canRead: 1, canEdit: 1, scopeRule: "ALL" },
 
-    // B2B: company scope, read most fields, edit only contact/notes/requests
-    { role: "b2b", attribute: "status", canRead: 1, canEdit: 0, scopeRule: "COMPANY" },
+    // B2B: company scope, read most fields, edit status/contact/notes/requests
+    { role: "b2b", attribute: "status", canRead: 1, canEdit: 1, scopeRule: "COMPANY" },
     { role: "b2b", attribute: "contact_name", canRead: 1, canEdit: 1, scopeRule: "COMPANY" },
     { role: "b2b", attribute: "contact_job_title", canRead: 1, canEdit: 1, scopeRule: "COMPANY" },
     { role: "b2b", attribute: "contact_phone", canRead: 1, canEdit: 1, scopeRule: "COMPANY" },

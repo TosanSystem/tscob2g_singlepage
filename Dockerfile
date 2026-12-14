@@ -4,7 +4,8 @@ FROM node:22-alpine AS base
 RUN apk add --no-cache libc6-compat openssl
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable && corepack prepare pnpm@12.28.0 --activate
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+RUN corepack enable && (corepack prepare pnpm@12.28.0 --activate || npm install -g pnpm@12.28.0)
 WORKDIR /app
 
 # 1. Install dependencies (reused by migrator & builder)
@@ -25,6 +26,7 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN DATABASE_URL="mysql://placeholder:placeholder@localhost:3306/tscob2g_singlepage" pnpm db:generate
 RUN pnpm build
+RUN rm -f /app/.next/standalone/.env*
 
 # 4. Minimal production runtime image
 FROM node:22-alpine AS runner

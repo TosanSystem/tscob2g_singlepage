@@ -52,6 +52,7 @@ import {
     formatPersianDate,
     GIFT_REQUEST_ATTRIBUTE_LABELS,
 } from "@/features/admin/constants";
+import { B2B_DEFAULT_EDITABLE_GIFT_ATTRIBUTES } from "@/features/admin/request-types";
 import { ACCESS_SCOPES, type AccessScope } from "@/features/auth/types";
 
 export type AdminUserRow = {
@@ -150,6 +151,7 @@ function buildDraftPermissionsForRole(role?: RoleOption): UserAttrPermDraft[] {
     );
     const defaultScope = getDefaultAccessScopeForRole(role);
 
+    const roleName = role?.name.toLowerCase();
     return ALL_GIFT_ATTR_KEYS.map((attribute) => {
         const existing = roleMap.get(attribute);
         if (existing) return { ...existing };
@@ -157,7 +159,11 @@ function buildDraftPermissionsForRole(role?: RoleOption): UserAttrPermDraft[] {
             resource: "gift_requests",
             attribute,
             can_read: attribute !== "assigned_to_user_id",
-            can_edit: role?.name === "owner" || role?.name === "admin",
+            can_edit:
+                roleName === "owner" ||
+                roleName === "admin" ||
+                (roleName === "b2b" &&
+                    B2B_DEFAULT_EDITABLE_GIFT_ATTRIBUTES.has(attribute)),
             scope_rule: defaultScope,
         };
     });

@@ -14,15 +14,39 @@ import {
 const strArg = { arity: "scalar", scalarType: "string" };
 const intArg = { arity: "scalar", scalarType: "int" };
 
+function resolveMariaDbPoolConfig(connectionLimit) {
+    if (process.env.DATABASE_HOST) {
+        return {
+            host: process.env.DATABASE_HOST,
+            port: Number(process.env.DATABASE_PORT ?? 3306),
+            user: process.env.DATABASE_USER,
+            password: process.env.DATABASE_PASSWORD,
+            database: process.env.DATABASE_NAME,
+            connectionLimit,
+            allowPublicKeyRetrieval: true,
+        };
+    }
+
+    if (process.env.DATABASE_URL) {
+        const url = new URL(process.env.DATABASE_URL);
+        return {
+            host: url.hostname,
+            port: Number(url.port || 3306),
+            user: decodeURIComponent(url.username),
+            password: decodeURIComponent(url.password),
+            database: url.pathname.replace(/^\//, ""),
+            connectionLimit,
+            allowPublicKeyRetrieval: true,
+        };
+    }
+
+    throw new Error(
+        "Database configuration is missing: provide DATABASE_HOST or DATABASE_URL.",
+    );
+}
+
 async function runSeed() {
-    const adapter = new PrismaMariaDb({
-        host: process.env.DATABASE_HOST,
-        port: Number(process.env.DATABASE_PORT ?? 3306),
-        user: process.env.DATABASE_USER,
-        password: process.env.DATABASE_PASSWORD,
-        database: process.env.DATABASE_NAME,
-        connectionLimit: 2,
-    });
+    const adapter = new PrismaMariaDb(resolveMariaDbPoolConfig(2));
 
     const conn = await adapter.connect();
 
@@ -240,7 +264,9 @@ async function runSeed() {
         const b2bPermissions = [
             "dashboard:view",
             "gift_requests:read",
+            "gift_requests:read_all",
             "gift_requests:update",
+            "gift_requests:delete",
             "notifications:read",
             "search:use",
             "catalog:manage",

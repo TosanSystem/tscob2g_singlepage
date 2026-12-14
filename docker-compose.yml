@@ -32,6 +32,7 @@ services:
       start_period: 15s
 
   db-init:
+    image: tscob2g-migrator:latest
     build:
       context: .
       dockerfile: Dockerfile
@@ -41,7 +42,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: mysql://${DATABASE_USER:-tscob2g}:${DATABASE_PASSWORD:-tscob2g_pass}@db:3306/${DATABASE_NAME:-tscob2g_singlepage}
+      DATABASE_URL: mysql://${DATABASE_USER:-tscob2g}:${DATABASE_PASSWORD:-tscob2g_pass}@db:3306/${DATABASE_NAME:-tscob2g_singlepage}?allowPublicKeyRetrieval=true
       DATABASE_HOST: db
       DATABASE_PORT: "3306"
       DATABASE_USER: ${DATABASE_USER:-tscob2g}
@@ -50,6 +51,7 @@ services:
       SEED_ONLY_IF_EMPTY: ${SEED_ONLY_IF_EMPTY:-true}
 
   app:
+    image: tscob2g-app:latest
     build:
       context: .
       dockerfile: Dockerfile
@@ -64,7 +66,7 @@ services:
       - "${APP_PORT:-3000}:3000"
     environment:
       NODE_ENV: production
-      DATABASE_URL: mysql://${DATABASE_USER:-tscob2g}:${DATABASE_PASSWORD:-tscob2g_pass}@db:3306/${DATABASE_NAME:-tscob2g_singlepage}
+      DATABASE_URL: mysql://${DATABASE_USER:-tscob2g}:${DATABASE_PASSWORD:-tscob2g_pass}@db:3306/${DATABASE_NAME:-tscob2g_singlepage}?allowPublicKeyRetrieval=true
       DATABASE_HOST: db
       DATABASE_PORT: "3306"
       DATABASE_USER: ${DATABASE_USER:-tscob2g}
