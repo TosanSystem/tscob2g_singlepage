@@ -1,13 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import {
-    Check,
-    CircleHelp,
-    ImageIcon,
-    Package,
-    Trash2,
-} from "lucide-react";
+import { Check, CircleHelp, ImageIcon, Package, Trash2 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 
 import BoxImage from "@/assets/images/box/gift-box.png";
@@ -97,7 +91,7 @@ export function ProductSelection({
                 </CardHeader>
 
                 <CardContent className="px-4 sm:px-6">
-                    <div className="grid gap-6 lg:grid-cols-[185px_minmax(0,1fr)_250px]">
+                    <div className="grid gap-6 lg:grid-cols-[185px_minmax(0,1fr)_250px] lg:items-start">
                         {/* Categories */}
                         <nav
                             aria-label="دسته‌بندی محصولات"
@@ -134,7 +128,7 @@ export function ProductSelection({
                         </nav>
 
                         {/* Products */}
-                        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                        <div className="grid auto-rows-max grid-cols-1 content-start items-stretch gap-4 self-start sm:grid-cols-2 md:grid-cols-3">
                             {visibleProducts.map((product) => {
                                 const active = Boolean(selected[product.id]);
 
@@ -146,9 +140,7 @@ export function ProductSelection({
                                         key={product.id}
                                         size="sm"
                                         className={`justify-between py-3.5 text-center ${
-                                            active
-                                                ? "ring-2 ring-primary"
-                                                : ""
+                                            active ? "ring-2 ring-primary" : ""
                                         }`}
                                     >
                                         <CardContent className="flex flex-col items-center px-3.5">

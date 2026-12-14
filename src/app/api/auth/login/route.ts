@@ -109,6 +109,9 @@ export async function POST(request: Request) {
             await recordAuditLog({
                 actorUserId: user?.id ?? null,
                 actorUsername: input.username,
+                actorName: user
+                    ? `${user.first_name} ${user.last_name}`.trim()
+                    : null,
                 actorRole: user?.roles?.name ?? "unknown",
                 action: "AUTH_LOGIN_FAILED",
                 resource: "auth",
@@ -137,6 +140,7 @@ export async function POST(request: Request) {
             await recordAuditLog({
                 actorUserId: user.id,
                 actorUsername: user.username,
+                actorName: `${user.first_name} ${user.last_name}`.trim(),
                 actorRole: "unknown",
                 action: "AUTH_LOGIN_FORBIDDEN",
                 resource: "auth",
@@ -162,6 +166,7 @@ export async function POST(request: Request) {
             await recordAuditLog({
                 actorUserId: user.id,
                 actorUsername: user.username,
+                actorName: `${user.first_name} ${user.last_name}`.trim(),
                 actorRole: role,
                 action: "AUTH_LOGIN_FORBIDDEN",
                 resource: "auth",
@@ -193,6 +198,7 @@ export async function POST(request: Request) {
         await recordAuditLog({
             actorUserId: user.id,
             actorUsername: user.username,
+            actorName: `${user.first_name} ${user.last_name}`.trim(),
             actorRole: role,
             action: "AUTH_LOGIN_SUCCESS",
             resource: "auth",

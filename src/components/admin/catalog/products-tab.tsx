@@ -105,6 +105,7 @@ export function ProductsTab({
     onCategoriesSync: Dispatch<SetStateAction<AdminCategoryRow[]>>;
 }) {
     const router = useRouter();
+    const canEditProductDetails = canManageCatalog || canManagePrices;
     const [searchQuery, setSearchQuery] = useState("");
     const [categoryFilterId, setCategoryFilterId] = useState<number | null>(
         null,
@@ -591,7 +592,7 @@ export function ProductsTab({
                                 <TableHead>دسته‌بندی</TableHead>
                                 <TableHead>قیمت (تومان)</TableHead>
                                 <TableHead>وضعیت</TableHead>
-                                {canManageCatalog && (
+                                {canEditProductDetails && (
                                     <TableHead className="text-left">
                                         عملیات
                                     </TableHead>
@@ -769,7 +770,7 @@ export function ProductsTab({
                                                 </Badge>
                                             </TableCell>
 
-                                            {canManageCatalog && (
+                                            {canEditProductDetails && (
                                                 <TableCell className="text-left">
                                                     <div className="flex items-center justify-end gap-1">
                                                         <Button
@@ -830,21 +831,25 @@ export function ProductsTab({
                                                                             : "فعال‌سازی"}
                                                                     </span>
                                                                 </DropdownMenuItem>
-                                                                <DropdownMenuSeparator />
-                                                                <DropdownMenuItem
-                                                                    variant="destructive"
-                                                                    onClick={() =>
-                                                                        setDeleteTarget(
-                                                                            product,
-                                                                        )
-                                                                    }
-                                                                >
-                                                                    <Trash2 />
-                                                                    <span>
-                                                                        حذف
-                                                                        محصول
-                                                                    </span>
-                                                                </DropdownMenuItem>
+                                                                {canManageCatalog && (
+                                                                    <>
+                                                                        <DropdownMenuSeparator />
+                                                                        <DropdownMenuItem
+                                                                            variant="destructive"
+                                                                            onClick={() =>
+                                                                                setDeleteTarget(
+                                                                                    product,
+                                                                                )
+                                                                            }
+                                                                        >
+                                                                            <Trash2 />
+                                                                            <span>
+                                                                                حذف
+                                                                                محصول
+                                                                            </span>
+                                                                        </DropdownMenuItem>
+                                                                    </>
+                                                                )}
                                                             </DropdownMenuContent>
                                                         </DropdownMenu>
                                                     </div>
@@ -856,7 +861,7 @@ export function ProductsTab({
                             ) : (
                                 <TableRow>
                                     <TableCell
-                                        colSpan={canManageCatalog ? 6 : 5}
+                                        colSpan={canEditProductDetails ? 6 : 5}
                                         className="py-12 text-center text-xs text-muted-foreground"
                                     >
                                         محصولی مطابق با جستجوی شما پیدا نشد.

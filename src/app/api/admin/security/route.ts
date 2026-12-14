@@ -45,6 +45,7 @@ export async function GET(request: Request) {
         whereConditions.push({
             OR: [
                 { actor_username: { contains: query } },
+                { actor_name: { contains: query } },
                 { summary: { contains: query } },
                 { action: { contains: query } },
                 { resource_id: { contains: query } },
@@ -81,6 +82,14 @@ export async function GET(request: Request) {
         ] = await Promise.all([
             prisma.audit_logs.findMany({
                 where,
+                include: {
+                    users: {
+                        select: {
+                            first_name: true,
+                            last_name: true,
+                        },
+                    },
+                },
                 orderBy: { created_at: "desc" },
                 skip: (page - 1) * pageSize,
                 take: pageSize,
@@ -98,11 +107,16 @@ export async function GET(request: Request) {
             }),
         ]);
 
-        const serializedLogs: AdminAuditLogRow[] = logs.map((row) => ({
-            id: row.id,
-            actor_user_id: row.actor_user_id,
-            actor_username: row.actor_username,
-            actor_role: row.actor_role,
+        const serializedLogs: AdminAuditLogRow[] = logs.map((row) => {
+            const fallbackName = row.users
+                ? `${row.users.first_name} ${row.users.last_name}`.trim()
+                : null;
+            return {
+                id: row.id,
+                actor_user_id: row.actor_user_id,
+                actor_username: row.actor_username,
+                actor_name: row.actor_name || fallbackName || null,
+                actor_role: row.actor_role,
             action: row.action,
             resource: row.resource,
             resource_id: row.resource_id,
@@ -117,7 +131,8 @@ export async function GET(request: Request) {
             user_agent: row.user_agent,
             severity: row.severity,
             created_at: row.created_at?.toISOString() ?? null,
-        }));
+            };
+        });
 
         const stats: SecurityStats = {
             totalLogs,

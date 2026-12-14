@@ -153,7 +153,7 @@ export function AdminSidebar({
                     const displayLabel =
                         item.href === "/admin/catalog" &&
                         !actorHasPermission(actor, "catalog:manage")
-                            ? "قیمت محصولات و جعبه‌ها"
+                            ? "مشخصات و قیمت محصولات"
                             : item.label;
 
                     return (

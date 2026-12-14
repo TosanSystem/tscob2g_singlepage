@@ -58,22 +58,19 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     const { id } = parsedParams.data;
     const input = parsed.data;
 
-    if (!auth.canManageCatalog) {
-        const nonPriceFields = Object.entries(input).filter(
-            ([key, val]) => val !== undefined && key !== "price",
-        );
-        if (nonPriceFields.length > 0 || input.price === undefined) {
-            return NextResponse.json(
-                { error: "شما فقط مجوز ویرایش قیمت محصول را دارید." },
-                { status: 403, headers: NO_STORE_HEADERS },
-            );
-        }
-    }
-
     try {
         const existing = await prisma.products.findUnique({
             where: { id },
-            select: { id: true, sku: true, name: true, price: true },
+            select: {
+                id: true,
+                sku: true,
+                name: true,
+                category_id: true,
+                price: true,
+                description: true,
+                image_url: true,
+                is_active: true,
+            },
         });
 
         if (!existing) {
@@ -133,25 +130,73 @@ export async function PATCH(request: Request, { params }: RouteContext) {
             },
         });
 
+        const changes: Record<string, { from: unknown; to: unknown }> = {};
+        if (input.name !== undefined && input.name !== existing.name) {
+            changes.name = { from: existing.name, to: updated.name };
+        }
+        if (input.sku !== undefined && input.sku !== existing.sku) {
+            changes.sku = { from: existing.sku, to: updated.sku };
+        }
+        if (
+            input.category_id !== undefined &&
+            input.category_id !== existing.category_id
+        ) {
+            changes.category_id = {
+                from: existing.category_id,
+                to: updated.category_id,
+            };
+        }
+        if (input.price !== undefined && input.price !== existing.price) {
+            changes.price = { from: existing.price, to: updated.price };
+        }
+        if (
+            input.description !== undefined &&
+            (input.description?.trim() || null) !== existing.description
+        ) {
+            changes.description = {
+                from: existing.description,
+                to: updated.description,
+            };
+        }
+        if (
+            input.image_url !== undefined &&
+            (input.image_url?.trim() || null) !== existing.image_url
+        ) {
+            changes.image_url = {
+                from: existing.image_url,
+                to: updated.image_url,
+            };
+        }
+        if (
+            input.is_active !== undefined &&
+            input.is_active !== existing.is_active
+        ) {
+            changes.is_active = {
+                from: existing.is_active,
+                to: updated.is_active,
+            };
+        }
+
+        const changedKeys = Object.keys(changes);
+        const onlyPriceChanged =
+            changedKeys.length === 1 && changedKeys[0] === "price";
+
         await recordAuditLog({
             actor: auth.actor,
-            action:
-                input.price !== undefined && input.price !== existing.price
-                    ? "PRODUCT_PRICE_UPDATED"
-                    : "PRODUCT_UPDATED",
+            action: onlyPriceChanged
+                ? "PRODUCT_PRICE_UPDATED"
+                : "PRODUCT_UPDATED",
             resource: "products",
             resourceId: id,
-            summary:
-                input.price !== undefined && input.price !== existing.price
-                    ? `تغییر قیمت محصول «${updated.name}» از ${existing.price} به ${updated.price} تومان`
-                    : `ویرایش مشخصات محصول «${updated.name}»`,
+            summary: onlyPriceChanged
+                ? `تغییر قیمت محصول «${updated.name}» از ${existing.price} به ${updated.price} تومان`
+                : `ویرایش مشخصات محصول «${updated.name}» (${changedKeys.join(", ") || "بدون تغییر"})`,
             details: {
                 sku: updated.sku,
                 previousPrice: existing.price,
                 newPrice: updated.price,
-                updatedFields: Object.entries(input)
-                    .filter(([, val]) => val !== undefined)
-                    .map(([key]) => key),
+                updatedFields: changedKeys,
+                changes,
             },
             request,
             severity: "INFO",

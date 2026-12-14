@@ -43,12 +43,12 @@ export function CatalogManager({
                     <h1 className="text-xl font-bold text-foreground">
                         {canManageCatalog
                             ? "مدیریت محصولات، قیمت‌ها و جعبه‌ها"
-                            : "مدیریت قیمت محصولات و جعبه‌ها"}
+                            : "مدیریت مشخصات و قیمت محصولات و جعبه‌ها"}
                     </h1>
                     <p className="mt-1 text-xs text-muted-foreground">
                         {canManageCatalog
                             ? "افزودن و ویرایش محصولات (از طریق لینک تصویر URL)، دسته‌بندی‌ها، قیمت‌ها و گریدهای بسته‌بندی جعبه‌ها"
-                            : "مشاهده و به‌روزرسانی قیمت محصولات و گریدهای بسته‌بندی جعبه‌ها (بر حسب تومان)"}
+                            : "مشاهده و ویرایش مشخصات و قیمت محصولات و قیمت گریدهای بسته‌بندی جعبه‌ها (بر حسب تومان)"}
                     </p>
                 </div>
 
@@ -83,7 +83,9 @@ export function CatalogManager({
                     className="gap-1.5 text-xs font-semibold"
                 >
                     <Package size={15} />
-                    {canManageCatalog ? "محصولات و قیمت‌ها" : "قیمت محصولات"}
+                    {canManageCatalog
+                        ? "محصولات و قیمت‌ها"
+                        : "مشخصات و قیمت محصولات"}
                 </Button>
 
                 {canManageCatalog && (

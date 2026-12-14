@@ -291,6 +291,7 @@ model audit_logs {
   id             Int                 @id @default(autoincrement()) @db.UnsignedInt
   actor_user_id  Int?                @db.UnsignedInt
   actor_username String              @db.VarChar(80)
+  actor_name     String?             @db.VarChar(200)
   actor_role     String              @db.VarChar(60)
   action         String              @db.VarChar(80)
   resource       String              @db.VarChar(80)
@@ -304,6 +305,7 @@ model audit_logs {
   users          users?              @relation(fields: [actor_user_id], references: [id], onDelete: SetNull, map: "fk_audit_logs_actor_user")
 
   @@index([actor_user_id], map: "idx_audit_actor_user")
+  @@index([actor_name], map: "idx_audit_actor_name")
   @@index([action], map: "idx_audit_action")
   @@index([resource], map: "idx_audit_resource")
   @@index([severity], map: "idx_audit_severity")

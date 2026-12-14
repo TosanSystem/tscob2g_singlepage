@@ -23,9 +23,13 @@ export function getRequestClientMeta(request?: Request): {
 }
 
 type RecordAuditLogInput = {
-    actor?: Pick<AuthActor, "id" | "username" | "role"> | null;
+    actor?: Pick<
+        AuthActor,
+        "id" | "username" | "firstName" | "lastName" | "role"
+    > | null;
     actorUserId?: number | null;
     actorUsername?: string;
+    actorName?: string | null;
     actorRole?: string;
     action: string;
     resource: string;
@@ -40,6 +44,7 @@ export async function recordAuditLog({
     actor,
     actorUserId,
     actorUsername,
+    actorName,
     actorRole,
     action,
     resource,
@@ -51,6 +56,10 @@ export async function recordAuditLog({
 }: RecordAuditLogInput): Promise<void> {
     try {
         const { ipAddress, userAgent } = getRequestClientMeta(request);
+        const resolvedActorName =
+            (actor
+                ? `${actor.firstName} ${actor.lastName}`.trim()
+                : (actorName ?? "").trim()) || null;
 
         await prisma.audit_logs.create({
             data: {
@@ -60,6 +69,9 @@ export async function recordAuditLog({
                     actorUsername ??
                     "anonymous"
                 ).slice(0, 80),
+                actor_name: resolvedActorName
+                    ? resolvedActorName.slice(0, 200)
+                    : null,
                 actor_role: (actor?.role ?? actorRole ?? "visitor").slice(
                     0,
                     60,

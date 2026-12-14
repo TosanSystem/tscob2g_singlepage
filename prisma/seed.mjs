@@ -197,7 +197,7 @@ async function runSeed() {
             },
             {
                 code: "prices:manage",
-                description: "ویرایش قیمت محصولات و گریدهای جعبه‌ها",
+                description: "ویرایش مشخصات و قیمت محصولات و قیمت گریدهای جعبه‌ها",
             },
             {
                 code: "security:view",

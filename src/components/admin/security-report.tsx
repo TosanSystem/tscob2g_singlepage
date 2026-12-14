@@ -98,6 +98,7 @@ export function SecurityReport({
             if (!needle) return true;
             return (
                 row.actor_username.toLowerCase().includes(needle) ||
+                (row.actor_name ?? "").toLowerCase().includes(needle) ||
                 row.actor_role.toLowerCase().includes(needle) ||
                 row.summary.toLowerCase().includes(needle) ||
                 row.action.toLowerCase().includes(needle) ||
@@ -144,6 +145,7 @@ export function SecurityReport({
         const headers = [
             "شناسه",
             "زمان",
+            "نام و نام خانوادگی",
             "نام کاربری",
             "نقش",
             "عملیات",
@@ -160,6 +162,7 @@ export function SecurityReport({
                 [
                     String(row.id),
                     formatPersianDateTime(row.created_at),
+                    row.actor_name ?? "",
                     row.actor_username,
                     row.actor_role,
                     AUDIT_ACTION_LABELS[row.action] ?? row.action,
@@ -484,18 +487,29 @@ export function SecurityReport({
 
                                             <TableCell>
                                                 <div className="flex flex-col gap-0.5">
-                                                    <span
-                                                        dir="ltr"
-                                                        className="text-right font-mono text-xs font-bold text-foreground"
-                                                    >
-                                                        {row.actor_username}
-                                                    </span>
-                                                    <Badge
-                                                        variant="secondary"
-                                                        className="w-fit text-[9px]"
-                                                    >
-                                                        {row.actor_role}
-                                                    </Badge>
+                                                    {row.actor_name && (
+                                                        <span className="text-xs font-bold text-foreground">
+                                                            {row.actor_name}
+                                                        </span>
+                                                    )}
+                                                    <div className="flex flex-wrap items-center gap-1.5">
+                                                        <span
+                                                            dir="ltr"
+                                                            className={`font-mono text-foreground ${
+                                                                row.actor_name
+                                                                    ? "text-[11px] text-muted-foreground"
+                                                                    : "text-xs font-bold"
+                                                            }`}
+                                                        >
+                                                            @{row.actor_username}
+                                                        </span>
+                                                        <Badge
+                                                            variant="secondary"
+                                                            className="w-fit text-[9px]"
+                                                        >
+                                                            {row.actor_role}
+                                                        </Badge>
+                                                    </div>
                                                 </div>
                                             </TableCell>
 
@@ -676,13 +690,22 @@ export function SecurityReport({
                                 <div className="grid gap-2 sm:grid-cols-2">
                                     <div className="rounded-lg border border-border p-3">
                                         <p className="text-[11px] text-muted-foreground">
-                                            کاربر و نقش
+                                            نام و نام خانوادگی
+                                        </p>
+                                        <p className="mt-1 font-bold text-foreground">
+                                            {selectedLog.actor_name ?? "نامشخص"}
+                                        </p>
+                                    </div>
+
+                                    <div className="rounded-lg border border-border p-3">
+                                        <p className="text-[11px] text-muted-foreground">
+                                            نام کاربری و نقش
                                         </p>
                                         <p
                                             dir="ltr"
                                             className="mt-1 text-right font-mono font-bold text-foreground"
                                         >
-                                            {selectedLog.actor_username} (
+                                            @{selectedLog.actor_username} (
                                             {selectedLog.actor_role})
                                         </p>
                                     </div>

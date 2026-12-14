@@ -6,6 +6,7 @@ export type AdminAuditLogRow = {
     id: number;
     actor_user_id: number | null;
     actor_username: string;
+    actor_name: string | null;
     actor_role: string;
     action: string;
     resource: string;

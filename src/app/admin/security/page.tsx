@@ -29,6 +29,14 @@ export default async function AdminSecurityPage() {
         distinctActors,
     ] = await Promise.all([
         prisma.audit_logs.findMany({
+            include: {
+                users: {
+                    select: {
+                        first_name: true,
+                        last_name: true,
+                    },
+                },
+            },
             orderBy: { created_at: "desc" },
             take: 200,
         }),
@@ -44,11 +52,16 @@ export default async function AdminSecurityPage() {
         }),
     ]);
 
-    const serializedLogs: AdminAuditLogRow[] = logs.map((row) => ({
-        id: row.id,
-        actor_user_id: row.actor_user_id,
-        actor_username: row.actor_username,
-        actor_role: row.actor_role,
+    const serializedLogs: AdminAuditLogRow[] = logs.map((row) => {
+        const fallbackName = row.users
+            ? `${row.users.first_name} ${row.users.last_name}`.trim()
+            : null;
+        return {
+            id: row.id,
+            actor_user_id: row.actor_user_id,
+            actor_username: row.actor_username,
+            actor_name: row.actor_name || fallbackName || null,
+            actor_role: row.actor_role,
         action: row.action,
         resource: row.resource,
         resource_id: row.resource_id,
@@ -63,7 +76,8 @@ export default async function AdminSecurityPage() {
         user_agent: row.user_agent,
         severity: row.severity,
         created_at: row.created_at?.toISOString() ?? null,
-    }));
+        };
+    });
 
     const stats: SecurityStats = {
         totalLogs,

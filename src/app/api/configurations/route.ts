@@ -239,6 +239,7 @@ export async function POST(request: Request) {
         // 8. Return successful response
         await recordAuditLog({
             actorUsername: input.contactName,
+            actorName: input.contactName,
             actorRole: "visitor",
             action: "GIFT_REQUEST_SUBMITTED",
             resource: "gift_requests",
