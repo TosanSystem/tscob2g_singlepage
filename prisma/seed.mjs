@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { existsSync, readFileSync } from "node:fs";
 import bcrypt from "bcryptjs";
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 
@@ -10,38 +11,58 @@ import {
     PRODUCT_CATEGORIES_SEED,
     PRODUCTS_SEED,
 } from "./seed-data.mjs";
+import {
+    ARG_TYPES,
+    coerceParamValue,
+    resolveMariaDbPoolConfig,
+    SNAPSHOT_FILE_URL,
+    SNAPSHOT_TABLES,
+} from "./seed-snapshot-schema.mjs";
 
-const strArg = { arity: "scalar", scalarType: "string" };
-const intArg = { arity: "scalar", scalarType: "int" };
+const strArg = ARG_TYPES.string;
+const intArg = ARG_TYPES.int;
 
-function resolveMariaDbPoolConfig(connectionLimit) {
-    if (process.env.DATABASE_HOST) {
-        return {
-            host: process.env.DATABASE_HOST,
-            port: Number(process.env.DATABASE_PORT ?? 3306),
-            user: process.env.DATABASE_USER,
-            password: process.env.DATABASE_PASSWORD,
-            database: process.env.DATABASE_NAME,
-            connectionLimit,
-            allowPublicKeyRetrieval: true,
-        };
+async function seedFromSnapshot(conn, snapshot) {
+    const summary = [];
+
+    for (const tableDef of SNAPSHOT_TABLES) {
+        const rows = snapshot.tables?.[tableDef.table];
+        if (!Array.isArray(rows) || rows.length === 0) {
+            summary.push(`${tableDef.table}: 0`);
+            continue;
+        }
+
+        const colNamesSql = tableDef.columns
+            .map((col) => `\`${col.name}\``)
+            .join(", ");
+        const placeholdersSql = tableDef.columns.map(() => "?").join(", ");
+        const argTypes = tableDef.columns.map((col) => ARG_TYPES[col.type]);
+
+        let sql;
+        if (tableDef.insertIgnore) {
+            sql = `INSERT IGNORE INTO \`${tableDef.table}\` (${colNamesSql}) VALUES (${placeholdersSql})`;
+        } else {
+            const updateCols = tableDef.columns.filter(
+                (col) => col.name !== "id",
+            );
+            const updateSql = updateCols
+                .map((col) => `\`${col.name}\` = VALUES(\`${col.name}\`)`)
+                .join(", ");
+            sql = `INSERT INTO \`${tableDef.table}\` (${colNamesSql}) VALUES (${placeholdersSql}) ON DUPLICATE KEY UPDATE ${updateSql}`;
+        }
+
+        for (const row of rows) {
+            const args = tableDef.columns.map((col) =>
+                coerceParamValue(row[col.name], col.type),
+            );
+            await conn.executeRaw({ sql, args, argTypes });
+        }
+
+        summary.push(`${tableDef.table}: ${rows.length}`);
     }
 
-    if (process.env.DATABASE_URL) {
-        const url = new URL(process.env.DATABASE_URL);
-        return {
-            host: url.hostname,
-            port: Number(url.port || 3306),
-            user: decodeURIComponent(url.username),
-            password: decodeURIComponent(url.password),
-            database: url.pathname.replace(/^\//, ""),
-            connectionLimit,
-            allowPublicKeyRetrieval: true,
-        };
-    }
-
-    throw new Error(
-        "Database configuration is missing: provide DATABASE_HOST or DATABASE_URL.",
+    console.log(
+        `Seed restored from prisma/seed-snapshot.json (${summary.join(", ")}).`,
     );
 }
 
@@ -64,6 +85,13 @@ async function runSeed() {
                 console.log("Database already seeded; skipping seed.");
                 return;
             }
+        }
+
+        if (existsSync(SNAPSHOT_FILE_URL)) {
+            const snapshotRaw = readFileSync(SNAPSHOT_FILE_URL, "utf8");
+            const snapshot = JSON.parse(snapshotRaw);
+            await seedFromSnapshot(conn, snapshot);
+            return;
         }
 
         // 1. Seed box sizes (S, M, L) & box grades (NORMAL, A, B, C)

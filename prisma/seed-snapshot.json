@@ -1,0 +1,4454 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-15T05:50:58.269Z",
+  "tables": {
+    "box_sizes": [
+      {
+        "id": 1,
+        "code": "S",
+        "name": "جعبه کوچک",
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-13T11:50:08+00:00"
+      },
+      {
+        "id": 2,
+        "code": "M",
+        "name": "جعبه متوسط",
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-13T11:50:08+00:00"
+      },
+      {
+        "id": 3,
+        "code": "L",
+        "name": "جعبه بزرگ",
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-13T11:50:08+00:00"
+      }
+    ],
+    "box_grades": [
+      {
+        "id": 1,
+        "box_size_id": 1,
+        "grade": "NORMAL",
+        "label": "استاندارد",
+        "price": 250000,
+        "created_at": "2026-12-13T15:22:27+00:00",
+        "updated_at": "2026-12-13T15:22:27+00:00"
+      },
+      {
+        "id": 2,
+        "box_size_id": 1,
+        "grade": "C",
+        "label": "درجه C",
+        "price": 400000,
+        "created_at": "2026-12-13T15:22:27+00:00",
+        "updated_at": "2026-12-13T15:22:27+00:00"
+      },
+      {
+        "id": 3,
+        "box_size_id": 1,
+        "grade": "B",
+        "label": "درجه B",
+        "price": 600000,
+        "created_at": "2026-12-13T15:22:27+00:00",
+        "updated_at": "2026-12-13T15:22:27+00:00"
+      },
+      {
+        "id": 4,
+        "box_size_id": 1,
+        "grade": "A",
+        "label": "درجه A",
+        "price": 900000,
+        "created_at": "2026-12-13T15:22:27+00:00",
+        "updated_at": "2026-12-13T15:22:27+00:00"
+      },
+      {
+        "id": 5,
+        "box_size_id": 2,
+        "grade": "NORMAL",
+        "label": "استاندارد",
+        "price": 350000,
+        "created_at": "2026-12-13T15:22:27+00:00",
+        "updated_at": "2026-12-13T15:22:27+00:00"
+      },
+      {
+        "id": 6,
+        "box_size_id": 2,
+        "grade": "C",
+        "label": "درجه C",
+        "price": 550000,
+        "created_at": "2026-12-13T15:22:27+00:00",
+        "updated_at": "2026-12-13T15:22:27+00:00"
+      },
+      {
+        "id": 7,
+        "box_size_id": 2,
+        "grade": "B",
+        "label": "درجه B",
+        "price": 800000,
+        "created_at": "2026-12-13T15:22:27+00:00",
+        "updated_at": "2026-12-13T15:22:27+00:00"
+      },
+      {
+        "id": 8,
+        "box_size_id": 2,
+        "grade": "A",
+        "label": "درجه A",
+        "price": 1200000,
+        "created_at": "2026-12-13T15:22:27+00:00",
+        "updated_at": "2026-12-13T15:22:27+00:00"
+      },
+      {
+        "id": 9,
+        "box_size_id": 3,
+        "grade": "NORMAL",
+        "label": "استاندارد",
+        "price": 500000,
+        "created_at": "2026-12-13T15:22:27+00:00",
+        "updated_at": "2026-12-13T15:22:27+00:00"
+      },
+      {
+        "id": 10,
+        "box_size_id": 3,
+        "grade": "C",
+        "label": "درجه C",
+        "price": 750000,
+        "created_at": "2026-12-13T15:22:27+00:00",
+        "updated_at": "2026-12-13T15:22:27+00:00"
+      },
+      {
+        "id": 11,
+        "box_size_id": 3,
+        "grade": "B",
+        "label": "درجه B",
+        "price": 1100000,
+        "created_at": "2026-12-13T15:22:27+00:00",
+        "updated_at": "2026-12-13T15:22:27+00:00"
+      },
+      {
+        "id": 12,
+        "box_size_id": 3,
+        "grade": "A",
+        "label": "درجه A",
+        "price": 1600000,
+        "created_at": "2026-12-13T15:22:27+00:00",
+        "updated_at": "2026-12-13T15:22:27+00:00"
+      }
+    ],
+    "product_categories": [
+      {
+        "id": 1,
+        "name": "زیبایی و سلامت",
+        "slug": "beauty-health",
+        "description": "مراقبت هوشمند",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-13T11:50:08+00:00"
+      },
+      {
+        "id": 2,
+        "name": "همراه خودرو",
+        "slug": "car-accessories",
+        "description": "آسایش و امنیت در مسیر",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-13T11:50:08+00:00"
+      },
+      {
+        "id": 3,
+        "name": "مدیریتی",
+        "slug": "executive-office",
+        "description": "ترکیب نور، زیبایی و بهره‌وری",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-13T11:50:08+00:00"
+      },
+      {
+        "id": 4,
+        "name": "سبک زندگی هوشمند",
+        "slug": "smart-lifestyle",
+        "description": "راحتی در هر لحظه",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-13T11:50:08+00:00"
+      },
+      {
+        "id": 5,
+        "name": "خوش‌آمدگویی",
+        "slug": "welcome-pack",
+        "description": "حس خوب و احترام",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-13T11:50:08+00:00"
+      },
+      {
+        "id": 6,
+        "name": "دنیای صدا",
+        "slug": "audio-world",
+        "description": "موسیقی همیشه همراه شما",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-13T11:50:08+00:00"
+      },
+      {
+        "id": 7,
+        "name": "پاور بانک",
+        "slug": "power-bank",
+        "description": "قدرت در جیب تو",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-13T11:50:08+00:00"
+      },
+      {
+        "id": 8,
+        "name": "ایرپاد",
+        "slug": "earbuds",
+        "description": "وصل شو به دنیای خودت",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-13T11:50:08+00:00"
+      },
+      {
+        "id": 9,
+        "name": "تولید محتوا",
+        "slug": "content-creation",
+        "description": "راحتی در دنیای دیجیتال",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-13T11:50:08+00:00"
+      }
+    ],
+    "products": [
+      {
+        "id": 1,
+        "category_id": 1,
+        "sku": "33070010001",
+        "name": "TSCO T-LIFE03 ماساژور",
+        "description": "ماساژور شارژی سر تسکو مدل T-Life 03 با سری‌های سیلیکونی نرم، دو حالت سرعت، ضدآب IPX7 و باتری با ۹۰ دقیقه کارکرد و شارژ Type-C.",
+        "price": 12193000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTLIFE03.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T13:27:12+00:00"
+      },
+      {
+        "id": 2,
+        "category_id": 1,
+        "sku": "33070010004",
+        "name": "TSCO T-LIFE21 ماساژور",
+        "description": "ماساژور ضربه‌ای شارژی تسکو مدل T-Life 21 با ۶ سطح قدرت و ۶ سری متنوع، دسته قابل تنظیم و شارژ Type-C.",
+        "price": 8605000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTLIFE21.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T06:31:21+00:00"
+      },
+      {
+        "id": 3,
+        "category_id": 1,
+        "sku": "3408037",
+        "name": "گیفت تسکو اتو مو TSCO TPC-ST01",
+        "description": "اتو موی شارژی قابل حمل با باتری ۴۰۰۰ میلی‌آمپرساعت، صفحات سرامیکی، سه دمای ۱۶۰ تا ۲۰۰ درجه و خاموشی خودکار به همراه کیف و کابل Type-C.",
+        "price": 6190000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTPCST01.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T06:10:13+00:00"
+      },
+      {
+        "id": 4,
+        "category_id": 1,
+        "sku": "TSCO-TOOTHBRUSH-001",
+        "name": "مسواک برقی تسکو",
+        "description": "مسواک برقی با حرکت چرخشی-لرزشی، دارای ۵ حالت شستشو، مناسب لثه‌های حساس و شارژ USB Type-C.",
+        "price": 4000000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTSCO-TOOTHBRUSH-001.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T08:33:56+00:00"
+      },
+      {
+        "id": 5,
+        "category_id": 2,
+        "sku": "3308004",
+        "name": "پمپ باد چندکاره TSCO TCar05",
+        "description": "دستگاه چهارکاره خودرو شامل جامپ‌استارتر، جارو شارژی، پمپ باد دیجیتال با توقف خودکار و چراغ‌قوه LED/SOS.",
+        "price": 15849000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTCAR05.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T06:32:40+00:00"
+      },
+      {
+        "id": 6,
+        "category_id": 2,
+        "sku": "32020060034",
+        "name": "هولدر موبایل تسکو THL1224W",
+        "description": "هولدر اتومبیل مجهز به شارژر وایرلس با قابلیت نصب روی دریچه هوای خودرو.",
+        "price": 3547000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTHL1224W.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T06:32:06+00:00"
+      },
+      {
+        "id": 7,
+        "category_id": 2,
+        "sku": "32020060025",
+        "name": "هولدر موبایل تسکو THL1255W",
+        "description": "هولدر هوشمند اتومبیل با قابلیت باز و بست خودکار و شارژ وایرلس گوشی موبایل.",
+        "price": 4030000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTHL1255W.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T06:10:28+00:00"
+      },
+      {
+        "id": 8,
+        "category_id": 2,
+        "sku": "32020060017",
+        "name": "هولدر موبایل تسکو THL1210",
+        "description": "هولدر اتومبیل تسکو مدل THL1210 با طراحی مستحکم و کاربردی.",
+        "price": 796000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTHL1210.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T06:11:08+00:00"
+      },
+      {
+        "id": 9,
+        "category_id": 2,
+        "sku": "32020060021",
+        "name": "هولدر موبایل تسکو THL1208",
+        "description": "هولدر اتومبیل تسکو مدل THL1208 مناسب استفاده روزمره در خودرو.",
+        "price": 766000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTHL1208.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T05:55:05+00:00"
+      },
+      {
+        "id": 10,
+        "category_id": 2,
+        "sku": "32040020068",
+        "name": "شارژر فندکی TSCO TCG41",
+        "description": "شارژر فندکی ۲ پورت تسکو مدل TCG41.",
+        "price": 823000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTCG41.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T06:11:47+00:00"
+      },
+      {
+        "id": 11,
+        "category_id": 2,
+        "sku": "3408044",
+        "name": "گیفت تسکو جعبه ابزار TSCO TOOL BOX01",
+        "description": "جعبه ابزار کاربردی تسکو دارای چراغ‌قوه داخلی.",
+        "price": 3500000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTSCO-TOOL-BOX01.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T08:17:01+00:00"
+      },
+      {
+        "id": 12,
+        "category_id": 2,
+        "sku": "32040020069",
+        "name": "شارژر فندکی TSCO TCG44",
+        "description": "شارژر فندکی تسکو مدل TCG44.",
+        "price": 1941000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTCG44.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T06:11:29+00:00"
+      },
+      {
+        "id": 13,
+        "category_id": 3,
+        "sku": "32020060033",
+        "name": "هولدر موبایل تسکو THL1223",
+        "description": "هولدر رومیزی با بدنه فولاد کربنی مقاوم، مناسب گوشی و تبلت با قابلیت چرخش ۱۸۰ و ۳۵۰ درجه.",
+        "price": 3238000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTHL1223.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T06:29:39+00:00"
+      },
+      {
+        "id": 14,
+        "category_id": 3,
+        "sku": "31010020131",
+        "name": "ماوس وایرلس تسکو TSCO TM795W",
+        "description": "ماوس وایرلس ۵ کلید با اتصال سیمی، بلوتوث دوگانه و دانگل و دقت ۸۰۰ تا ۱۶۰۰ DPI.",
+        "price": 4682000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTM795W.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T06:12:10+00:00"
+      },
+      {
+        "id": 15,
+        "category_id": 3,
+        "sku": "3408040",
+        "name": "چراغ مطالعه TSCO UL-U20",
+        "description": "چراغ مطالعه رومیزی دارای صفحه نمایش، بازوی تاشو، نورپردازی RGB در پایه و شارژ وایرلس تا ۱۰ وات.",
+        "price": 6447000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FUL-U20.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T06:12:23+00:00"
+      },
+      {
+        "id": 16,
+        "category_id": 4,
+        "sku": "3408022",
+        "name": "گیفت تسکو TSCO TGIFT5414",
+        "description": "مخلوط‌کن شارژی ۵ وات با سرعت ۱۸۰۰۰ دور بر دقیقه، باتری ۷۰۰ میلی‌آمپری، شارژ مغناطیسی و تیغه استیل ضدزنگ.",
+        "price": 7523000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTGIFT5414.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T06:12:59+00:00"
+      },
+      {
+        "id": 17,
+        "category_id": 4,
+        "sku": "34070050030",
+        "name": "اجاق گاز 3 مشعل porodo",
+        "description": "اجاق گاز سه مشعل قابل حمل مدل CS6500 با بدنه استیل و آلومینیوم، قدرت احتراق ۲۶۰۰ وات و جرقه‌زنی الکترونیکی.",
+        "price": 5200000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FCS6500.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T08:12:41+00:00"
+      },
+      {
+        "id": 18,
+        "category_id": 5,
+        "sku": "TSCO-TM840W",
+        "name": "ماوس وایرلس تسکو TSCO TM840W",
+        "description": "ماوس وایرلس تسکو با قابلیت تنظیم سه‌حالته DPI.",
+        "price": 1000000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTM840W.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T06:30:55+00:00"
+      },
+      {
+        "id": 19,
+        "category_id": 5,
+        "sku": "32020080023",
+        "name": "فن تسکو TSCO TFAN15",
+        "description": "پنکه رومیزی جمع‌وجور و کم‌صدا تسکو مدل TFAN15.",
+        "price": 2100000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTFAN15.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T08:13:03+00:00"
+      },
+      {
+        "id": 20,
+        "category_id": 5,
+        "sku": "32020060026",
+        "name": "هولدر موبایل تسکو THL1219",
+        "description": "هولدر رومیزی موبایل تسکو مدل THL1219.",
+        "price": 1259000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTHL1219.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:08+00:00",
+        "updated_at": "2026-12-14T06:30:00+00:00"
+      },
+      {
+        "id": 21,
+        "category_id": 5,
+        "sku": "34070010047",
+        "name": "خودکار B3A",
+        "description": "خودکار لوکس تبلیغاتی مجهز به سری لمسی مخصوص کار با نمایشگرهای موبایل و تبلت.",
+        "price": 150000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FB3A.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:09+00:00",
+        "updated_at": "2026-12-14T08:36:33+00:00"
+      },
+      {
+        "id": 22,
+        "category_id": 6,
+        "sku": "32050010210",
+        "name": "اسپیکر بلوتوث تسکو TGIFT5408",
+        "description": "اسپیکر بلوتوث ۶ وات تسکو مدل TGIFT 23130 / TGIFT5408.",
+        "price": 0,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTGIFT5408.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:09+00:00",
+        "updated_at": "2026-12-14T06:12:41+00:00"
+      },
+      {
+        "id": 23,
+        "category_id": 6,
+        "sku": "32050010119",
+        "name": "اسپیکر بلوتوث تسکو TS.CO-TS2323 TWS",
+        "description": "اسپیکر بلوتوث ۶ وات تسکو با پشتیبانی از فناوری TWS.",
+        "price": 6380000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTS2323.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:09+00:00",
+        "updated_at": "2026-12-14T06:30:34+00:00"
+      },
+      {
+        "id": 24,
+        "category_id": 6,
+        "sku": "32050010144",
+        "name": "اسپیکر بلوتوث با میکروفن تسکو TS.CO-TS23420",
+        "description": "اسپیکر بلوتوث ۲۰ وات تسکو همراه با میکروفون.",
+        "price": 7470000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTS23420.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:09+00:00",
+        "updated_at": "2026-12-14T08:09:06+00:00"
+      },
+      {
+        "id": 25,
+        "category_id": 7,
+        "sku": "32010010167",
+        "name": "پاور بانک تسکو TP1002",
+        "description": "پاور بانک ۱۰۰۰۰ میلی‌آمپرساعت با فست‌شارژ ۲۲.۵ وات و سه کابل متصل Lightning، Type-C و USB.",
+        "price": 3796000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTPD33B.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:09+00:00",
+        "updated_at": "2026-12-14T06:14:55+00:00"
+      },
+      {
+        "id": 26,
+        "category_id": 7,
+        "sku": "32010010166",
+        "name": "پاور بانک تسکو TP1003",
+        "description": "پاور بانک ۱۰۰۰۰ میلی‌آمپرساعت با فست‌شارژ ۲۰ وات، کابل متصل لایتنینگ و کابل جداشونده Type-C به لایتنینگ.",
+        "price": 3239000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTP1003.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:09+00:00",
+        "updated_at": "2026-12-14T06:30:18+00:00"
+      },
+      {
+        "id": 27,
+        "category_id": 7,
+        "sku": "32010010165",
+        "name": "پاور بانک تسکو TP1004",
+        "description": "پاور بانک ۱۰۰۰۰ میلی‌آمپرساعت با فست‌شارژ ۲۲.۵ وات و دو کابل متصل Lightning و Type-C.",
+        "price": 3663000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTP1004.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:09+00:00",
+        "updated_at": "2026-12-14T06:09:21+00:00"
+      },
+      {
+        "id": 28,
+        "category_id": 7,
+        "sku": "32010010164",
+        "name": "پاور بانک تسکو TP1005",
+        "description": "پاور بانک ۱۰۰۰۰ میلی‌آمپرساعت با فست‌شارژ ۲۲.۵ وات و دو کابل متصل Lightning و Type-C.",
+        "price": 3186000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTP1005.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:09+00:00",
+        "updated_at": "2026-12-14T06:13:30+00:00"
+      },
+      {
+        "id": 29,
+        "category_id": 7,
+        "sku": "32010010161",
+        "name": "پاور بانک تسکو TSCO TP1008W",
+        "description": "پاور بانک ۱۰۰۰۰ میلی‌آمپرساعت با فست‌شارژ ۲۲.۵ وات و قابلیت شارژ وایرلس تا ۱۵ وات.",
+        "price": 3341000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTP1008W.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:09+00:00",
+        "updated_at": "2026-12-14T06:09:46+00:00"
+      },
+      {
+        "id": 30,
+        "category_id": 8,
+        "sku": "31100010166",
+        "name": "ایربادز تسکو TH6328 TWS",
+        "description": "ایربادز تسکو مجهز به حذف نویز فعال (ANC) و حذف نویز محیطی (ENC).",
+        "price": 5711000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTH6328.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:09+00:00",
+        "updated_at": "2026-12-14T06:32:24+00:00"
+      },
+      {
+        "id": 31,
+        "category_id": 8,
+        "sku": "31100010144",
+        "name": "ایربادز تسکو TH6363 OWS",
+        "description": "ایربادز تسکو مدل TH6363 با طراحی راحت OWS.",
+        "price": 4310000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTH6363.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:09+00:00",
+        "updated_at": "2026-12-14T08:19:29+00:00"
+      },
+      {
+        "id": 32,
+        "category_id": 8,
+        "sku": "31100010139",
+        "name": "ایربادز تسکو TH6340 TWS",
+        "description": "ایربادز بی‌سیم تسکو مدل TH6340 TWS.",
+        "price": 2514000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTH6340.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:09+00:00",
+        "updated_at": "2026-12-14T08:10:07+00:00"
+      },
+      {
+        "id": 33,
+        "category_id": 8,
+        "sku": "31100010156",
+        "name": "ایربادز تسکو TH6312 TWS",
+        "description": "ایربادز بی‌سیم تسکو مدل TH6312 TWS.",
+        "price": 2854000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTH6312.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:09+00:00",
+        "updated_at": "2026-12-14T08:09:39+00:00"
+      },
+      {
+        "id": 34,
+        "category_id": 8,
+        "sku": "31100010162",
+        "name": "ایربادز تسکو TH6315 TWS",
+        "description": "ایربادز بی‌سیم تسکو مدل TH6315 TWS.",
+        "price": 3087000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2F6315.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:09+00:00",
+        "updated_at": "2026-12-14T08:19:47+00:00"
+      },
+      {
+        "id": 35,
+        "category_id": 9,
+        "sku": "3304008",
+        "name": "میکروفون یقه ای تسکو TMIC5007",
+        "description": "میکروفون یقه‌ای تسکو قابل استفاده برای گوشی‌های دارای درگاه Type-C و لایتنینگ.",
+        "price": 3487000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTMIC5007.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:09+00:00",
+        "updated_at": "2026-12-14T08:21:15+00:00"
+      },
+      {
+        "id": 36,
+        "category_id": 9,
+        "sku": "31010020132",
+        "name": "ماوس وایرلس تسکو TSCO TM780W",
+        "description": "ماوس وایرلس ۴ کلید با اتصال بلوتوث و دانگل و دقت ۸۰۰ تا ۱۶۰۰ DPI.",
+        "price": 2811000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTM780W.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-13T11:50:09+00:00",
+        "updated_at": "2026-12-14T08:22:25+00:00"
+      },
+      {
+        "id": 145,
+        "category_id": 6,
+        "sku": "TSCOTS23420",
+        "name": "پاوربانک تسکو مدل TS23122",
+        "description": "اسپیکر بلوتوث تسکو همراه با میکروفون",
+        "price": 7470000,
+        "image_url": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTS23122.png?versionId=",
+        "is_active": 1,
+        "created_at": "2026-12-14T06:20:39+00:00",
+        "updated_at": "2026-12-14T06:20:39+00:00"
+      }
+    ],
+    "roles": [
+      {
+        "id": 1,
+        "name": "admin",
+        "description": "مدیر سیستم - دسترسی کامل",
+        "created_at": "2026-12-13T11:50:09+00:00"
+      },
+      {
+        "id": 2,
+        "name": "b2b",
+        "description": "همکار سازمانی - دسترسی شرکتی",
+        "created_at": "2026-12-13T11:50:09+00:00"
+      },
+      {
+        "id": 5,
+        "name": "owner",
+        "description": "مالک سیستم - دسترسی کامل به تمام بخش‌ها",
+        "created_at": "2026-12-13T13:05:54+00:00"
+      }
+    ],
+    "permissions": [
+      {
+        "id": 1,
+        "code": "dashboard:view",
+        "description": "مشاهده داشبورد مدیریت",
+        "created_at": "2026-12-13T11:50:09+00:00"
+      },
+      {
+        "id": 2,
+        "code": "gift_requests:read",
+        "description": "مشاهده درخواست‌های هدیه",
+        "created_at": "2026-12-13T11:50:09+00:00"
+      },
+      {
+        "id": 3,
+        "code": "gift_requests:read_all",
+        "description": "مشاهده تمامی درخواست‌ها در سطح کل سیستم",
+        "created_at": "2026-12-13T11:50:09+00:00"
+      },
+      {
+        "id": 4,
+        "code": "gift_requests:update",
+        "description": "تغییر وضعیت و ویرایش درخواست‌ها",
+        "created_at": "2026-12-13T11:50:09+00:00"
+      },
+      {
+        "id": 5,
+        "code": "notifications:read",
+        "description": "مشاهده اعلان‌ها",
+        "created_at": "2026-12-13T11:50:09+00:00"
+      },
+      {
+        "id": 6,
+        "code": "search:use",
+        "description": "استفاده از جستجوی پنل",
+        "created_at": "2026-12-13T11:50:09+00:00"
+      },
+      {
+        "id": 11,
+        "code": "gift_requests:delete",
+        "description": "حذف درخواست‌های هدیه",
+        "created_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 14,
+        "code": "users:manage",
+        "description": "مدیریت کاربران و ساخت حساب B2B",
+        "created_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 15,
+        "code": "settings:manage",
+        "description": "مدیریت تنظیمات سامانه",
+        "created_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 24,
+        "code": "roles:manage",
+        "description": "مدیریت نقش‌ها و بسته‌های دسترسی",
+        "created_at": "2026-12-13T13:05:55+00:00"
+      },
+      {
+        "id": 26,
+        "code": "catalog:manage",
+        "description": "مدیریت محصولات، دسته‌بندی‌ها، قیمت‌ها و جعبه‌ها",
+        "created_at": "2026-12-13T15:43:54+00:00"
+      },
+      {
+        "id": 38,
+        "code": "prices:manage",
+        "description": "ویرایش مشخصات و قیمت محصولات و قیمت گریدهای جعبه‌ها",
+        "created_at": "2026-12-13T16:04:01+00:00"
+      },
+      {
+        "id": 39,
+        "code": "security:view",
+        "description": "مشاهده گزارش امنیت و تاریخچه فعالیت کاربران",
+        "created_at": "2026-12-13T16:04:01+00:00"
+      }
+    ],
+    "role_permissions": [
+      {
+        "role_id": 1,
+        "permission_id": 1
+      },
+      {
+        "role_id": 1,
+        "permission_id": 2
+      },
+      {
+        "role_id": 1,
+        "permission_id": 3
+      },
+      {
+        "role_id": 1,
+        "permission_id": 4
+      },
+      {
+        "role_id": 1,
+        "permission_id": 5
+      },
+      {
+        "role_id": 1,
+        "permission_id": 6
+      },
+      {
+        "role_id": 1,
+        "permission_id": 11
+      },
+      {
+        "role_id": 1,
+        "permission_id": 14
+      },
+      {
+        "role_id": 1,
+        "permission_id": 26
+      },
+      {
+        "role_id": 1,
+        "permission_id": 38
+      },
+      {
+        "role_id": 1,
+        "permission_id": 39
+      },
+      {
+        "role_id": 2,
+        "permission_id": 1
+      },
+      {
+        "role_id": 2,
+        "permission_id": 2
+      },
+      {
+        "role_id": 2,
+        "permission_id": 3
+      },
+      {
+        "role_id": 2,
+        "permission_id": 4
+      },
+      {
+        "role_id": 2,
+        "permission_id": 5
+      },
+      {
+        "role_id": 2,
+        "permission_id": 6
+      },
+      {
+        "role_id": 2,
+        "permission_id": 11
+      },
+      {
+        "role_id": 2,
+        "permission_id": 26
+      },
+      {
+        "role_id": 2,
+        "permission_id": 38
+      },
+      {
+        "role_id": 5,
+        "permission_id": 1
+      },
+      {
+        "role_id": 5,
+        "permission_id": 2
+      },
+      {
+        "role_id": 5,
+        "permission_id": 3
+      },
+      {
+        "role_id": 5,
+        "permission_id": 4
+      },
+      {
+        "role_id": 5,
+        "permission_id": 5
+      },
+      {
+        "role_id": 5,
+        "permission_id": 6
+      },
+      {
+        "role_id": 5,
+        "permission_id": 11
+      },
+      {
+        "role_id": 5,
+        "permission_id": 14
+      },
+      {
+        "role_id": 5,
+        "permission_id": 15
+      },
+      {
+        "role_id": 5,
+        "permission_id": 24
+      },
+      {
+        "role_id": 5,
+        "permission_id": 26
+      },
+      {
+        "role_id": 5,
+        "permission_id": 38
+      },
+      {
+        "role_id": 5,
+        "permission_id": 39
+      }
+    ],
+    "role_attribute_permissions": [
+      {
+        "id": 1,
+        "role_id": 1,
+        "resource": "gift_requests",
+        "attribute": "status",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 2,
+        "role_id": 1,
+        "resource": "gift_requests",
+        "attribute": "contact_name",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 3,
+        "role_id": 1,
+        "resource": "gift_requests",
+        "attribute": "contact_job_title",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 4,
+        "role_id": 1,
+        "resource": "gift_requests",
+        "attribute": "contact_phone",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 5,
+        "role_id": 1,
+        "resource": "gift_requests",
+        "attribute": "company_name_snapshot",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 6,
+        "role_id": 1,
+        "resource": "gift_requests",
+        "attribute": "box_size_id",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 7,
+        "role_id": 1,
+        "resource": "gift_requests",
+        "attribute": "customer_notes",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 8,
+        "role_id": 1,
+        "resource": "gift_requests",
+        "attribute": "visitor_requests",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 9,
+        "role_id": 1,
+        "resource": "gift_requests",
+        "attribute": "assigned_to_user_id",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 10,
+        "role_id": 2,
+        "resource": "gift_requests",
+        "attribute": "status",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 11,
+        "role_id": 2,
+        "resource": "gift_requests",
+        "attribute": "contact_name",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 12,
+        "role_id": 2,
+        "resource": "gift_requests",
+        "attribute": "contact_job_title",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 13,
+        "role_id": 2,
+        "resource": "gift_requests",
+        "attribute": "contact_phone",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 14,
+        "role_id": 2,
+        "resource": "gift_requests",
+        "attribute": "company_name_snapshot",
+        "can_read": 1,
+        "can_edit": 0,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 15,
+        "role_id": 2,
+        "resource": "gift_requests",
+        "attribute": "box_size_id",
+        "can_read": 1,
+        "can_edit": 0,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 16,
+        "role_id": 2,
+        "resource": "gift_requests",
+        "attribute": "customer_notes",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 17,
+        "role_id": 2,
+        "resource": "gift_requests",
+        "attribute": "visitor_requests",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 18,
+        "role_id": 2,
+        "resource": "gift_requests",
+        "attribute": "assigned_to_user_id",
+        "can_read": 0,
+        "can_edit": 0,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-13T12:18:54+00:00",
+        "updated_at": "2026-12-13T12:18:54+00:00"
+      },
+      {
+        "id": 19,
+        "role_id": 5,
+        "resource": "gift_requests",
+        "attribute": "status",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T13:05:55+00:00"
+      },
+      {
+        "id": 20,
+        "role_id": 5,
+        "resource": "gift_requests",
+        "attribute": "contact_name",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T13:05:55+00:00"
+      },
+      {
+        "id": 21,
+        "role_id": 5,
+        "resource": "gift_requests",
+        "attribute": "contact_job_title",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T13:05:55+00:00"
+      },
+      {
+        "id": 22,
+        "role_id": 5,
+        "resource": "gift_requests",
+        "attribute": "contact_phone",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T13:05:55+00:00"
+      },
+      {
+        "id": 23,
+        "role_id": 5,
+        "resource": "gift_requests",
+        "attribute": "company_name_snapshot",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T13:05:55+00:00"
+      },
+      {
+        "id": 24,
+        "role_id": 5,
+        "resource": "gift_requests",
+        "attribute": "box_size_id",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T13:05:55+00:00"
+      },
+      {
+        "id": 25,
+        "role_id": 5,
+        "resource": "gift_requests",
+        "attribute": "customer_notes",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T13:05:55+00:00"
+      },
+      {
+        "id": 26,
+        "role_id": 5,
+        "resource": "gift_requests",
+        "attribute": "visitor_requests",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T13:05:55+00:00"
+      },
+      {
+        "id": 27,
+        "role_id": 5,
+        "resource": "gift_requests",
+        "attribute": "assigned_to_user_id",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T13:05:55+00:00"
+      }
+    ],
+    "app_settings": [
+      {
+        "id": 1,
+        "key": "site_title",
+        "value": "سامانه هدایای سازمانی تسکو (TSCO)",
+        "label": "عنوان وب‌اپلیکیشن",
+        "description": "عنوان نمایشی سامانه در صفحات مدیریت و عمومی",
+        "group_name": "general",
+        "updated_at": "2026-12-13T09:25:53+00:00"
+      },
+      {
+        "id": 2,
+        "key": "support_phone",
+        "value": "021-88990011",
+        "label": "شماره تماس پشتیبانی",
+        "description": "شماره تماس تیم پشتیبانی هدایای سازمانی",
+        "group_name": "contact",
+        "updated_at": "2026-12-13T09:25:53+00:00"
+      },
+      {
+        "id": 3,
+        "key": "support_email",
+        "value": "b2b@tsco.ir",
+        "label": "ایمیل پشتیبانی B2B",
+        "description": "آدرس ایمیل رسمی جهت مکاتبات سازمانی",
+        "group_name": "contact",
+        "updated_at": "2026-12-13T09:25:53+00:00"
+      },
+      {
+        "id": 4,
+        "key": "gift_submissions_enabled",
+        "value": "true",
+        "label": "فعال‌سازی ثبت درخواست جدید",
+        "description": "امکان ثبت درخواست هدیه جدید از صفحه پیکربندی (/gift)",
+        "group_name": "configurator",
+        "updated_at": "2026-12-13T09:25:53+00:00"
+      },
+      {
+        "id": 5,
+        "key": "default_box_size",
+        "value": "M",
+        "label": "اندازه جعبه پیش‌فرض",
+        "description": "سایز جعبه پیش‌فرض هنگام باز کردن صفحه انتخاب هدیه (S / M / L)",
+        "group_name": "configurator",
+        "updated_at": "2026-12-13T09:25:53+00:00"
+      },
+      {
+        "id": 6,
+        "key": "confirmation_redirect_seconds",
+        "value": "10",
+        "label": "زمان شمارش معکوس تاییدیه (ثانیه)",
+        "description": "مدت زمان نمایش کد پیگیری قبل از بازگشت خودکار به صفحه اصلی",
+        "group_name": "configurator",
+        "updated_at": "2026-12-13T09:25:53+00:00"
+      },
+      {
+        "id": 7,
+        "key": "maintenance_notice",
+        "value": "",
+        "label": "پیام اطلاع‌رسانی عمومی",
+        "description": "پیام اختیاری برای نمایش به مدیران و همکاران در تنظیمات",
+        "group_name": "general",
+        "updated_at": "2026-12-13T09:25:53+00:00"
+      }
+    ],
+    "companies": [
+      {
+        "id": 1,
+        "company_name": "شرکت توسعه فناوری تسکو",
+        "registration_number": null,
+        "created_at": "2026-12-13T11:50:09+00:00"
+      },
+      {
+        "id": 2,
+        "company_name": "توسن سیستم",
+        "registration_number": null,
+        "created_at": "2026-12-13T08:21:46+00:00"
+      },
+      {
+        "id": 3,
+        "company_name": "تسکو",
+        "registration_number": null,
+        "created_at": "2026-12-13T11:23:25+00:00"
+      },
+      {
+        "id": 4,
+        "company_name": "little",
+        "registration_number": null,
+        "created_at": "2026-12-13T14:12:26+00:00"
+      },
+      {
+        "id": 5,
+        "company_name": "رصد",
+        "registration_number": null,
+        "created_at": "2026-12-14T05:55:57+00:00"
+      }
+    ],
+    "users": [
+      {
+        "id": 5,
+        "first_name": "مالک",
+        "last_name": "سیستم",
+        "username": "habibetoon",
+        "password": "$2b$12$cO6GxmHXbs9kazNdgsnDieUxsqPdnmiuxzw3ftn1VYSlO5Gzg0EXu",
+        "role_id": 5,
+        "company_id": null,
+        "department": "مدیریت ارشد",
+        "access_scope": "ALL",
+        "is_active": 1,
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T16:56:57+00:00"
+      },
+      {
+        "id": 12,
+        "first_name": "مجید",
+        "last_name": "شاهرضایی",
+        "username": "Shahrezaeib2b",
+        "password": "$2b$12$jv7yjugb5H7cCbJFlEQhtuIAzdmpLJVv9h/d6rMRleaeKC5FYxsAG",
+        "role_id": 2,
+        "company_id": 2,
+        "department": "واحد سازمانی",
+        "access_scope": "COMPANY",
+        "is_active": 1,
+        "created_at": "2026-12-14T05:40:36+00:00",
+        "updated_at": "2026-12-14T05:40:36+00:00"
+      },
+      {
+        "id": 13,
+        "first_name": "سمانه",
+        "last_name": "اکبرپور",
+        "username": "Akbarpourb2b",
+        "password": "$2b$12$Om3TOp22xt9sZtozh3pomeBhgCdLeG3qSJepNYIYiL0B49xye0w2y",
+        "role_id": 2,
+        "company_id": 2,
+        "department": "واحد سازمانی",
+        "access_scope": "COMPANY",
+        "is_active": 1,
+        "created_at": "2026-12-14T08:43:54+00:00",
+        "updated_at": "2026-12-14T08:43:54+00:00"
+      },
+      {
+        "id": 14,
+        "first_name": "نازنین",
+        "last_name": "بیداری",
+        "username": "Bidarib2b",
+        "password": "$2b$12$oYq4u52Eu6Q2H1YuJk4s3OmYssTJ0Rem3YbMmg8K9QrMUIu7ADhYu",
+        "role_id": 2,
+        "company_id": 2,
+        "department": "واحد سازمانی",
+        "access_scope": "ALL",
+        "is_active": 1,
+        "created_at": "2026-12-14T08:44:37+00:00",
+        "updated_at": "2026-12-14T08:47:32+00:00"
+      },
+      {
+        "id": 15,
+        "first_name": "ثمانه",
+        "last_name": "فروزنده",
+        "username": "forouzande",
+        "password": "$2b$12$M1HhLRXoOd2ETQDgpjcKpe4EU00lNF1PmfRPh1wMKNN6ZqzfG0F/.",
+        "role_id": 1,
+        "company_id": null,
+        "department": "واحد سازمانی",
+        "access_scope": "ALL",
+        "is_active": 1,
+        "created_at": "2026-12-14T12:26:17+00:00",
+        "updated_at": "2026-12-14T12:26:17+00:00"
+      }
+    ],
+    "user_attribute_permissions": [
+      {
+        "id": 1,
+        "user_id": 5,
+        "resource": "gift_requests",
+        "attribute": "status",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T13:05:55+00:00"
+      },
+      {
+        "id": 2,
+        "user_id": 5,
+        "resource": "gift_requests",
+        "attribute": "contact_name",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T13:05:55+00:00"
+      },
+      {
+        "id": 3,
+        "user_id": 5,
+        "resource": "gift_requests",
+        "attribute": "contact_job_title",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T13:05:55+00:00"
+      },
+      {
+        "id": 4,
+        "user_id": 5,
+        "resource": "gift_requests",
+        "attribute": "contact_phone",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T13:05:55+00:00"
+      },
+      {
+        "id": 5,
+        "user_id": 5,
+        "resource": "gift_requests",
+        "attribute": "company_name_snapshot",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T13:05:55+00:00"
+      },
+      {
+        "id": 6,
+        "user_id": 5,
+        "resource": "gift_requests",
+        "attribute": "box_size_id",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T13:05:55+00:00"
+      },
+      {
+        "id": 7,
+        "user_id": 5,
+        "resource": "gift_requests",
+        "attribute": "customer_notes",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:55+00:00",
+        "updated_at": "2026-12-13T13:05:55+00:00"
+      },
+      {
+        "id": 8,
+        "user_id": 5,
+        "resource": "gift_requests",
+        "attribute": "visitor_requests",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:56+00:00",
+        "updated_at": "2026-12-13T13:05:56+00:00"
+      },
+      {
+        "id": 9,
+        "user_id": 5,
+        "resource": "gift_requests",
+        "attribute": "assigned_to_user_id",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-13T13:05:56+00:00",
+        "updated_at": "2026-12-13T13:05:56+00:00"
+      },
+      {
+        "id": 64,
+        "user_id": 12,
+        "resource": "gift_requests",
+        "attribute": "status",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T05:40:36+00:00",
+        "updated_at": "2026-12-14T05:40:36+00:00"
+      },
+      {
+        "id": 65,
+        "user_id": 12,
+        "resource": "gift_requests",
+        "attribute": "contact_name",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T05:40:36+00:00",
+        "updated_at": "2026-12-14T05:40:36+00:00"
+      },
+      {
+        "id": 66,
+        "user_id": 12,
+        "resource": "gift_requests",
+        "attribute": "contact_job_title",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T05:40:36+00:00",
+        "updated_at": "2026-12-14T05:40:36+00:00"
+      },
+      {
+        "id": 67,
+        "user_id": 12,
+        "resource": "gift_requests",
+        "attribute": "contact_phone",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T05:40:36+00:00",
+        "updated_at": "2026-12-14T05:40:36+00:00"
+      },
+      {
+        "id": 68,
+        "user_id": 12,
+        "resource": "gift_requests",
+        "attribute": "company_name_snapshot",
+        "can_read": 1,
+        "can_edit": 0,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T05:40:36+00:00",
+        "updated_at": "2026-12-14T05:40:36+00:00"
+      },
+      {
+        "id": 69,
+        "user_id": 12,
+        "resource": "gift_requests",
+        "attribute": "box_size_id",
+        "can_read": 1,
+        "can_edit": 0,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T05:40:36+00:00",
+        "updated_at": "2026-12-14T05:40:36+00:00"
+      },
+      {
+        "id": 70,
+        "user_id": 12,
+        "resource": "gift_requests",
+        "attribute": "customer_notes",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T05:40:36+00:00",
+        "updated_at": "2026-12-14T05:40:36+00:00"
+      },
+      {
+        "id": 71,
+        "user_id": 12,
+        "resource": "gift_requests",
+        "attribute": "visitor_requests",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T05:40:36+00:00",
+        "updated_at": "2026-12-14T05:40:36+00:00"
+      },
+      {
+        "id": 72,
+        "user_id": 12,
+        "resource": "gift_requests",
+        "attribute": "assigned_to_user_id",
+        "can_read": 0,
+        "can_edit": 0,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T05:40:36+00:00",
+        "updated_at": "2026-12-14T05:40:36+00:00"
+      },
+      {
+        "id": 73,
+        "user_id": 13,
+        "resource": "gift_requests",
+        "attribute": "status",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:43:54+00:00",
+        "updated_at": "2026-12-14T08:43:54+00:00"
+      },
+      {
+        "id": 74,
+        "user_id": 13,
+        "resource": "gift_requests",
+        "attribute": "contact_name",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:43:54+00:00",
+        "updated_at": "2026-12-14T08:43:54+00:00"
+      },
+      {
+        "id": 75,
+        "user_id": 13,
+        "resource": "gift_requests",
+        "attribute": "contact_job_title",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:43:54+00:00",
+        "updated_at": "2026-12-14T08:43:54+00:00"
+      },
+      {
+        "id": 76,
+        "user_id": 13,
+        "resource": "gift_requests",
+        "attribute": "contact_phone",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:43:54+00:00",
+        "updated_at": "2026-12-14T08:43:54+00:00"
+      },
+      {
+        "id": 77,
+        "user_id": 13,
+        "resource": "gift_requests",
+        "attribute": "company_name_snapshot",
+        "can_read": 1,
+        "can_edit": 0,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:43:54+00:00",
+        "updated_at": "2026-12-14T08:43:54+00:00"
+      },
+      {
+        "id": 78,
+        "user_id": 13,
+        "resource": "gift_requests",
+        "attribute": "box_size_id",
+        "can_read": 1,
+        "can_edit": 0,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:43:54+00:00",
+        "updated_at": "2026-12-14T08:43:54+00:00"
+      },
+      {
+        "id": 79,
+        "user_id": 13,
+        "resource": "gift_requests",
+        "attribute": "customer_notes",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:43:54+00:00",
+        "updated_at": "2026-12-14T08:43:54+00:00"
+      },
+      {
+        "id": 80,
+        "user_id": 13,
+        "resource": "gift_requests",
+        "attribute": "visitor_requests",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:43:54+00:00",
+        "updated_at": "2026-12-14T08:43:54+00:00"
+      },
+      {
+        "id": 81,
+        "user_id": 13,
+        "resource": "gift_requests",
+        "attribute": "assigned_to_user_id",
+        "can_read": 0,
+        "can_edit": 0,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:43:54+00:00",
+        "updated_at": "2026-12-14T08:43:54+00:00"
+      },
+      {
+        "id": 82,
+        "user_id": 14,
+        "resource": "gift_requests",
+        "attribute": "status",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:44:37+00:00",
+        "updated_at": "2026-12-14T08:47:32+00:00"
+      },
+      {
+        "id": 83,
+        "user_id": 14,
+        "resource": "gift_requests",
+        "attribute": "contact_name",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:44:37+00:00",
+        "updated_at": "2026-12-14T08:47:32+00:00"
+      },
+      {
+        "id": 84,
+        "user_id": 14,
+        "resource": "gift_requests",
+        "attribute": "contact_job_title",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:44:37+00:00",
+        "updated_at": "2026-12-14T08:47:32+00:00"
+      },
+      {
+        "id": 85,
+        "user_id": 14,
+        "resource": "gift_requests",
+        "attribute": "contact_phone",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:44:37+00:00",
+        "updated_at": "2026-12-14T08:47:32+00:00"
+      },
+      {
+        "id": 86,
+        "user_id": 14,
+        "resource": "gift_requests",
+        "attribute": "company_name_snapshot",
+        "can_read": 1,
+        "can_edit": 0,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:44:37+00:00",
+        "updated_at": "2026-12-14T08:47:32+00:00"
+      },
+      {
+        "id": 87,
+        "user_id": 14,
+        "resource": "gift_requests",
+        "attribute": "box_size_id",
+        "can_read": 1,
+        "can_edit": 0,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:44:37+00:00",
+        "updated_at": "2026-12-14T08:47:32+00:00"
+      },
+      {
+        "id": 88,
+        "user_id": 14,
+        "resource": "gift_requests",
+        "attribute": "customer_notes",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:44:37+00:00",
+        "updated_at": "2026-12-14T08:47:32+00:00"
+      },
+      {
+        "id": 89,
+        "user_id": 14,
+        "resource": "gift_requests",
+        "attribute": "visitor_requests",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:44:37+00:00",
+        "updated_at": "2026-12-14T08:47:32+00:00"
+      },
+      {
+        "id": 90,
+        "user_id": 14,
+        "resource": "gift_requests",
+        "attribute": "assigned_to_user_id",
+        "can_read": 0,
+        "can_edit": 0,
+        "scope_rule": "COMPANY",
+        "created_at": "2026-12-14T08:44:37+00:00",
+        "updated_at": "2026-12-14T08:47:32+00:00"
+      },
+      {
+        "id": 91,
+        "user_id": 15,
+        "resource": "gift_requests",
+        "attribute": "status",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-14T12:26:17+00:00",
+        "updated_at": "2026-12-14T12:26:17+00:00"
+      },
+      {
+        "id": 92,
+        "user_id": 15,
+        "resource": "gift_requests",
+        "attribute": "contact_name",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-14T12:26:17+00:00",
+        "updated_at": "2026-12-14T12:26:17+00:00"
+      },
+      {
+        "id": 93,
+        "user_id": 15,
+        "resource": "gift_requests",
+        "attribute": "contact_job_title",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-14T12:26:17+00:00",
+        "updated_at": "2026-12-14T12:26:17+00:00"
+      },
+      {
+        "id": 94,
+        "user_id": 15,
+        "resource": "gift_requests",
+        "attribute": "contact_phone",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-14T12:26:17+00:00",
+        "updated_at": "2026-12-14T12:26:17+00:00"
+      },
+      {
+        "id": 95,
+        "user_id": 15,
+        "resource": "gift_requests",
+        "attribute": "company_name_snapshot",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-14T12:26:17+00:00",
+        "updated_at": "2026-12-14T12:26:17+00:00"
+      },
+      {
+        "id": 96,
+        "user_id": 15,
+        "resource": "gift_requests",
+        "attribute": "box_size_id",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-14T12:26:17+00:00",
+        "updated_at": "2026-12-14T12:26:17+00:00"
+      },
+      {
+        "id": 97,
+        "user_id": 15,
+        "resource": "gift_requests",
+        "attribute": "customer_notes",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-14T12:26:17+00:00",
+        "updated_at": "2026-12-14T12:26:17+00:00"
+      },
+      {
+        "id": 98,
+        "user_id": 15,
+        "resource": "gift_requests",
+        "attribute": "visitor_requests",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-14T12:26:17+00:00",
+        "updated_at": "2026-12-14T12:26:17+00:00"
+      },
+      {
+        "id": 99,
+        "user_id": 15,
+        "resource": "gift_requests",
+        "attribute": "assigned_to_user_id",
+        "can_read": 1,
+        "can_edit": 1,
+        "scope_rule": "ALL",
+        "created_at": "2026-12-14T12:26:17+00:00",
+        "updated_at": "2026-12-14T12:26:17+00:00"
+      }
+    ],
+    "gift_requests": [
+      {
+        "id": 1,
+        "tracking_code": "TSCO-2026-D69DA2E49333",
+        "company_id": 2,
+        "box_size_id": 1,
+        "box_grade": "NORMAL",
+        "box_price_snapshot": 0,
+        "total_price_snapshot": 0,
+        "company_name_snapshot": "توسن سیستم",
+        "registration_number_snapshot": null,
+        "contact_name": "بهداروندی",
+        "contact_job_title": "CEO",
+        "contact_phone": "09306688810",
+        "contact_email": null,
+        "customer_notes": null,
+        "visitor_requests": [
+          "corporate_gifts_price_list",
+          "computer_accessories_price_list"
+        ],
+        "status": "DELIVERED",
+        "assigned_to_user_id": null,
+        "confirmed_by_user_id": null,
+        "confirmed_at": "2026-12-13T09:19:38+00:00",
+        "delivered_at": "2026-12-14T07:25:11+00:00",
+        "submitted_at": "2026-12-13T08:21:46+00:00",
+        "updated_at": "2026-12-14T07:25:11+00:00"
+      },
+      {
+        "id": 2,
+        "tracking_code": "TSCO-2026-48D2C128BE71",
+        "company_id": 3,
+        "box_size_id": 3,
+        "box_grade": "NORMAL",
+        "box_price_snapshot": 0,
+        "total_price_snapshot": 0,
+        "company_name_snapshot": "تسکو",
+        "registration_number_snapshot": null,
+        "contact_name": "فروزنده",
+        "contact_job_title": "کارمند",
+        "contact_phone": "09122583731",
+        "contact_email": null,
+        "customer_notes": null,
+        "visitor_requests": [
+          "corporate_gifts_price_list"
+        ],
+        "status": "READY_FOR_DELIVERY",
+        "assigned_to_user_id": null,
+        "confirmed_by_user_id": null,
+        "confirmed_at": null,
+        "delivered_at": null,
+        "submitted_at": "2026-12-13T11:23:25+00:00",
+        "updated_at": "2026-12-14T07:25:12+00:00"
+      },
+      {
+        "id": 3,
+        "tracking_code": "TSCO-2026-EFD3CD00CE46",
+        "company_id": 2,
+        "box_size_id": 2,
+        "box_grade": "B",
+        "box_price_snapshot": 800000,
+        "total_price_snapshot": 27788000,
+        "company_name_snapshot": "توسن سیستم",
+        "registration_number_snapshot": null,
+        "contact_name": "بهداروندی",
+        "contact_job_title": "سازنده",
+        "contact_phone": "09306688810",
+        "contact_email": null,
+        "customer_notes": null,
+        "visitor_requests": [
+          "corporate_catalog_and_price_list"
+        ],
+        "status": "PREPARING",
+        "assigned_to_user_id": null,
+        "confirmed_by_user_id": null,
+        "confirmed_at": null,
+        "delivered_at": null,
+        "submitted_at": "2026-12-13T12:09:25+00:00",
+        "updated_at": "2026-12-14T07:25:14+00:00"
+      },
+      {
+        "id": 4,
+        "tracking_code": "TSCO-2026-83B9835FFCB2",
+        "company_id": 4,
+        "box_size_id": 2,
+        "box_grade": "NORMAL",
+        "box_price_snapshot": 350000,
+        "total_price_snapshot": 21148000,
+        "company_name_snapshot": "little",
+        "registration_number_snapshot": null,
+        "contact_name": "بهداروندی",
+        "contact_job_title": "سازنده",
+        "contact_phone": "09306688810",
+        "contact_email": null,
+        "customer_notes": null,
+        "visitor_requests": [
+          "corporate_catalog_and_price_list"
+        ],
+        "status": "CONFIRMED",
+        "assigned_to_user_id": null,
+        "confirmed_by_user_id": 5,
+        "confirmed_at": "2026-12-14T07:25:16+00:00",
+        "delivered_at": null,
+        "submitted_at": "2026-12-13T14:12:26+00:00",
+        "updated_at": "2026-12-14T07:25:16+00:00"
+      },
+      {
+        "id": 5,
+        "tracking_code": "TSCO-2026-E3D73B3F317F",
+        "company_id": 2,
+        "box_size_id": 2,
+        "box_grade": "B",
+        "box_price_snapshot": 800000,
+        "total_price_snapshot": 25598000,
+        "company_name_snapshot": "توسن سیستم",
+        "registration_number_snapshot": null,
+        "contact_name": "بهداروندی",
+        "contact_job_title": "CEO",
+        "contact_phone": "09960218023",
+        "contact_email": null,
+        "customer_notes": null,
+        "visitor_requests": [
+          "corporate_catalog_and_price_list"
+        ],
+        "status": "AWAITING_CONFIRMATION",
+        "assigned_to_user_id": null,
+        "confirmed_by_user_id": null,
+        "confirmed_at": null,
+        "delivered_at": null,
+        "submitted_at": "2026-12-13T14:15:48+00:00",
+        "updated_at": "2026-12-13T14:15:48+00:00"
+      },
+      {
+        "id": 6,
+        "tracking_code": "TSCO-2026-21297CBA58E1",
+        "company_id": 5,
+        "box_size_id": 2,
+        "box_grade": "A",
+        "box_price_snapshot": 1200000,
+        "total_price_snapshot": 5466000,
+        "company_name_snapshot": "رصد",
+        "registration_number_snapshot": null,
+        "contact_name": "بهداروندی",
+        "contact_job_title": "CEO",
+        "contact_phone": "09306688810",
+        "contact_email": null,
+        "customer_notes": null,
+        "visitor_requests": [
+          "corporate_catalog_and_price_list"
+        ],
+        "status": "CONFIRMED",
+        "assigned_to_user_id": null,
+        "confirmed_by_user_id": 14,
+        "confirmed_at": "2026-12-14T09:46:35+00:00",
+        "delivered_at": null,
+        "submitted_at": "2026-12-14T05:55:57+00:00",
+        "updated_at": "2026-12-14T09:46:35+00:00"
+      }
+    ],
+    "gift_request_items": [
+      {
+        "id": 1,
+        "gift_request_id": 1,
+        "product_id": 15,
+        "product_name_snapshot": "چراغ مطالعه TSCO UL-U20",
+        "sku_snapshot": "3408040",
+        "unit_price_snapshot": 0,
+        "quantity": 1,
+        "created_at": "2026-12-13T08:21:46+00:00"
+      },
+      {
+        "id": 2,
+        "gift_request_id": 1,
+        "product_id": 14,
+        "product_name_snapshot": "ماوس وایرلس تسکو TSCO TM795W",
+        "sku_snapshot": "31010020131",
+        "unit_price_snapshot": 0,
+        "quantity": 1,
+        "created_at": "2026-12-13T08:21:46+00:00"
+      },
+      {
+        "id": 3,
+        "gift_request_id": 2,
+        "product_id": 1,
+        "product_name_snapshot": "TSCO T-LIFE03 ماساژور",
+        "sku_snapshot": "33070010001",
+        "unit_price_snapshot": 0,
+        "quantity": 1,
+        "created_at": "2026-12-13T11:23:25+00:00"
+      },
+      {
+        "id": 4,
+        "gift_request_id": 2,
+        "product_id": 2,
+        "product_name_snapshot": "TSCO T-LIFE21 ماساژور",
+        "sku_snapshot": "33070010004",
+        "unit_price_snapshot": 0,
+        "quantity": 1,
+        "created_at": "2026-12-13T11:23:25+00:00"
+      },
+      {
+        "id": 5,
+        "gift_request_id": 2,
+        "product_id": 3,
+        "product_name_snapshot": "گیفت تسکو اتو مو TSCO TPC-ST01",
+        "sku_snapshot": "3408037",
+        "unit_price_snapshot": 0,
+        "quantity": 1,
+        "created_at": "2026-12-13T11:23:25+00:00"
+      },
+      {
+        "id": 6,
+        "gift_request_id": 2,
+        "product_id": 4,
+        "product_name_snapshot": "مسواک برقی تسکو",
+        "sku_snapshot": "TSCO-TOOTHBRUSH-001",
+        "unit_price_snapshot": 0,
+        "quantity": 1,
+        "created_at": "2026-12-13T11:23:25+00:00"
+      },
+      {
+        "id": 7,
+        "gift_request_id": 2,
+        "product_id": 5,
+        "product_name_snapshot": "پمپ باد چندکاره TSCO TCar05",
+        "sku_snapshot": "3308004",
+        "unit_price_snapshot": 0,
+        "quantity": 1,
+        "created_at": "2026-12-13T11:23:25+00:00"
+      },
+      {
+        "id": 8,
+        "gift_request_id": 2,
+        "product_id": 10,
+        "product_name_snapshot": "شارژر فندکی TSCO TCG41",
+        "sku_snapshot": "32040020068",
+        "unit_price_snapshot": 0,
+        "quantity": 1,
+        "created_at": "2026-12-13T11:23:25+00:00"
+      },
+      {
+        "id": 9,
+        "gift_request_id": 3,
+        "product_id": 1,
+        "product_name_snapshot": "TSCO T-LIFE03 ماساژور",
+        "sku_snapshot": "33070010001",
+        "unit_price_snapshot": 12193000,
+        "quantity": 1,
+        "created_at": "2026-12-13T12:09:25+00:00"
+      },
+      {
+        "id": 10,
+        "gift_request_id": 3,
+        "product_id": 2,
+        "product_name_snapshot": "TSCO T-LIFE21 ماساژور",
+        "sku_snapshot": "33070010004",
+        "unit_price_snapshot": 8605000,
+        "quantity": 1,
+        "created_at": "2026-12-13T12:09:25+00:00"
+      },
+      {
+        "id": 11,
+        "gift_request_id": 3,
+        "product_id": 3,
+        "product_name_snapshot": "گیفت تسکو اتو مو TSCO TPC-ST01",
+        "sku_snapshot": "3408037",
+        "unit_price_snapshot": 6190000,
+        "quantity": 1,
+        "created_at": "2026-12-13T12:09:25+00:00"
+      },
+      {
+        "id": 12,
+        "gift_request_id": 4,
+        "product_id": 1,
+        "product_name_snapshot": "TSCO T-LIFE03 ماساژور",
+        "sku_snapshot": "33070010001",
+        "unit_price_snapshot": 12193000,
+        "quantity": 1,
+        "created_at": "2026-12-13T14:12:26+00:00"
+      },
+      {
+        "id": 13,
+        "gift_request_id": 4,
+        "product_id": 2,
+        "product_name_snapshot": "TSCO T-LIFE21 ماساژور",
+        "sku_snapshot": "33070010004",
+        "unit_price_snapshot": 8605000,
+        "quantity": 1,
+        "created_at": "2026-12-13T14:12:26+00:00"
+      },
+      {
+        "id": 14,
+        "gift_request_id": 5,
+        "product_id": 1,
+        "product_name_snapshot": "TSCO T-LIFE03 ماساژور",
+        "sku_snapshot": "33070010001",
+        "unit_price_snapshot": 12193000,
+        "quantity": 1,
+        "created_at": "2026-12-13T14:15:48+00:00"
+      },
+      {
+        "id": 15,
+        "gift_request_id": 5,
+        "product_id": 2,
+        "product_name_snapshot": "TSCO T-LIFE21 ماساژور",
+        "sku_snapshot": "33070010004",
+        "unit_price_snapshot": 8605000,
+        "quantity": 1,
+        "created_at": "2026-12-13T14:15:48+00:00"
+      },
+      {
+        "id": 16,
+        "gift_request_id": 5,
+        "product_id": 4,
+        "product_name_snapshot": "مسواک برقی تسکو",
+        "sku_snapshot": "TSCO-TOOTHBRUSH-001",
+        "unit_price_snapshot": 4000000,
+        "quantity": 1,
+        "created_at": "2026-12-13T14:15:48+00:00"
+      },
+      {
+        "id": 17,
+        "gift_request_id": 6,
+        "product_id": 11,
+        "product_name_snapshot": "گیفت تسکو جعبه ابزار TSCO TOOL BOX01",
+        "sku_snapshot": "3408044",
+        "unit_price_snapshot": 3500000,
+        "quantity": 1,
+        "created_at": "2026-12-14T05:55:57+00:00"
+      },
+      {
+        "id": 18,
+        "gift_request_id": 6,
+        "product_id": 9,
+        "product_name_snapshot": "هولدر موبایل تسکو THL1208",
+        "sku_snapshot": "32020060021",
+        "unit_price_snapshot": 766000,
+        "quantity": 1,
+        "created_at": "2026-12-14T05:55:57+00:00"
+      }
+    ],
+    "request_history": [
+      {
+        "id": 1,
+        "gift_request_id": 1,
+        "description": "وضعیت سفارش از «در انتظار تایید» به «تایید شده» توسط مدیر سیستم تغییر یافت.",
+        "created_at": "2026-12-13T09:19:38+00:00"
+      },
+      {
+        "id": 2,
+        "gift_request_id": 1,
+        "description": "وضعیت سفارش از «تایید شده» به «در انتظار تایید» توسط مدیر سیستم تغییر یافت.",
+        "created_at": "2026-12-13T10:03:58+00:00"
+      },
+      {
+        "id": 3,
+        "gift_request_id": 1,
+        "description": "وضعیت سفارش از «در انتظار تایید» به «در حال آماده‌سازی» توسط مدیر سیستم تغییر یافت.",
+        "created_at": "2026-12-13T10:06:38+00:00"
+      },
+      {
+        "id": 4,
+        "gift_request_id": 1,
+        "description": "وضعیت سفارش از «در حال آماده‌سازی» به «در انتظار تایید» توسط مدیر سیستم تغییر یافت.",
+        "created_at": "2026-12-13T10:06:41+00:00"
+      },
+      {
+        "id": 5,
+        "gift_request_id": 1,
+        "description": "وضعیت سفارش از «در انتظار تایید» به «آماده ارسال» توسط مدیر سیستم تغییر یافت.",
+        "created_at": "2026-12-13T10:06:45+00:00"
+      },
+      {
+        "id": 6,
+        "gift_request_id": 1,
+        "description": "وضعیت سفارش از «آماده ارسال» به «در انتظار تایید» توسط مدیر سیستم تغییر یافت.",
+        "created_at": "2026-12-13T10:07:00+00:00"
+      },
+      {
+        "id": 7,
+        "gift_request_id": 1,
+        "description": "وضعیت سفارش از «در انتظار تایید» به «تحویل شده» توسط مالک سیستم تغییر یافت.",
+        "created_at": "2026-12-14T07:25:12+00:00"
+      },
+      {
+        "id": 8,
+        "gift_request_id": 2,
+        "description": "وضعیت سفارش از «در انتظار تایید» به «آماده ارسال» توسط مالک سیستم تغییر یافت.",
+        "created_at": "2026-12-14T07:25:12+00:00"
+      },
+      {
+        "id": 9,
+        "gift_request_id": 3,
+        "description": "وضعیت سفارش از «در انتظار تایید» به «در حال آماده‌سازی» توسط مالک سیستم تغییر یافت.",
+        "created_at": "2026-12-14T07:25:14+00:00"
+      },
+      {
+        "id": 10,
+        "gift_request_id": 4,
+        "description": "وضعیت سفارش از «در انتظار تایید» به «تایید شده» توسط مالک سیستم تغییر یافت.",
+        "created_at": "2026-12-14T07:25:16+00:00"
+      },
+      {
+        "id": 11,
+        "gift_request_id": 6,
+        "description": "وضعیت سفارش از «در انتظار تایید» به «تایید شده» توسط نازنین بیداری تغییر یافت.",
+        "created_at": "2026-12-14T09:46:35+00:00"
+      }
+    ],
+    "notifications": [
+      {
+        "id": 1,
+        "user_id": null,
+        "target_role_id": 1,
+        "gift_request_id": null,
+        "type": "SYSTEM",
+        "title": "راه‌اندازی کنترل دسترسی RBAC + ABAC",
+        "description": "دسترسی نقش‌ها و کاتالوگ محصولات تسکو با موفقیت آماده شد.",
+        "link_url": "/admin/requests",
+        "is_read": 1,
+        "created_at": "2026-12-13T11:50:09+00:00"
+      },
+      {
+        "id": 2,
+        "user_id": null,
+        "target_role_id": 1,
+        "gift_request_id": null,
+        "type": "INFO",
+        "title": "به‌روزرسانی کاتالوگ هدایای سازمانی",
+        "description": "36 محصول در 9 دسته‌بندی بارگذاری شدند.",
+        "link_url": "/gift",
+        "is_read": 1,
+        "created_at": "2026-12-13T11:50:09+00:00"
+      },
+      {
+        "id": 4,
+        "user_id": null,
+        "target_role_id": 1,
+        "gift_request_id": 1,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از توسن سیستم درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-D69DA2E49333",
+        "is_read": 1,
+        "created_at": "2026-12-13T08:21:46+00:00"
+      },
+      {
+        "id": 5,
+        "user_id": null,
+        "target_role_id": 1,
+        "gift_request_id": 2,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "فروزنده از تسکو درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-48D2C128BE71",
+        "is_read": 0,
+        "created_at": "2026-12-13T11:23:25+00:00"
+      },
+      {
+        "id": 6,
+        "user_id": null,
+        "target_role_id": 2,
+        "gift_request_id": 2,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "فروزنده از تسکو درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-48D2C128BE71",
+        "is_read": 0,
+        "created_at": "2026-12-13T11:23:25+00:00"
+      },
+      {
+        "id": 7,
+        "user_id": null,
+        "target_role_id": 5,
+        "gift_request_id": 2,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "فروزنده از تسکو درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-48D2C128BE71",
+        "is_read": 1,
+        "created_at": "2026-12-13T11:23:25+00:00"
+      },
+      {
+        "id": 8,
+        "user_id": null,
+        "target_role_id": 1,
+        "gift_request_id": 3,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از توسن سیستم درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-EFD3CD00CE46",
+        "is_read": 0,
+        "created_at": "2026-12-13T12:09:25+00:00"
+      },
+      {
+        "id": 9,
+        "user_id": null,
+        "target_role_id": 2,
+        "gift_request_id": 3,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از توسن سیستم درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-EFD3CD00CE46",
+        "is_read": 0,
+        "created_at": "2026-12-13T12:09:25+00:00"
+      },
+      {
+        "id": 10,
+        "user_id": null,
+        "target_role_id": 5,
+        "gift_request_id": 3,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از توسن سیستم درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-EFD3CD00CE46",
+        "is_read": 1,
+        "created_at": "2026-12-13T12:09:25+00:00"
+      },
+      {
+        "id": 11,
+        "user_id": null,
+        "target_role_id": 1,
+        "gift_request_id": 4,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از little درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-83B9835FFCB2",
+        "is_read": 0,
+        "created_at": "2026-12-13T14:12:26+00:00"
+      },
+      {
+        "id": 12,
+        "user_id": null,
+        "target_role_id": 2,
+        "gift_request_id": 4,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از little درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-83B9835FFCB2",
+        "is_read": 0,
+        "created_at": "2026-12-13T14:12:26+00:00"
+      },
+      {
+        "id": 13,
+        "user_id": null,
+        "target_role_id": 5,
+        "gift_request_id": 4,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از little درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-83B9835FFCB2",
+        "is_read": 1,
+        "created_at": "2026-12-13T14:12:26+00:00"
+      },
+      {
+        "id": 14,
+        "user_id": null,
+        "target_role_id": 1,
+        "gift_request_id": 5,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از توسن سیستم درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-E3D73B3F317F",
+        "is_read": 0,
+        "created_at": "2026-12-13T14:15:48+00:00"
+      },
+      {
+        "id": 15,
+        "user_id": null,
+        "target_role_id": 2,
+        "gift_request_id": 5,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از توسن سیستم درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-E3D73B3F317F",
+        "is_read": 0,
+        "created_at": "2026-12-13T14:15:48+00:00"
+      },
+      {
+        "id": 16,
+        "user_id": null,
+        "target_role_id": 5,
+        "gift_request_id": 5,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از توسن سیستم درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-E3D73B3F317F",
+        "is_read": 1,
+        "created_at": "2026-12-13T14:15:48+00:00"
+      },
+      {
+        "id": 17,
+        "user_id": null,
+        "target_role_id": 1,
+        "gift_request_id": 6,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از رصد درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-21297CBA58E1",
+        "is_read": 0,
+        "created_at": "2026-12-14T05:55:57+00:00"
+      },
+      {
+        "id": 18,
+        "user_id": null,
+        "target_role_id": 2,
+        "gift_request_id": 6,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از رصد درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-21297CBA58E1",
+        "is_read": 0,
+        "created_at": "2026-12-14T05:55:57+00:00"
+      },
+      {
+        "id": 19,
+        "user_id": null,
+        "target_role_id": 5,
+        "gift_request_id": 6,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از رصد درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-21297CBA58E1",
+        "is_read": 1,
+        "created_at": "2026-12-14T05:55:57+00:00"
+      },
+      {
+        "id": 20,
+        "user_id": 12,
+        "target_role_id": null,
+        "gift_request_id": 1,
+        "type": "STATUS_CHANGE",
+        "title": "تغییر وضعیت سفارش TSCO-2026-D69DA2E49333",
+        "description": "وضعیت درخواست به «تحویل شده» تغییر یافت.",
+        "link_url": "/admin/requests?q=TSCO-2026-D69DA2E49333",
+        "is_read": 0,
+        "created_at": "2026-12-14T07:25:12+00:00"
+      },
+      {
+        "id": 21,
+        "user_id": 12,
+        "target_role_id": null,
+        "gift_request_id": 3,
+        "type": "STATUS_CHANGE",
+        "title": "تغییر وضعیت سفارش TSCO-2026-EFD3CD00CE46",
+        "description": "وضعیت درخواست به «در حال آماده‌سازی» تغییر یافت.",
+        "link_url": "/admin/requests?q=TSCO-2026-EFD3CD00CE46",
+        "is_read": 0,
+        "created_at": "2026-12-14T07:25:14+00:00"
+      }
+    ],
+    "audit_logs": [
+      {
+        "id": 1,
+        "actor_user_id": null,
+        "actor_username": "system",
+        "actor_name": null,
+        "actor_role": "system",
+        "action": "SYSTEM_AUDIT_INITIALIZED",
+        "resource": "security",
+        "resource_id": null,
+        "summary": "سیستم ثبت رویدادهای امنیتی و ممیزی فعالیت کاربران راه‌اندازی شد.",
+        "details": null,
+        "ip_address": null,
+        "user_agent": null,
+        "severity": "INFO",
+        "created_at": "2026-12-13T16:04:02+00:00"
+      },
+      {
+        "id": 2,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": null,
+        "actor_role": "admin",
+        "action": "AUTH_LOGOUT",
+        "resource": "auth",
+        "resource_id": "1",
+        "summary": "خروج کاربر «admin» از پنل",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-13T12:59:03+00:00"
+      },
+      {
+        "id": 3,
+        "actor_user_id": null,
+        "actor_username": "test",
+        "actor_name": null,
+        "actor_role": "b2b",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "8",
+        "summary": "ورود موفق کاربر «test» (نقش: b2b)",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-13T12:59:31+00:00"
+      },
+      {
+        "id": 4,
+        "actor_user_id": null,
+        "actor_username": "test",
+        "actor_name": null,
+        "actor_role": "b2b",
+        "action": "AUTH_LOGOUT",
+        "resource": "auth",
+        "resource_id": "8",
+        "summary": "خروج کاربر «test» از پنل",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-13T13:00:09+00:00"
+      },
+      {
+        "id": 5,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": null,
+        "actor_role": "admin",
+        "action": "AUTH_LOGIN_FAILED",
+        "resource": "auth",
+        "resource_id": "1",
+        "summary": "تلاش ناموفق برای ورود با نام کاربری «admin»",
+        "details": {
+          "reason": "invalid_password"
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "WARNING",
+        "created_at": "2026-12-13T13:00:14+00:00"
+      },
+      {
+        "id": 6,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": null,
+        "actor_role": "admin",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "1",
+        "summary": "ورود موفق کاربر «admin» (نقش: admin)",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-13T13:00:21+00:00"
+      },
+      {
+        "id": 7,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": null,
+        "actor_role": "admin",
+        "action": "AUTH_LOGOUT",
+        "resource": "auth",
+        "resource_id": "1",
+        "summary": "خروج کاربر «admin» از پنل",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-13T13:27:32+00:00"
+      },
+      {
+        "id": 8,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": null,
+        "actor_role": "owner",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "5",
+        "summary": "ورود موفق کاربر «habibetoon» (نقش: owner)",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-13T13:27:39+00:00"
+      },
+      {
+        "id": 9,
+        "actor_user_id": null,
+        "actor_username": "بهداروندی",
+        "actor_name": null,
+        "actor_role": "visitor",
+        "action": "GIFT_REQUEST_SUBMITTED",
+        "resource": "gift_requests",
+        "resource_id": "4",
+        "summary": "ثبت درخواست هدیه جدید TSCO-2026-83B9835FFCB2 برای شرکت «little»",
+        "details": {
+          "boxCode": "M",
+          "boxGrade": "NORMAL",
+          "itemCount": 2,
+          "companyName": "little",
+          "trackingCode": "TSCO-2026-83B9835FFCB2",
+          "totalPriceSnapshot": 21148000
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-13T14:12:26+00:00"
+      },
+      {
+        "id": 10,
+        "actor_user_id": null,
+        "actor_username": "بهداروندی",
+        "actor_name": null,
+        "actor_role": "visitor",
+        "action": "GIFT_REQUEST_SUBMITTED",
+        "resource": "gift_requests",
+        "resource_id": "5",
+        "summary": "ثبت درخواست هدیه جدید TSCO-2026-E3D73B3F317F برای شرکت «توسن سیستم»",
+        "details": {
+          "boxCode": "M",
+          "boxGrade": "B",
+          "itemCount": 3,
+          "companyName": "توسن سیستم",
+          "trackingCode": "TSCO-2026-E3D73B3F317F",
+          "totalPriceSnapshot": 25598000
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-13T14:15:48+00:00"
+      },
+      {
+        "id": 11,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": null,
+        "actor_role": "owner",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "5",
+        "summary": "ورود موفق کاربر «habibetoon» (نقش: owner)",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T05:37:28+00:00"
+      },
+      {
+        "id": 12,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": null,
+        "actor_role": "owner",
+        "action": "USER_DELETED",
+        "resource": "users",
+        "resource_id": "8",
+        "summary": "حذف حساب کاربر «test» (نقش: b2b)",
+        "details": {
+          "deletedRole": "b2b",
+          "deletedUsername": "test"
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "CRITICAL",
+        "created_at": "2026-12-14T05:39:09+00:00"
+      },
+      {
+        "id": 13,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": null,
+        "actor_role": "owner",
+        "action": "USER_DELETED",
+        "resource": "users",
+        "resource_id": "7",
+        "summary": "حذف حساب کاربر «b2buser» (نقش: b2b)",
+        "details": {
+          "deletedRole": "b2b",
+          "deletedUsername": "b2buser"
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "CRITICAL",
+        "created_at": "2026-12-14T05:39:10+00:00"
+      },
+      {
+        "id": 14,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": null,
+        "actor_role": "owner",
+        "action": "USER_CREATED",
+        "resource": "users",
+        "resource_id": "12",
+        "summary": "ایجاد کاربر جدید «Shahrezaeib2b» با نقش b2b",
+        "details": {
+          "role": "b2b",
+          "username": "Shahrezaeib2b",
+          "companyId": 2,
+          "accessScope": "COMPANY"
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T05:40:36+00:00"
+      },
+      {
+        "id": 15,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": null,
+        "actor_role": "b2b",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "12",
+        "summary": "ورود موفق کاربر «Shahrezaeib2b» (نقش: b2b)",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T05:40:56+00:00"
+      },
+      {
+        "id": 16,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": null,
+        "actor_role": "b2b",
+        "action": "AUTH_LOGOUT",
+        "resource": "auth",
+        "resource_id": "12",
+        "summary": "خروج کاربر «Shahrezaeib2b» از پنل",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T05:41:30+00:00"
+      },
+      {
+        "id": 17,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": null,
+        "actor_role": "admin",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "1",
+        "summary": "ورود موفق کاربر «admin» (نقش: admin)",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T05:41:36+00:00"
+      },
+      {
+        "id": 18,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": null,
+        "actor_role": "b2b",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "12",
+        "summary": "ورود موفق کاربر «Shahrezaeib2b» (نقش: b2b)",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T05:43:07+00:00"
+      },
+      {
+        "id": 19,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": "مجید شاهرضایی",
+        "actor_role": "b2b",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "9",
+        "summary": "ویرایش مشخصات محصول «هولدر موبایل تسکو THL1208» (image_url)",
+        "details": {
+          "sku": "32020060021",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTHL1208.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 766000,
+          "previousPrice": 766000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T05:55:05+00:00"
+      },
+      {
+        "id": 20,
+        "actor_user_id": null,
+        "actor_username": "بهداروندی",
+        "actor_name": "بهداروندی",
+        "actor_role": "visitor",
+        "action": "GIFT_REQUEST_SUBMITTED",
+        "resource": "gift_requests",
+        "resource_id": "6",
+        "summary": "ثبت درخواست هدیه جدید TSCO-2026-21297CBA58E1 برای شرکت «رصد»",
+        "details": {
+          "boxCode": "M",
+          "boxGrade": "A",
+          "itemCount": 2,
+          "companyName": "رصد",
+          "trackingCode": "TSCO-2026-21297CBA58E1",
+          "totalPriceSnapshot": 5466000
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T05:55:57+00:00"
+      },
+      {
+        "id": 21,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": "مجید شاهرضایی",
+        "actor_role": "b2b",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "27",
+        "summary": "ویرایش مشخصات محصول «پاور بانک تسکو TP1004» (image_url)",
+        "details": {
+          "sku": "32010010165",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTP1004.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 3663000,
+          "previousPrice": 3663000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:09:21+00:00"
+      },
+      {
+        "id": 22,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": "مجید شاهرضایی",
+        "actor_role": "b2b",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "29",
+        "summary": "ویرایش مشخصات محصول «پاور بانک تسکو TSCO TP1008W» (image_url)",
+        "details": {
+          "sku": "32010010161",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTP1008W.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 3341000,
+          "previousPrice": 3341000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:09:46+00:00"
+      },
+      {
+        "id": 23,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": "مجید شاهرضایی",
+        "actor_role": "b2b",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "3",
+        "summary": "ویرایش مشخصات محصول «گیفت تسکو اتو مو TSCO TPC-ST01» (image_url)",
+        "details": {
+          "sku": "3408037",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTPCST01.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 6190000,
+          "previousPrice": 6190000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:10:13+00:00"
+      },
+      {
+        "id": 24,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": "مجید شاهرضایی",
+        "actor_role": "b2b",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "7",
+        "summary": "ویرایش مشخصات محصول «هولدر موبایل تسکو THL1255W» (image_url)",
+        "details": {
+          "sku": "32020060025",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTHL1255W.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 4030000,
+          "previousPrice": 4030000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:10:28+00:00"
+      },
+      {
+        "id": 25,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": "مجید شاهرضایی",
+        "actor_role": "b2b",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "8",
+        "summary": "ویرایش مشخصات محصول «هولدر موبایل تسکو THL1210» (image_url)",
+        "details": {
+          "sku": "32020060017",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTHL1210.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 796000,
+          "previousPrice": 796000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:11:08+00:00"
+      },
+      {
+        "id": 26,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": "مجید شاهرضایی",
+        "actor_role": "b2b",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "12",
+        "summary": "ویرایش مشخصات محصول «شارژر فندکی TSCO TCG44» (image_url)",
+        "details": {
+          "sku": "32040020069",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTCG44.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 1941000,
+          "previousPrice": 1941000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:11:29+00:00"
+      },
+      {
+        "id": 27,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": "مجید شاهرضایی",
+        "actor_role": "b2b",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "10",
+        "summary": "ویرایش مشخصات محصول «شارژر فندکی TSCO TCG41» (image_url)",
+        "details": {
+          "sku": "32040020068",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTCG41.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 823000,
+          "previousPrice": 823000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:11:47+00:00"
+      },
+      {
+        "id": 28,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": "مجید شاهرضایی",
+        "actor_role": "b2b",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "14",
+        "summary": "ویرایش مشخصات محصول «ماوس وایرلس تسکو TSCO TM795W» (image_url)",
+        "details": {
+          "sku": "31010020131",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTM795W.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 4682000,
+          "previousPrice": 4682000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:12:10+00:00"
+      },
+      {
+        "id": 29,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": "مجید شاهرضایی",
+        "actor_role": "b2b",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "15",
+        "summary": "ویرایش مشخصات محصول «چراغ مطالعه TSCO UL-U20» (image_url)",
+        "details": {
+          "sku": "3408040",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FUL-U20.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 6447000,
+          "previousPrice": 6447000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:12:23+00:00"
+      },
+      {
+        "id": 30,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": "مجید شاهرضایی",
+        "actor_role": "b2b",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "22",
+        "summary": "ویرایش مشخصات محصول «اسپیکر بلوتوث تسکو TGIFT5408» (image_url)",
+        "details": {
+          "sku": "32050010210",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTGIFT5408.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 0,
+          "previousPrice": 0,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:12:41+00:00"
+      },
+      {
+        "id": 31,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": "مجید شاهرضایی",
+        "actor_role": "b2b",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "16",
+        "summary": "ویرایش مشخصات محصول «گیفت تسکو TSCO TGIFT5414» (image_url)",
+        "details": {
+          "sku": "3408022",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTGIFT5414.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 7523000,
+          "previousPrice": 7523000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:12:59+00:00"
+      },
+      {
+        "id": 32,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": "مجید شاهرضایی",
+        "actor_role": "b2b",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "28",
+        "summary": "ویرایش مشخصات محصول «پاور بانک تسکو TP1005» (image_url)",
+        "details": {
+          "sku": "32010010164",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTP1005.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 3186000,
+          "previousPrice": 3186000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:13:30+00:00"
+      },
+      {
+        "id": 33,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": "مجید شاهرضایی",
+        "actor_role": "b2b",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "25",
+        "summary": "ویرایش مشخصات محصول «پاور بانک تسکو TP1002» (image_url)",
+        "details": {
+          "sku": "32010010167",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTPD33B.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 3796000,
+          "previousPrice": 3796000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:14:55+00:00"
+      },
+      {
+        "id": 34,
+        "actor_user_id": 12,
+        "actor_username": "Shahrezaeib2b",
+        "actor_name": "مجید شاهرضایی",
+        "actor_role": "b2b",
+        "action": "AUTH_LOGOUT",
+        "resource": "auth",
+        "resource_id": "12",
+        "summary": "خروج کاربر «Shahrezaeib2b» از پنل",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:17:27+00:00"
+      },
+      {
+        "id": 35,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": "مدیر سیستم",
+        "actor_role": "admin",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "1",
+        "summary": "ورود موفق کاربر «admin» (نقش: admin)",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:17:34+00:00"
+      },
+      {
+        "id": 36,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": "مدیر سیستم",
+        "actor_role": "admin",
+        "action": "PRODUCT_CREATED",
+        "resource": "products",
+        "resource_id": "145",
+        "summary": "ایجاد محصول جدید «پاوربانک تسکو مدل TS23122» (TSCOTS23420)",
+        "details": {
+          "sku": "TSCOTS23420",
+          "price": 7470000,
+          "categoryId": 6
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:20:39+00:00"
+      },
+      {
+        "id": 37,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": "مدیر سیستم",
+        "actor_role": "admin",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "13",
+        "summary": "ویرایش مشخصات محصول «هولدر موبایل تسکو THL1223» (image_url)",
+        "details": {
+          "sku": "32020060033",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTHL1223.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 3238000,
+          "previousPrice": 3238000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:29:39+00:00"
+      },
+      {
+        "id": 38,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": "مدیر سیستم",
+        "actor_role": "admin",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "20",
+        "summary": "ویرایش مشخصات محصول «هولدر موبایل تسکو THL1219» (image_url)",
+        "details": {
+          "sku": "32020060026",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTHL1219.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 1259000,
+          "previousPrice": 1259000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:30:00+00:00"
+      },
+      {
+        "id": 39,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": "مدیر سیستم",
+        "actor_role": "admin",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "26",
+        "summary": "ویرایش مشخصات محصول «پاور بانک تسکو TP1003» (image_url)",
+        "details": {
+          "sku": "32010010166",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTP1003.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 3239000,
+          "previousPrice": 3239000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:30:18+00:00"
+      },
+      {
+        "id": 40,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": "مدیر سیستم",
+        "actor_role": "admin",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "23",
+        "summary": "ویرایش مشخصات محصول «اسپیکر بلوتوث تسکو TS.CO-TS2323 TWS» (image_url)",
+        "details": {
+          "sku": "32050010119",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTS2323.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 6380000,
+          "previousPrice": 6380000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:30:34+00:00"
+      },
+      {
+        "id": 41,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": "مدیر سیستم",
+        "actor_role": "admin",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "18",
+        "summary": "ویرایش مشخصات محصول «ماوس وایرلس تسکو TSCO TM840W» (image_url)",
+        "details": {
+          "sku": "TSCO-TM840W",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTM840W.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 1000000,
+          "previousPrice": 1000000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:30:55+00:00"
+      },
+      {
+        "id": 42,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": "مدیر سیستم",
+        "actor_role": "admin",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "2",
+        "summary": "ویرایش مشخصات محصول «TSCO T-LIFE21 ماساژور» (image_url)",
+        "details": {
+          "sku": "33070010004",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTLIFE21.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 8605000,
+          "previousPrice": 8605000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:31:21+00:00"
+      },
+      {
+        "id": 43,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": "مدیر سیستم",
+        "actor_role": "admin",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "1",
+        "summary": "ویرایش مشخصات محصول «TSCO T-LIFE03 ماساژور» (image_url)",
+        "details": {
+          "sku": "33070010001",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTLIFE03.jpg?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 12193000,
+          "previousPrice": 12193000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:31:47+00:00"
+      },
+      {
+        "id": 44,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": "مدیر سیستم",
+        "actor_role": "admin",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "6",
+        "summary": "ویرایش مشخصات محصول «هولدر موبایل تسکو THL1224W» (image_url)",
+        "details": {
+          "sku": "32020060034",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTHL1224W.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 3547000,
+          "previousPrice": 3547000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:32:06+00:00"
+      },
+      {
+        "id": 45,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": "مدیر سیستم",
+        "actor_role": "admin",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "30",
+        "summary": "ویرایش مشخصات محصول «ایربادز تسکو TH6328 TWS» (image_url)",
+        "details": {
+          "sku": "31100010166",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTH6328.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 5711000,
+          "previousPrice": 5711000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:32:24+00:00"
+      },
+      {
+        "id": 46,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": "مدیر سیستم",
+        "actor_role": "admin",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "5",
+        "summary": "ویرایش مشخصات محصول «پمپ باد چندکاره TSCO TCar05» (image_url)",
+        "details": {
+          "sku": "3308004",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTCAR05.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 15849000,
+          "previousPrice": 15849000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T06:32:40+00:00"
+      },
+      {
+        "id": 47,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "GIFT_REQUEST_STATUS_CHANGED",
+        "resource": "gift_requests",
+        "resource_id": "1",
+        "summary": "تغییر وضعیت درخواست TSCO-2026-D69DA2E49333 از در انتظار تایید به تحویل شده",
+        "details": {
+          "nextStatus": "DELIVERED",
+          "trackingCode": "TSCO-2026-D69DA2E49333",
+          "updatedFields": [
+            "status"
+          ],
+          "previousStatus": "AWAITING_CONFIRMATION"
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T07:25:12+00:00"
+      },
+      {
+        "id": 48,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "GIFT_REQUEST_STATUS_CHANGED",
+        "resource": "gift_requests",
+        "resource_id": "2",
+        "summary": "تغییر وضعیت درخواست TSCO-2026-48D2C128BE71 از در انتظار تایید به آماده ارسال",
+        "details": {
+          "nextStatus": "READY_FOR_DELIVERY",
+          "trackingCode": "TSCO-2026-48D2C128BE71",
+          "updatedFields": [
+            "status"
+          ],
+          "previousStatus": "AWAITING_CONFIRMATION"
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T07:25:12+00:00"
+      },
+      {
+        "id": 49,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "GIFT_REQUEST_STATUS_CHANGED",
+        "resource": "gift_requests",
+        "resource_id": "3",
+        "summary": "تغییر وضعیت درخواست TSCO-2026-EFD3CD00CE46 از در انتظار تایید به در حال آماده‌سازی",
+        "details": {
+          "nextStatus": "PREPARING",
+          "trackingCode": "TSCO-2026-EFD3CD00CE46",
+          "updatedFields": [
+            "status"
+          ],
+          "previousStatus": "AWAITING_CONFIRMATION"
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T07:25:14+00:00"
+      },
+      {
+        "id": 50,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "GIFT_REQUEST_STATUS_CHANGED",
+        "resource": "gift_requests",
+        "resource_id": "4",
+        "summary": "تغییر وضعیت درخواست TSCO-2026-83B9835FFCB2 از در انتظار تایید به تایید شده",
+        "details": {
+          "nextStatus": "CONFIRMED",
+          "trackingCode": "TSCO-2026-83B9835FFCB2",
+          "updatedFields": [
+            "status"
+          ],
+          "previousStatus": "AWAITING_CONFIRMATION"
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T07:25:16+00:00"
+      },
+      {
+        "id": 51,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "33",
+        "summary": "ویرایش مشخصات محصول «ایربادز تسکو TH6312 TWS» (image_url)",
+        "details": {
+          "sku": "31100010156",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2F6315.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 2854000,
+          "previousPrice": 2854000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T07:54:14+00:00"
+      },
+      {
+        "id": 52,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "24",
+        "summary": "ویرایش مشخصات محصول «اسپیکر بلوتوث با میکروفن تسکو TS.CO-TS23420» (image_url)",
+        "details": {
+          "sku": "32050010144",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTS23420.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 7470000,
+          "previousPrice": 7470000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T08:09:06+00:00"
+      },
+      {
+        "id": 53,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "33",
+        "summary": "ویرایش مشخصات محصول «ایربادز تسکو TH6312 TWS» (image_url)",
+        "details": {
+          "sku": "31100010156",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTH6312.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2F6315.png?versionId="
+            }
+          },
+          "newPrice": 2854000,
+          "previousPrice": 2854000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T08:09:39+00:00"
+      },
+      {
+        "id": 54,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "32",
+        "summary": "ویرایش مشخصات محصول «ایربادز تسکو TH6340 TWS» (image_url)",
+        "details": {
+          "sku": "31100010139",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTH6340.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 2514000,
+          "previousPrice": 2514000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T08:10:07+00:00"
+      },
+      {
+        "id": 55,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "17",
+        "summary": "ویرایش مشخصات محصول «اجاق گاز 3 مشعل porodo» (image_url)",
+        "details": {
+          "sku": "34070050030",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FCS6500.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 5200000,
+          "previousPrice": 5200000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T08:12:41+00:00"
+      },
+      {
+        "id": 56,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "19",
+        "summary": "ویرایش مشخصات محصول «فن تسکو TSCO TFAN15» (image_url)",
+        "details": {
+          "sku": "32020080023",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTFAN15.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 2100000,
+          "previousPrice": 2100000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T08:13:03+00:00"
+      },
+      {
+        "id": 57,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "11",
+        "summary": "ویرایش مشخصات محصول «گیفت تسکو جعبه ابزار TSCO TOOL BOX01» (image_url)",
+        "details": {
+          "sku": "3408044",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTSCO-TOOL-BOX01.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 3500000,
+          "previousPrice": 3500000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T08:17:01+00:00"
+      },
+      {
+        "id": 58,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "31",
+        "summary": "ویرایش مشخصات محصول «ایربادز تسکو TH6363 OWS» (image_url)",
+        "details": {
+          "sku": "31100010144",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTH6363.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 4310000,
+          "previousPrice": 4310000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T08:19:29+00:00"
+      },
+      {
+        "id": 59,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "34",
+        "summary": "ویرایش مشخصات محصول «ایربادز تسکو TH6315 TWS» (image_url)",
+        "details": {
+          "sku": "31100010162",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2F6315.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 3087000,
+          "previousPrice": 3087000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T08:19:47+00:00"
+      },
+      {
+        "id": 60,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "35",
+        "summary": "ویرایش مشخصات محصول «میکروفون یقه ای تسکو TMIC5007» (image_url)",
+        "details": {
+          "sku": "3304008",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTMIC5007.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 3487000,
+          "previousPrice": 3487000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T08:21:15+00:00"
+      },
+      {
+        "id": 61,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "36",
+        "summary": "ویرایش مشخصات محصول «ماوس وایرلس تسکو TSCO TM780W» (image_url)",
+        "details": {
+          "sku": "31010020132",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTM780W.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 2811000,
+          "previousPrice": 2811000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T08:22:25+00:00"
+      },
+      {
+        "id": 62,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "4",
+        "summary": "ویرایش مشخصات محصول «مسواک برقی تسکو» (image_url)",
+        "details": {
+          "sku": "TSCO-TOOTHBRUSH-001",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTSCO-TOOTHBRUSH-001.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 4000000,
+          "previousPrice": 4000000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T08:33:56+00:00"
+      },
+      {
+        "id": 63,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "21",
+        "summary": "ویرایش مشخصات محصول «خودکار B3A» (image_url)",
+        "details": {
+          "sku": "34070010047",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FB3A.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/Gemini_Generated_Image_4ilpsv4ilpsv4ilp.png?versionId="
+            }
+          },
+          "newPrice": 150000,
+          "previousPrice": 150000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T08:36:33+00:00"
+      },
+      {
+        "id": 64,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "USER_CREATED",
+        "resource": "users",
+        "resource_id": "13",
+        "summary": "ایجاد کاربر جدید «Akbarpourb2b» با نقش b2b",
+        "details": {
+          "role": "b2b",
+          "username": "Akbarpourb2b",
+          "companyId": 2,
+          "accessScope": "COMPANY"
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T08:43:54+00:00"
+      },
+      {
+        "id": 65,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "USER_CREATED",
+        "resource": "users",
+        "resource_id": "14",
+        "summary": "ایجاد کاربر جدید «Bidarib2b» با نقش b2b",
+        "details": {
+          "role": "b2b",
+          "username": "Bidarib2b",
+          "companyId": 2,
+          "accessScope": "COMPANY"
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T08:44:37+00:00"
+      },
+      {
+        "id": 66,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "AUTH_LOGOUT",
+        "resource": "auth",
+        "resource_id": "5",
+        "summary": "خروج کاربر «habibetoon» از پنل",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T08:46:57+00:00"
+      },
+      {
+        "id": 67,
+        "actor_user_id": 14,
+        "actor_username": "Bidarib2b",
+        "actor_name": "نازنین بیداری",
+        "actor_role": "b2b",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "14",
+        "summary": "ورود موفق کاربر «Bidarib2b» (نقش: b2b)",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T08:47:06+00:00"
+      },
+      {
+        "id": 68,
+        "actor_user_id": null,
+        "actor_username": "admin",
+        "actor_name": "مدیر سیستم",
+        "actor_role": "admin",
+        "action": "USER_UPDATED",
+        "resource": "users",
+        "resource_id": "14",
+        "summary": "ویرایش حساب کاربر «Bidarib2b»",
+        "details": {
+          "role": "b2b",
+          "isActive": true,
+          "username": "Bidarib2b",
+          "accessScope": "ALL",
+          "passwordChanged": false,
+          "updatedAttrPermissionsCount": 9
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "WARNING",
+        "created_at": "2026-12-14T08:47:32+00:00"
+      },
+      {
+        "id": 69,
+        "actor_user_id": 14,
+        "actor_username": "Bidarib2b",
+        "actor_name": "نازنین بیداری",
+        "actor_role": "b2b",
+        "action": "GIFT_REQUEST_STATUS_CHANGED",
+        "resource": "gift_requests",
+        "resource_id": "6",
+        "summary": "تغییر وضعیت درخواست TSCO-2026-21297CBA58E1 از در انتظار تایید به تایید شده",
+        "details": {
+          "nextStatus": "CONFIRMED",
+          "trackingCode": "TSCO-2026-21297CBA58E1",
+          "updatedFields": [
+            "status"
+          ],
+          "previousStatus": "AWAITING_CONFIRMATION"
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T09:46:35+00:00"
+      },
+      {
+        "id": 70,
+        "actor_user_id": 14,
+        "actor_username": "Bidarib2b",
+        "actor_name": "نازنین بیداری",
+        "actor_role": "b2b",
+        "action": "AUTH_LOGOUT",
+        "resource": "auth",
+        "resource_id": "14",
+        "summary": "خروج کاربر «Bidarib2b» از پنل",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T09:46:38+00:00"
+      },
+      {
+        "id": 71,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "AUTH_LOGIN_FAILED",
+        "resource": "auth",
+        "resource_id": "5",
+        "summary": "تلاش ناموفق برای ورود با نام کاربری «habibetoon»",
+        "details": {
+          "reason": "invalid_password"
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "WARNING",
+        "created_at": "2026-12-14T09:46:48+00:00"
+      },
+      {
+        "id": 72,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "5",
+        "summary": "ورود موفق کاربر «habibetoon» (نقش: owner)",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T09:46:55+00:00"
+      },
+      {
+        "id": 73,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "USER_UPDATED",
+        "resource": "users",
+        "resource_id": "1",
+        "summary": "ویرایش حساب کاربر «admin»",
+        "details": {
+          "role": "admin",
+          "isActive": true,
+          "username": "admin",
+          "accessScope": "ALL",
+          "passwordChanged": false,
+          "updatedAttrPermissionsCount": 9
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "WARNING",
+        "created_at": "2026-12-14T11:50:39+00:00"
+      },
+      {
+        "id": 74,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "USER_DELETED",
+        "resource": "users",
+        "resource_id": "1",
+        "summary": "حذف حساب کاربر «admin» (نقش: admin)",
+        "details": {
+          "deletedRole": "admin",
+          "deletedUsername": "admin"
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "CRITICAL",
+        "created_at": "2026-12-14T12:24:50+00:00"
+      },
+      {
+        "id": 75,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "USER_CREATED",
+        "resource": "users",
+        "resource_id": "15",
+        "summary": "ایجاد کاربر جدید «forouzande» با نقش admin",
+        "details": {
+          "role": "admin",
+          "username": "forouzande",
+          "companyId": null,
+          "accessScope": "ALL"
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T12:26:17+00:00"
+      },
+      {
+        "id": 76,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "5",
+        "summary": "ورود موفق کاربر «habibetoon» (نقش: owner)",
+        "details": null,
+        "ip_address": "127.0.0.1",
+        "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.22621.4249",
+        "severity": "INFO",
+        "created_at": "2026-12-14T12:43:26+00:00"
+      },
+      {
+        "id": 77,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "5",
+        "summary": "ورود موفق کاربر «habibetoon» (نقش: owner)",
+        "details": null,
+        "ip_address": "127.0.0.1",
+        "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.22621.4249",
+        "severity": "INFO",
+        "created_at": "2026-12-14T12:43:52+00:00"
+      },
+      {
+        "id": 78,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "GIFT_REQUESTS_EXPORTED",
+        "resource": "gift_requests",
+        "resource_id": null,
+        "summary": "دانلود خروجی اکسل 6 درخواست هدیه توسط «habibetoon»",
+        "details": {
+          "query": null,
+          "status": null,
+          "boxCode": null,
+          "exportedCount": 6
+        },
+        "ip_address": "127.0.0.1",
+        "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.22621.4249",
+        "severity": "INFO",
+        "created_at": "2026-12-14T12:43:52+00:00"
+      },
+      {
+        "id": 79,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "GIFT_REQUESTS_EXPORTED",
+        "resource": "gift_requests",
+        "resource_id": null,
+        "summary": "دانلود خروجی اکسل 6 درخواست هدیه توسط «habibetoon»",
+        "details": {
+          "query": null,
+          "status": null,
+          "boxCode": null,
+          "exportedCount": 6
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T12:45:52+00:00"
+      },
+      {
+        "id": 80,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "GIFT_REQUESTS_EXPORTED",
+        "resource": "gift_requests",
+        "resource_id": null,
+        "summary": "دانلود خروجی اکسل 6 درخواست هدیه توسط «habibetoon»",
+        "details": {
+          "query": null,
+          "status": null,
+          "boxCode": null,
+          "exportedCount": 6
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T12:49:05+00:00"
+      },
+      {
+        "id": 81,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "1",
+        "summary": "ویرایش مشخصات محصول «TSCO T-LIFE03 ماساژور» (image_url)",
+        "details": {
+          "sku": "33070010001",
+          "changes": {
+            "image_url": {
+              "to": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTLIFE03.png?versionId=",
+              "from": "https://tscob2g.s3.ir-central1.arvanstorage.ir/products%2FTLIFE03.jpg?versionId="
+            }
+          },
+          "newPrice": 12193000,
+          "previousPrice": 12193000,
+          "updatedFields": [
+            "image_url"
+          ]
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T13:26:32+00:00"
+      },
+      {
+        "id": 82,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "PRODUCT_UPDATED",
+        "resource": "products",
+        "resource_id": "1",
+        "summary": "ویرایش مشخصات محصول «TSCO T-LIFE03 ماساژور» (بدون تغییر)",
+        "details": {
+          "sku": "33070010001",
+          "changes": {},
+          "newPrice": 12193000,
+          "previousPrice": 12193000,
+          "updatedFields": []
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-14T13:27:12+00:00"
+      }
+    ]
+  }
+}

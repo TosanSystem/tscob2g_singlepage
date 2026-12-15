@@ -14,6 +14,7 @@
     "db:migrate:deploy": "prisma migrate deploy",
     "db:migrate:status": "prisma migrate status",
     "db:seed": "prisma db seed",
+    "db:export-seed": "node prisma/export-seed.mjs",
     "db:studio": "prisma studio"
   },
   "dependencies": {
