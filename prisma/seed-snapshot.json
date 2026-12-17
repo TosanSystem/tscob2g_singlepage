@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-15T05:50:58.269Z",
+  "exportedAt": "2026-12-17T05:55:06.070Z",
   "tables": {
     "box_sizes": [
       {
@@ -1292,6 +1292,12 @@
         "company_name": "رصد",
         "registration_number": null,
         "created_at": "2026-12-14T05:55:57+00:00"
+      },
+      {
+        "id": 6,
+        "company_name": "kl",
+        "registration_number": null,
+        "created_at": "2026-12-15T13:09:26+00:00"
       }
     ],
     "users": [
@@ -1909,13 +1915,13 @@
         "visitor_requests": [
           "corporate_gifts_price_list"
         ],
-        "status": "READY_FOR_DELIVERY",
+        "status": "DELIVERED",
         "assigned_to_user_id": null,
         "confirmed_by_user_id": null,
         "confirmed_at": null,
-        "delivered_at": null,
+        "delivered_at": "2026-12-15T10:04:06+00:00",
         "submitted_at": "2026-12-13T11:23:25+00:00",
-        "updated_at": "2026-12-14T07:25:12+00:00"
+        "updated_at": "2026-12-15T10:04:06+00:00"
       },
       {
         "id": 3,
@@ -2020,6 +2026,136 @@
         "delivered_at": null,
         "submitted_at": "2026-12-14T05:55:57+00:00",
         "updated_at": "2026-12-14T09:46:35+00:00"
+      },
+      {
+        "id": 7,
+        "tracking_code": "TSCO-2026-5282CFDB1FF2",
+        "company_id": 2,
+        "box_size_id": 2,
+        "box_grade": "NORMAL",
+        "box_price_snapshot": 350000,
+        "total_price_snapshot": 19145000,
+        "company_name_snapshot": "توسن سیستم",
+        "registration_number_snapshot": null,
+        "contact_name": "بهداروندی",
+        "contact_job_title": "CEO",
+        "contact_phone": "09306688810",
+        "contact_email": null,
+        "customer_notes": null,
+        "visitor_requests": [
+          "corporate_catalog_and_price_list"
+        ],
+        "status": "AWAITING_CONFIRMATION",
+        "assigned_to_user_id": null,
+        "confirmed_by_user_id": null,
+        "confirmed_at": null,
+        "delivered_at": null,
+        "submitted_at": "2026-12-15T05:58:16+00:00",
+        "updated_at": "2026-12-15T05:58:16+00:00"
+      },
+      {
+        "id": 8,
+        "tracking_code": "TSCO-2026-F6E0EEAC4A4E",
+        "company_id": 2,
+        "box_size_id": 3,
+        "box_grade": "C",
+        "box_price_snapshot": 750000,
+        "total_price_snapshot": 10459000,
+        "company_name_snapshot": "توسن سیستم",
+        "registration_number_snapshot": null,
+        "contact_name": "بهداروندی",
+        "contact_job_title": "سازنده",
+        "contact_phone": "09306688810",
+        "contact_email": null,
+        "customer_notes": null,
+        "visitor_requests": [
+          "corporate_catalog_and_price_list"
+        ],
+        "status": "AWAITING_CONFIRMATION",
+        "assigned_to_user_id": null,
+        "confirmed_by_user_id": null,
+        "confirmed_at": null,
+        "delivered_at": null,
+        "submitted_at": "2026-12-15T10:03:05+00:00",
+        "updated_at": "2026-12-15T10:03:05+00:00"
+      },
+      {
+        "id": 9,
+        "tracking_code": "TSCO-2026-D296071CAC4D",
+        "company_id": 3,
+        "box_size_id": 3,
+        "box_grade": "A",
+        "box_price_snapshot": 1600000,
+        "total_price_snapshot": 28588000,
+        "company_name_snapshot": "تسکو",
+        "registration_number_snapshot": null,
+        "contact_name": "فروزنده",
+        "contact_job_title": "کارمند",
+        "contact_phone": "۰۹۱۲۲۵۸۳۷۳۱",
+        "contact_email": null,
+        "customer_notes": null,
+        "visitor_requests": [
+          "corporate_catalog_and_price_list"
+        ],
+        "status": "AWAITING_CONFIRMATION",
+        "assigned_to_user_id": null,
+        "confirmed_by_user_id": null,
+        "confirmed_at": null,
+        "delivered_at": null,
+        "submitted_at": "2026-12-15T11:46:41+00:00",
+        "updated_at": "2026-12-15T11:46:41+00:00"
+      },
+      {
+        "id": 10,
+        "tracking_code": "TSCO-2026-698B0ADCD359",
+        "company_id": 6,
+        "box_size_id": 2,
+        "box_grade": "C",
+        "box_price_snapshot": 550000,
+        "total_price_snapshot": 21348000,
+        "company_name_snapshot": "kl",
+        "registration_number_snapshot": null,
+        "contact_name": "TSCO",
+        "contact_job_title": "bhjk",
+        "contact_phone": "09960218023",
+        "contact_email": null,
+        "customer_notes": null,
+        "visitor_requests": [
+          "corporate_catalog_and_price_list"
+        ],
+        "status": "AWAITING_CONFIRMATION",
+        "assigned_to_user_id": null,
+        "confirmed_by_user_id": null,
+        "confirmed_at": null,
+        "delivered_at": null,
+        "submitted_at": "2026-12-15T13:09:26+00:00",
+        "updated_at": "2026-12-15T13:09:26+00:00"
+      },
+      {
+        "id": 11,
+        "tracking_code": "TSCO-2026-101AB832B0FD",
+        "company_id": 2,
+        "box_size_id": 2,
+        "box_grade": "NORMAL",
+        "box_price_snapshot": 350000,
+        "total_price_snapshot": 27338000,
+        "company_name_snapshot": "توسن سیستم",
+        "registration_number_snapshot": null,
+        "contact_name": "بهداروندی",
+        "contact_job_title": "سازنده",
+        "contact_phone": "09306688810",
+        "contact_email": null,
+        "customer_notes": null,
+        "visitor_requests": [
+          "corporate_catalog_and_price_list"
+        ],
+        "status": "AWAITING_CONFIRMATION",
+        "assigned_to_user_id": null,
+        "confirmed_by_user_id": null,
+        "confirmed_at": null,
+        "delivered_at": null,
+        "submitted_at": "2026-12-16T07:03:13+00:00",
+        "updated_at": "2026-12-16T07:03:13+00:00"
       }
     ],
     "gift_request_items": [
@@ -2202,6 +2338,166 @@
         "unit_price_snapshot": 766000,
         "quantity": 1,
         "created_at": "2026-12-14T05:55:57+00:00"
+      },
+      {
+        "id": 19,
+        "gift_request_id": 7,
+        "product_id": 2,
+        "product_name_snapshot": "TSCO T-LIFE21 ماساژور",
+        "sku_snapshot": "33070010004",
+        "unit_price_snapshot": 8605000,
+        "quantity": 1,
+        "created_at": "2026-12-15T05:58:16+00:00"
+      },
+      {
+        "id": 20,
+        "gift_request_id": 7,
+        "product_id": 3,
+        "product_name_snapshot": "گیفت تسکو اتو مو TSCO TPC-ST01",
+        "sku_snapshot": "3408037",
+        "unit_price_snapshot": 6190000,
+        "quantity": 1,
+        "created_at": "2026-12-15T05:58:16+00:00"
+      },
+      {
+        "id": 21,
+        "gift_request_id": 7,
+        "product_id": 4,
+        "product_name_snapshot": "مسواک برقی تسکو",
+        "sku_snapshot": "TSCO-TOOTHBRUSH-001",
+        "unit_price_snapshot": 4000000,
+        "quantity": 1,
+        "created_at": "2026-12-15T05:58:16+00:00"
+      },
+      {
+        "id": 22,
+        "gift_request_id": 8,
+        "product_id": 17,
+        "product_name_snapshot": "اجاق گاز 3 مشعل porodo",
+        "sku_snapshot": "34070050030",
+        "unit_price_snapshot": 5200000,
+        "quantity": 1,
+        "created_at": "2026-12-15T10:03:05+00:00"
+      },
+      {
+        "id": 23,
+        "gift_request_id": 8,
+        "product_id": 21,
+        "product_name_snapshot": "خودکار B3A",
+        "sku_snapshot": "34070010047",
+        "unit_price_snapshot": 150000,
+        "quantity": 1,
+        "created_at": "2026-12-15T10:03:05+00:00"
+      },
+      {
+        "id": 24,
+        "gift_request_id": 8,
+        "product_id": 19,
+        "product_name_snapshot": "فن تسکو TSCO TFAN15",
+        "sku_snapshot": "32020080023",
+        "unit_price_snapshot": 2100000,
+        "quantity": 1,
+        "created_at": "2026-12-15T10:03:05+00:00"
+      },
+      {
+        "id": 25,
+        "gift_request_id": 8,
+        "product_id": 18,
+        "product_name_snapshot": "ماوس وایرلس تسکو TSCO TM840W",
+        "sku_snapshot": "TSCO-TM840W",
+        "unit_price_snapshot": 1000000,
+        "quantity": 1,
+        "created_at": "2026-12-15T10:03:05+00:00"
+      },
+      {
+        "id": 26,
+        "gift_request_id": 8,
+        "product_id": 20,
+        "product_name_snapshot": "هولدر موبایل تسکو THL1219",
+        "sku_snapshot": "32020060026",
+        "unit_price_snapshot": 1259000,
+        "quantity": 1,
+        "created_at": "2026-12-15T10:03:05+00:00"
+      },
+      {
+        "id": 27,
+        "gift_request_id": 9,
+        "product_id": 1,
+        "product_name_snapshot": "TSCO T-LIFE03 ماساژور",
+        "sku_snapshot": "33070010001",
+        "unit_price_snapshot": 12193000,
+        "quantity": 1,
+        "created_at": "2026-12-15T11:46:41+00:00"
+      },
+      {
+        "id": 28,
+        "gift_request_id": 9,
+        "product_id": 2,
+        "product_name_snapshot": "TSCO T-LIFE21 ماساژور",
+        "sku_snapshot": "33070010004",
+        "unit_price_snapshot": 8605000,
+        "quantity": 1,
+        "created_at": "2026-12-15T11:46:41+00:00"
+      },
+      {
+        "id": 29,
+        "gift_request_id": 9,
+        "product_id": 3,
+        "product_name_snapshot": "گیفت تسکو اتو مو TSCO TPC-ST01",
+        "sku_snapshot": "3408037",
+        "unit_price_snapshot": 6190000,
+        "quantity": 1,
+        "created_at": "2026-12-15T11:46:41+00:00"
+      },
+      {
+        "id": 30,
+        "gift_request_id": 10,
+        "product_id": 1,
+        "product_name_snapshot": "TSCO T-LIFE03 ماساژور",
+        "sku_snapshot": "33070010001",
+        "unit_price_snapshot": 12193000,
+        "quantity": 1,
+        "created_at": "2026-12-15T13:09:26+00:00"
+      },
+      {
+        "id": 31,
+        "gift_request_id": 10,
+        "product_id": 2,
+        "product_name_snapshot": "TSCO T-LIFE21 ماساژور",
+        "sku_snapshot": "33070010004",
+        "unit_price_snapshot": 8605000,
+        "quantity": 1,
+        "created_at": "2026-12-15T13:09:26+00:00"
+      },
+      {
+        "id": 32,
+        "gift_request_id": 11,
+        "product_id": 1,
+        "product_name_snapshot": "TSCO T-LIFE03 ماساژور",
+        "sku_snapshot": "33070010001",
+        "unit_price_snapshot": 12193000,
+        "quantity": 1,
+        "created_at": "2026-12-16T07:03:13+00:00"
+      },
+      {
+        "id": 33,
+        "gift_request_id": 11,
+        "product_id": 2,
+        "product_name_snapshot": "TSCO T-LIFE21 ماساژور",
+        "sku_snapshot": "33070010004",
+        "unit_price_snapshot": 8605000,
+        "quantity": 1,
+        "created_at": "2026-12-16T07:03:13+00:00"
+      },
+      {
+        "id": 34,
+        "gift_request_id": 11,
+        "product_id": 3,
+        "product_name_snapshot": "گیفت تسکو اتو مو TSCO TPC-ST01",
+        "sku_snapshot": "3408037",
+        "unit_price_snapshot": 6190000,
+        "quantity": 1,
+        "created_at": "2026-12-16T07:03:13+00:00"
       }
     ],
     "request_history": [
@@ -2270,6 +2566,12 @@
         "gift_request_id": 6,
         "description": "وضعیت سفارش از «در انتظار تایید» به «تایید شده» توسط نازنین بیداری تغییر یافت.",
         "created_at": "2026-12-14T09:46:35+00:00"
+      },
+      {
+        "id": 12,
+        "gift_request_id": 2,
+        "description": "وضعیت سفارش از «آماده ارسال» به «تحویل شده» توسط مالک سیستم تغییر یافت.",
+        "created_at": "2026-12-15T10:04:06+00:00"
       }
     ],
     "notifications": [
@@ -2512,6 +2814,186 @@
         "link_url": "/admin/requests?q=TSCO-2026-EFD3CD00CE46",
         "is_read": 0,
         "created_at": "2026-12-14T07:25:14+00:00"
+      },
+      {
+        "id": 22,
+        "user_id": null,
+        "target_role_id": 1,
+        "gift_request_id": 7,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از توسن سیستم درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-5282CFDB1FF2",
+        "is_read": 0,
+        "created_at": "2026-12-15T05:58:16+00:00"
+      },
+      {
+        "id": 23,
+        "user_id": null,
+        "target_role_id": 2,
+        "gift_request_id": 7,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از توسن سیستم درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-5282CFDB1FF2",
+        "is_read": 0,
+        "created_at": "2026-12-15T05:58:16+00:00"
+      },
+      {
+        "id": 24,
+        "user_id": null,
+        "target_role_id": 5,
+        "gift_request_id": 7,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از توسن سیستم درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-5282CFDB1FF2",
+        "is_read": 1,
+        "created_at": "2026-12-15T05:58:16+00:00"
+      },
+      {
+        "id": 25,
+        "user_id": null,
+        "target_role_id": 1,
+        "gift_request_id": 8,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از توسن سیستم درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-F6E0EEAC4A4E",
+        "is_read": 0,
+        "created_at": "2026-12-15T10:03:05+00:00"
+      },
+      {
+        "id": 26,
+        "user_id": null,
+        "target_role_id": 2,
+        "gift_request_id": 8,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از توسن سیستم درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-F6E0EEAC4A4E",
+        "is_read": 0,
+        "created_at": "2026-12-15T10:03:05+00:00"
+      },
+      {
+        "id": 27,
+        "user_id": null,
+        "target_role_id": 5,
+        "gift_request_id": 8,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از توسن سیستم درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-F6E0EEAC4A4E",
+        "is_read": 1,
+        "created_at": "2026-12-15T10:03:05+00:00"
+      },
+      {
+        "id": 28,
+        "user_id": null,
+        "target_role_id": 1,
+        "gift_request_id": 9,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "فروزنده از تسکو درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-D296071CAC4D",
+        "is_read": 0,
+        "created_at": "2026-12-15T11:46:41+00:00"
+      },
+      {
+        "id": 29,
+        "user_id": null,
+        "target_role_id": 2,
+        "gift_request_id": 9,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "فروزنده از تسکو درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-D296071CAC4D",
+        "is_read": 0,
+        "created_at": "2026-12-15T11:46:41+00:00"
+      },
+      {
+        "id": 30,
+        "user_id": null,
+        "target_role_id": 5,
+        "gift_request_id": 9,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "فروزنده از تسکو درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-D296071CAC4D",
+        "is_read": 1,
+        "created_at": "2026-12-15T11:46:41+00:00"
+      },
+      {
+        "id": 31,
+        "user_id": null,
+        "target_role_id": 1,
+        "gift_request_id": 10,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "TSCO از kl درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-698B0ADCD359",
+        "is_read": 0,
+        "created_at": "2026-12-15T13:09:26+00:00"
+      },
+      {
+        "id": 32,
+        "user_id": null,
+        "target_role_id": 2,
+        "gift_request_id": 10,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "TSCO از kl درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-698B0ADCD359",
+        "is_read": 0,
+        "created_at": "2026-12-15T13:09:26+00:00"
+      },
+      {
+        "id": 33,
+        "user_id": null,
+        "target_role_id": 5,
+        "gift_request_id": 10,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "TSCO از kl درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-698B0ADCD359",
+        "is_read": 1,
+        "created_at": "2026-12-15T13:09:26+00:00"
+      },
+      {
+        "id": 34,
+        "user_id": null,
+        "target_role_id": 1,
+        "gift_request_id": 11,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از توسن سیستم درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-101AB832B0FD",
+        "is_read": 0,
+        "created_at": "2026-12-16T07:03:13+00:00"
+      },
+      {
+        "id": 35,
+        "user_id": null,
+        "target_role_id": 2,
+        "gift_request_id": 11,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از توسن سیستم درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-101AB832B0FD",
+        "is_read": 0,
+        "created_at": "2026-12-16T07:03:13+00:00"
+      },
+      {
+        "id": 36,
+        "user_id": null,
+        "target_role_id": 5,
+        "gift_request_id": 11,
+        "type": "NEW_REQUEST",
+        "title": "درخواست هدیه جدید ثبت شد",
+        "description": "بهداروندی از توسن سیستم درخواست جدید ثبت کرد.",
+        "link_url": "/admin/requests?q=TSCO-2026-101AB832B0FD",
+        "is_read": 1,
+        "created_at": "2026-12-16T07:03:13+00:00"
       }
     ],
     "audit_logs": [
@@ -4448,6 +4930,298 @@
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
         "severity": "INFO",
         "created_at": "2026-12-14T13:27:12+00:00"
+      },
+      {
+        "id": 83,
+        "actor_user_id": null,
+        "actor_username": "بهداروندی",
+        "actor_name": "بهداروندی",
+        "actor_role": "visitor",
+        "action": "GIFT_REQUEST_SUBMITTED",
+        "resource": "gift_requests",
+        "resource_id": "7",
+        "summary": "ثبت درخواست هدیه جدید TSCO-2026-5282CFDB1FF2 برای شرکت «توسن سیستم»",
+        "details": {
+          "boxCode": "M",
+          "boxGrade": "NORMAL",
+          "itemCount": 3,
+          "companyName": "توسن سیستم",
+          "trackingCode": "TSCO-2026-5282CFDB1FF2",
+          "totalPriceSnapshot": 19145000
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-15T05:58:16+00:00"
+      },
+      {
+        "id": 84,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "5",
+        "summary": "ورود موفق کاربر «habibetoon» (نقش: owner)",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-15T05:58:34+00:00"
+      },
+      {
+        "id": 85,
+        "actor_user_id": null,
+        "actor_username": "بهداروندی",
+        "actor_name": "بهداروندی",
+        "actor_role": "visitor",
+        "action": "GIFT_REQUEST_SUBMITTED",
+        "resource": "gift_requests",
+        "resource_id": "8",
+        "summary": "ثبت درخواست هدیه جدید TSCO-2026-F6E0EEAC4A4E برای شرکت «توسن سیستم»",
+        "details": {
+          "boxCode": "L",
+          "boxGrade": "C",
+          "itemCount": 5,
+          "companyName": "توسن سیستم",
+          "trackingCode": "TSCO-2026-F6E0EEAC4A4E",
+          "totalPriceSnapshot": 10459000
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-15T10:03:05+00:00"
+      },
+      {
+        "id": 86,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "GIFT_REQUEST_STATUS_CHANGED",
+        "resource": "gift_requests",
+        "resource_id": "2",
+        "summary": "تغییر وضعیت درخواست TSCO-2026-48D2C128BE71 از آماده ارسال به تحویل شده",
+        "details": {
+          "nextStatus": "DELIVERED",
+          "trackingCode": "TSCO-2026-48D2C128BE71",
+          "updatedFields": [
+            "status"
+          ],
+          "previousStatus": "READY_FOR_DELIVERY"
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-15T10:04:06+00:00"
+      },
+      {
+        "id": 87,
+        "actor_user_id": 15,
+        "actor_username": "forouzande",
+        "actor_name": "ثمانه فروزنده",
+        "actor_role": "admin",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "15",
+        "summary": "ورود موفق کاربر «forouzande» (نقش: admin)",
+        "details": null,
+        "ip_address": "::ffff:192.168.20.122",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-15T11:42:08+00:00"
+      },
+      {
+        "id": 88,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "5",
+        "summary": "ورود موفق کاربر «habibetoon» (نقش: owner)",
+        "details": null,
+        "ip_address": "::ffff:192.168.20.122",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-15T11:42:27+00:00"
+      },
+      {
+        "id": 89,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "5",
+        "summary": "ورود موفق کاربر «habibetoon» (نقش: owner)",
+        "details": null,
+        "ip_address": "::ffff:192.168.20.122",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-15T11:44:54+00:00"
+      },
+      {
+        "id": 90,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "GIFT_REQUESTS_EXPORTED",
+        "resource": "gift_requests",
+        "resource_id": null,
+        "summary": "دانلود خروجی اکسل 8 درخواست هدیه توسط «habibetoon»",
+        "details": {
+          "query": null,
+          "status": null,
+          "boxCode": null,
+          "exportedCount": 8
+        },
+        "ip_address": "::ffff:192.168.20.122",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-15T11:45:27+00:00"
+      },
+      {
+        "id": 91,
+        "actor_user_id": null,
+        "actor_username": "فروزنده",
+        "actor_name": "فروزنده",
+        "actor_role": "visitor",
+        "action": "GIFT_REQUEST_SUBMITTED",
+        "resource": "gift_requests",
+        "resource_id": "9",
+        "summary": "ثبت درخواست هدیه جدید TSCO-2026-D296071CAC4D برای شرکت «تسکو»",
+        "details": {
+          "boxCode": "L",
+          "boxGrade": "A",
+          "itemCount": 3,
+          "companyName": "تسکو",
+          "trackingCode": "TSCO-2026-D296071CAC4D",
+          "totalPriceSnapshot": 28588000
+        },
+        "ip_address": "::ffff:192.168.20.122",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-15T11:46:41+00:00"
+      },
+      {
+        "id": 92,
+        "actor_user_id": null,
+        "actor_username": "TSCO",
+        "actor_name": "TSCO",
+        "actor_role": "visitor",
+        "action": "GIFT_REQUEST_SUBMITTED",
+        "resource": "gift_requests",
+        "resource_id": "10",
+        "summary": "ثبت درخواست هدیه جدید TSCO-2026-698B0ADCD359 برای شرکت «kl»",
+        "details": {
+          "boxCode": "M",
+          "boxGrade": "C",
+          "itemCount": 2,
+          "companyName": "kl",
+          "trackingCode": "TSCO-2026-698B0ADCD359",
+          "totalPriceSnapshot": 21348000
+        },
+        "ip_address": "::ffff:192.168.20.48",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-15T13:09:26+00:00"
+      },
+      {
+        "id": 93,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "5",
+        "summary": "ورود موفق کاربر «habibetoon» (نقش: owner)",
+        "details": null,
+        "ip_address": "::ffff:192.168.20.48",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-15T13:09:57+00:00"
+      },
+      {
+        "id": 94,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "AUTH_LOGOUT",
+        "resource": "auth",
+        "resource_id": "5",
+        "summary": "خروج کاربر «habibetoon» از پنل",
+        "details": null,
+        "ip_address": "::ffff:192.168.20.48",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-15T13:11:11+00:00"
+      },
+      {
+        "id": 95,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "AUTH_LOGIN_SUCCESS",
+        "resource": "auth",
+        "resource_id": "5",
+        "summary": "ورود موفق کاربر «habibetoon» (نقش: owner)",
+        "details": null,
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-16T05:01:21+00:00"
+      },
+      {
+        "id": 96,
+        "actor_user_id": null,
+        "actor_username": "بهداروندی",
+        "actor_name": "بهداروندی",
+        "actor_role": "visitor",
+        "action": "GIFT_REQUEST_SUBMITTED",
+        "resource": "gift_requests",
+        "resource_id": "11",
+        "summary": "ثبت درخواست هدیه جدید TSCO-2026-101AB832B0FD برای شرکت «توسن سیستم»",
+        "details": {
+          "boxCode": "M",
+          "boxGrade": "NORMAL",
+          "itemCount": 3,
+          "companyName": "توسن سیستم",
+          "trackingCode": "TSCO-2026-101AB832B0FD",
+          "totalPriceSnapshot": 27338000
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-16T07:03:13+00:00"
+      },
+      {
+        "id": 97,
+        "actor_user_id": 5,
+        "actor_username": "habibetoon",
+        "actor_name": "مالک سیستم",
+        "actor_role": "owner",
+        "action": "GIFT_REQUESTS_EXPORTED",
+        "resource": "gift_requests",
+        "resource_id": null,
+        "summary": "دانلود خروجی اکسل 11 درخواست هدیه توسط «habibetoon»",
+        "details": {
+          "query": null,
+          "status": null,
+          "boxCode": null,
+          "exportedCount": 11
+        },
+        "ip_address": "::1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "severity": "INFO",
+        "created_at": "2026-12-16T07:05:15+00:00"
       }
     ]
   }
