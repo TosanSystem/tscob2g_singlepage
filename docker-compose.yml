@@ -6,12 +6,10 @@ services:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-tscob2g_root_pass}
-      MYSQL_DATABASE: ${DATABASE_NAME:-tscob2g_singlepage}
-      MYSQL_USER: ${DATABASE_USER:-tscob2g}
-      MYSQL_PASSWORD: ${DATABASE_PASSWORD:-tscob2g_pass}
-    ports:
-      - "${DB_PORT:-3307}:3306"
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is required}
+      MYSQL_DATABASE: ${DATABASE_NAME:?DATABASE_NAME is required}
+      MYSQL_USER: ${DATABASE_USER:?DATABASE_USER is required}
+      MYSQL_PASSWORD: ${DATABASE_PASSWORD:?DATABASE_PASSWORD is required}
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
@@ -24,7 +22,7 @@ services:
           "127.0.0.1",
           "-u",
           "root",
-          "-p${MYSQL_ROOT_PASSWORD:-tscob2g_root_pass}",
+          "-p${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is required}",
         ]
       interval: 5s
       timeout: 5s
@@ -42,13 +40,13 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: mysql://${DATABASE_USER:-tscob2g}:${DATABASE_PASSWORD:-tscob2g_pass}@db:3306/${DATABASE_NAME:-tscob2g_singlepage}?allowPublicKeyRetrieval=true
+      DATABASE_URL: mysql://${DATABASE_USER:?DATABASE_USER is required}:${DATABASE_PASSWORD:?DATABASE_PASSWORD is required}@db:3306/${DATABASE_NAME:?DATABASE_NAME is required}?allowPublicKeyRetrieval=true
       DATABASE_HOST: db
       DATABASE_PORT: "3306"
-      DATABASE_USER: ${DATABASE_USER:-tscob2g}
-      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-tscob2g_pass}
-      DATABASE_NAME: ${DATABASE_NAME:-tscob2g_singlepage}
-      SEED_ONLY_IF_EMPTY: ${SEED_ONLY_IF_EMPTY:-true}
+      DATABASE_USER: ${DATABASE_USER:?DATABASE_USER is required}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:?DATABASE_PASSWORD is required}
+      DATABASE_NAME: ${DATABASE_NAME:?DATABASE_NAME is required}
+      SEED_ONLY_IF_EMPTY: "true"
 
   app:
     image: tscob2g-app:latest
@@ -63,16 +61,16 @@ services:
       db-init:
         condition: service_completed_successfully
     ports:
-      - "${APP_PORT:-3000}:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       NODE_ENV: production
-      DATABASE_URL: mysql://${DATABASE_USER:-tscob2g}:${DATABASE_PASSWORD:-tscob2g_pass}@db:3306/${DATABASE_NAME:-tscob2g_singlepage}?allowPublicKeyRetrieval=true
+      DATABASE_URL: mysql://${DATABASE_USER:?DATABASE_USER is required}:${DATABASE_PASSWORD:?DATABASE_PASSWORD is required}@db:3306/${DATABASE_NAME:?DATABASE_NAME is required}?allowPublicKeyRetrieval=true
       DATABASE_HOST: db
       DATABASE_PORT: "3306"
-      DATABASE_USER: ${DATABASE_USER:-tscob2g}
-      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-tscob2g_pass}
-      DATABASE_NAME: ${DATABASE_NAME:-tscob2g_singlepage}
-      JWT_SECRET: ${JWT_SECRET:-change-this-tsco-jwt-secret-key-min-32-chars}
+      DATABASE_USER: ${DATABASE_USER:?DATABASE_USER is required}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:?DATABASE_PASSWORD is required}
+      DATABASE_NAME: ${DATABASE_NAME:?DATABASE_NAME is required}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
 
 volumes:
