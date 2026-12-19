@@ -1,18 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
 import { ImageIcon } from "lucide-react";
-import type { CSSProperties } from "react";
 
 import { useFlyAnimationStore } from "@/features/gift-configurator/stores/fly-animation-store";
-
-type FlyingXStyle = CSSProperties & {
-    "--fly-dx": string;
-};
-
-type FlyingYStyle = CSSProperties & {
-    "--fly-dy": string;
-};
 
 export function FlyingProductLayer() {
     const flyingItems = useFlyAnimationStore((state) => state.flyingItems);
@@ -20,37 +12,37 @@ export function FlyingProductLayer() {
         (state) => state.removeFlyingItem,
     );
 
-    if (flyingItems.length === 0) return null;
-
     return (
         <div
             aria-hidden="true"
             className="pointer-events-none fixed inset-0 z-50 overflow-hidden"
         >
-            {flyingItems.map((item) => {
-                const xStyle: FlyingXStyle = {
-                    left: item.from.x,
-                    top: item.from.y,
-                    width: item.from.width,
-                    height: item.from.height,
-                    "--fly-dx": `${item.dx}px`,
-                };
-
-                const yStyle: FlyingYStyle = {
-                    "--fly-dy": `${item.dy}px`,
-                };
-
-                return (
-                    <div
+            <AnimatePresence>
+                {flyingItems.map((item) => (
+                    <motion.div
                         key={item.id}
-                        style={xStyle}
-                        onAnimationEnd={() => removeFlyingItem(item.id)}
-                        className="animate-product-fly-x fixed"
+                        style={{
+                            left: item.from.x,
+                            top: item.from.y,
+                            width: item.from.width,
+                            height: item.from.height,
+                        }}
+                        initial={{ x: 0, y: 0, scale: 1, opacity: 1 }}
+                        animate={{
+                            x: [0, item.dx],
+                            y: [0, -52, item.dy + 4, item.dy],
+                            scale: [1, 1.24, 1.12, 1.04],
+                            opacity: [1, 1, 1, 0],
+                        }}
+                        transition={{
+                            duration: 0.76,
+                            times: [0, 0.3, 0.82, 1],
+                            ease: [0.22, 1, 0.36, 1],
+                        }}
+                        onAnimationComplete={() => removeFlyingItem(item.id)}
+                        className="fixed will-change-transform"
                     >
-                        <div
-                            style={yStyle}
-                            className="animate-product-fly-y relative flex h-full w-full items-center justify-center"
-                        >
+                        <div className="relative flex h-full w-full items-center justify-center">
                             {item.imageUrl ? (
                                 <Image
                                     src={item.imageUrl}
@@ -67,9 +59,9 @@ export function FlyingProductLayer() {
                                 />
                             )}
                         </div>
-                    </div>
-                );
-            })}
+                    </motion.div>
+                ))}
+            </AnimatePresence>
         </div>
     );
 }

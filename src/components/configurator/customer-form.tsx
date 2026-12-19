@@ -28,6 +28,7 @@ import {
     VISITOR_REQUEST_OPTIONS,
     type Product,
 } from "@/features/gift-configurator/types";
+import { smoothScrollTo } from "@/lib/smooth-scroll";
 
 const fieldClass =
     "h-10 rounded-lg border-border bg-card text-right text-xs shadow-none placeholder:text-muted-foreground/65 focus-visible:ring-primary";
@@ -84,9 +85,7 @@ export function CustomerForm({ products }: { products: Product[] }) {
                 message: "ابتدا اندازه جعبه هدیه را انتخاب کنید.",
             });
 
-            document
-                .getElementById("box-size")
-                ?.scrollIntoView({ behavior: "smooth" });
+            smoothScrollTo("#box-size", { offset: -20 });
 
             return;
         }
@@ -96,9 +95,7 @@ export function CustomerForm({ products }: { products: Product[] }) {
                 message: "حداقل یک محصول برای جعبه انتخاب کنید.",
             });
 
-            document
-                .getElementById("products")
-                ?.scrollIntoView({ behavior: "smooth" });
+            smoothScrollTo("#products", { offset: -20 });
 
             return;
         }

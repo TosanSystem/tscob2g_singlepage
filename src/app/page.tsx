@@ -8,6 +8,12 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
+    MotionFloat,
+    MotionPage,
+    MotionStagger,
+    MotionStaggerItem,
+} from "@/components/ui/motion";
+import {
     getSiteUrl,
     SITE_DEFAULT_TITLE,
     SITE_DESCRIPTION,
@@ -52,8 +58,9 @@ export default function Home() {
                     __html: JSON.stringify(structuredData),
                 }}
             />
-            <Card className="w-full py-8 sm:py-12">
-                <CardContent className="grid items-center gap-8 px-6 sm:px-10 md:grid-cols-[1.15fr_0.85fr]">
+            <MotionPage className="w-full">
+                <Card className="w-full py-8 sm:py-12">
+                    <CardContent className="grid items-center gap-8 px-6 sm:px-10 md:grid-cols-[1.15fr_0.85fr]">
                     <div className="flex flex-col items-center text-center md:items-start md:text-right">
                         <div className="mb-4 flex flex-col text-primary">
                             <span className="font-sans text-3xl font-black leading-7 tracking-tight">
@@ -83,58 +90,67 @@ export default function Home() {
                             کنید.
                         </p>
 
-                        <div className="mt-6 grid w-full gap-3 sm:grid-cols-3">
-                            <Card size="sm" className="bg-muted/40 py-3">
-                                <CardContent className="flex items-center gap-2.5 px-3 text-right">
-                                    <Award
-                                        size={18}
-                                        className="shrink-0 text-primary"
-                                    />
-                                    <div>
-                                        <p className="text-xs font-bold">
-                                            انتخاب آزاد
-                                        </p>
-                                        <p className="text-[10px] text-muted-foreground">
-                                            محصولات متنوع دیجیتال
-                                        </p>
-                                    </div>
-                                </CardContent>
-                            </Card>
+                        <MotionStagger
+                            delay={0.12}
+                            className="mt-6 grid w-full gap-3 sm:grid-cols-3"
+                        >
+                            <MotionStaggerItem>
+                                <Card size="sm" className="h-full bg-muted/40 py-3">
+                                    <CardContent className="flex items-center gap-2.5 px-3 text-right">
+                                        <Award
+                                            size={18}
+                                            className="shrink-0 text-primary"
+                                        />
+                                        <div>
+                                            <p className="text-xs font-bold">
+                                                انتخاب آزاد
+                                            </p>
+                                            <p className="text-[10px] text-muted-foreground">
+                                                محصولات متنوع دیجیتال
+                                            </p>
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            </MotionStaggerItem>
 
-                            <Card size="sm" className="bg-muted/40 py-3">
-                                <CardContent className="flex items-center gap-2.5 px-3 text-right">
-                                    <Gift
-                                        size={18}
-                                        className="shrink-0 text-primary"
-                                    />
-                                    <div>
-                                        <p className="text-xs font-bold">
-                                            سفارشی‌سازی کامل
-                                        </p>
-                                        <p className="text-[10px] text-muted-foreground">
-                                            مطابق نیاز سازمان شما
-                                        </p>
-                                    </div>
-                                </CardContent>
-                            </Card>
+                            <MotionStaggerItem>
+                                <Card size="sm" className="h-full bg-muted/40 py-3">
+                                    <CardContent className="flex items-center gap-2.5 px-3 text-right">
+                                        <Gift
+                                            size={18}
+                                            className="shrink-0 text-primary"
+                                        />
+                                        <div>
+                                            <p className="text-xs font-bold">
+                                                سفارشی‌سازی کامل
+                                            </p>
+                                            <p className="text-[10px] text-muted-foreground">
+                                                مطابق نیاز سازمان شما
+                                            </p>
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            </MotionStaggerItem>
 
-                            <Card size="sm" className="bg-muted/40 py-3">
-                                <CardContent className="flex items-center gap-2.5 px-3 text-right">
-                                    <Truck
-                                        size={18}
-                                        className="shrink-0 text-primary"
-                                    />
-                                    <div>
-                                        <p className="text-xs font-bold">
-                                            ارسال سراسری
-                                        </p>
-                                        <p className="text-[10px] text-muted-foreground">
-                                            تحویل سریع و مطمئن
-                                        </p>
-                                    </div>
-                                </CardContent>
-                            </Card>
-                        </div>
+                            <MotionStaggerItem>
+                                <Card size="sm" className="h-full bg-muted/40 py-3">
+                                    <CardContent className="flex items-center gap-2.5 px-3 text-right">
+                                        <Truck
+                                            size={18}
+                                            className="shrink-0 text-primary"
+                                        />
+                                        <div>
+                                            <p className="text-xs font-bold">
+                                                ارسال سراسری
+                                            </p>
+                                            <p className="text-[10px] text-muted-foreground">
+                                                تحویل سریع و مطمئن
+                                            </p>
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            </MotionStaggerItem>
+                        </MotionStagger>
 
                         <Link
                             href="/gift"
@@ -149,7 +165,7 @@ export default function Home() {
                         </Link>
                     </div>
 
-                    <div className="relative mx-auto flex aspect-square w-full max-w-72 items-center justify-center rounded-2xl bg-muted/40 p-6">
+                    <MotionFloat className="relative mx-auto flex aspect-square w-full max-w-72 items-center justify-center rounded-2xl bg-muted/40 p-6">
                         <Image
                             src={BoxImage}
                             alt="جعبه هدیه سازمانی TSCO"
@@ -158,9 +174,10 @@ export default function Home() {
                             sizes="(max-width: 768px) 288px, 320px"
                             className="object-contain p-6"
                         />
-                    </div>
+                    </MotionFloat>
                 </CardContent>
             </Card>
+            </MotionPage>
         </main>
     );
 }

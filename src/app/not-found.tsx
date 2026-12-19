@@ -5,6 +5,7 @@ import { ArrowRight, Gift } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { MotionPage } from "@/components/ui/motion";
 
 export const metadata: Metadata = {
     title: "صفحه مورد نظر یافت نشد (۴۰۴)",
@@ -17,7 +18,8 @@ export const metadata: Metadata = {
 export default function NotFound() {
     return (
         <main className="mx-auto flex min-h-screen w-full max-w-lg items-center justify-center px-4 py-10">
-            <Card className="w-full py-8 sm:py-10">
+            <MotionPage className="w-full">
+                <Card className="w-full py-8 sm:py-10">
                 <CardContent className="flex flex-col items-center gap-4 px-6 text-center">
                     <div className="flex flex-col text-primary">
                         <span className="font-sans text-2xl font-black leading-6 tracking-tight">
@@ -64,6 +66,7 @@ export default function NotFound() {
                     </div>
                 </CardContent>
             </Card>
+            </MotionPage>
         </main>
     );
 }

@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { ArrowLeft, PackageCheck, RefreshCw } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { MotionReveal } from "@/components/ui/motion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BoxSelection } from "@/components/configurator/box-selection";
 import { ProductSelection } from "@/components/configurator/product-selection";
@@ -102,44 +103,56 @@ export function GiftConfigurator() {
                     </Card>
                 ) : catalog.data && boxData.data ? (
                     <>
-                        <BoxSelection boxes={boxData.data.boxes} />
-                        <ProductSelection
-                            products={catalog.data.products}
-                            categories={catalog.data.categories}
-                        />
-                        <ConfigurationReview products={catalog.data.products} />
-                        <CustomerForm products={catalog.data.products} />
+                        <MotionReveal>
+                            <BoxSelection boxes={boxData.data.boxes} />
+                        </MotionReveal>
+                        <MotionReveal delay={0.04}>
+                            <ProductSelection
+                                products={catalog.data.products}
+                                categories={catalog.data.categories}
+                            />
+                        </MotionReveal>
+                        <MotionReveal delay={0.04}>
+                            <ConfigurationReview
+                                products={catalog.data.products}
+                            />
+                        </MotionReveal>
+                        <MotionReveal delay={0.04}>
+                            <CustomerForm products={catalog.data.products} />
+                        </MotionReveal>
                     </>
                 ) : null}
-                <footer id="why-tsco">
-                    <Card
-                        size="sm"
-                        className="bg-emerald-50/60 ring-emerald-200"
-                    >
-                        <CardContent className="flex flex-col gap-3 text-xs sm:flex-row sm:items-center sm:justify-between">
-                            <div className="flex items-center gap-2 text-emerald-700">
-                                <PackageCheck size={19} />
-                                <span className="font-semibold">
-                                    انتخابی شایسته برای همکاران و مشتریان شما
+                <MotionReveal delay={0.04}>
+                    <footer id="why-tsco">
+                        <Card
+                            size="sm"
+                            className="bg-emerald-50/60 ring-emerald-200"
+                        >
+                            <CardContent className="flex flex-col gap-3 text-xs sm:flex-row sm:items-center sm:justify-between">
+                                <div className="flex items-center gap-2 text-emerald-700">
+                                    <PackageCheck size={19} />
+                                    <span className="font-semibold">
+                                        انتخابی شایسته برای همکاران و مشتریان شما
+                                    </span>
+                                </div>
+                                <span className="text-muted-foreground">
+                                    تمامی محصولات دارای ضمانت اصالت و کیفیت TSCO
+                                    هستند.
                                 </span>
-                            </div>
-                            <span className="text-muted-foreground">
-                                تمامی محصولات دارای ضمانت اصالت و کیفیت TSCO
-                                هستند.
-                            </span>
-                            <a
-                                href="#gift-top"
-                                className={buttonVariants({
-                                    variant: "link",
-                                    size: "sm",
-                                    className: "gap-2 px-0 font-semibold",
-                                })}
-                            >
-                                بازگشت به بالا <ArrowLeft size={14} />
-                            </a>
-                        </CardContent>
-                    </Card>
-                </footer>
+                                <a
+                                    href="#gift-top"
+                                    className={buttonVariants({
+                                        variant: "link",
+                                        size: "sm",
+                                        className: "gap-2 px-0 font-semibold",
+                                    })}
+                                >
+                                    بازگشت به بالا <ArrowLeft size={14} />
+                                </a>
+                            </CardContent>
+                        </Card>
+                    </footer>
+                </MotionReveal>
             </main>
         </div>
     );

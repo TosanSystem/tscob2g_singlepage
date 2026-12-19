@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Eye, EyeOff, LogIn } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -9,6 +10,7 @@ import { useForm } from "react-hook-form";
 
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { MotionPage } from "@/components/ui/motion";
 import {
     Card,
     CardContent,
@@ -89,7 +91,8 @@ export function LoginForm() {
     }
 
     return (
-        <Card className="w-full py-6 sm:py-8">
+        <MotionPage className="w-full">
+            <Card className="w-full py-6 sm:py-8">
             <CardHeader className="items-center px-6 text-center">
                 <div className="mb-2 flex flex-col items-center text-primary">
                     <span className="font-sans text-3xl font-black leading-7 tracking-tight">
@@ -176,14 +179,21 @@ export function LoginForm() {
                         )}
                     </label>
 
-                    {form.formState.errors.root && (
-                        <p
-                            role="alert"
-                            className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive"
-                        >
-                            {form.formState.errors.root.message}
-                        </p>
-                    )}
+                    <AnimatePresence initial={false}>
+                        {form.formState.errors.root && (
+                            <motion.p
+                                key="login-root-error"
+                                role="alert"
+                                initial={{ opacity: 0, y: -6 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -4 }}
+                                transition={{ duration: 0.22 }}
+                                className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+                            >
+                                {form.formState.errors.root.message}
+                            </motion.p>
+                        )}
+                    </AnimatePresence>
 
                     <Button
                         type="submit"
@@ -212,5 +222,6 @@ export function LoginForm() {
                 </form>
             </CardContent>
         </Card>
+        </MotionPage>
     );
 }

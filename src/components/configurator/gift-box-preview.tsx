@@ -1,11 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
 import { ImageIcon, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { EASE_OUT_EXPO } from "@/components/ui/motion";
 import {
     getBoxVisual,
     type BoxSlotItem,
@@ -77,66 +79,77 @@ export function GiftBoxPreview({
             <div
                 className={`absolute ${visual.innerInsetClass} z-10 grid ${visual.gridClass} place-items-center gap-2 sm:gap-3`}
             >
-                {items.map((slot) => {
-                    const isInFlight =
-                        interactive &&
-                        flyingItems.some(
-                            (flying) => flying.productId === slot.product.id,
-                        );
+                <AnimatePresence mode="popLayout">
+                    {items.map((slot) => {
+                        const isInFlight =
+                            interactive &&
+                            flyingItems.some(
+                                (flying) => flying.productId === slot.product.id,
+                            );
 
-                    return (
-                        <div
-                            key={slot.slotKey}
-                            title={slot.product.name}
-                            style={
-                                isInFlight
-                                    ? { animationDelay: "620ms" }
-                                    : undefined
-                            }
-                            className="animate-box-item-in group relative flex h-full w-full items-center justify-center"
-                        >
-                            <div
-                                className={`relative h-full w-full min-h-12 transition-transform duration-200 ${
-                                    compact
-                                        ? "scale-110"
-                                        : "scale-115 group-hover:scale-120"
-                                }`}
+                        return (
+                            <motion.div
+                                key={slot.slotKey}
+                                layout
+                                title={slot.product.name}
+                                initial={{ opacity: 0, scale: 0.72, y: -14 }}
+                                animate={{ opacity: 1, scale: 1, y: 0 }}
+                                exit={{ opacity: 0, scale: 0.7, y: -8 }}
+                                transition={{
+                                    duration: 0.42,
+                                    delay: isInFlight ? 0.58 : 0,
+                                    ease: EASE_OUT_EXPO,
+                                    layout: {
+                                        type: "spring",
+                                        stiffness: 320,
+                                        damping: 26,
+                                    },
+                                }}
+                                className="group relative flex h-full w-full items-center justify-center"
                             >
-                                {slot.product.image_url ? (
-                                    <Image
-                                        src={slot.product.image_url}
-                                        alt={slot.product.name}
-                                        fill
-                                        sizes={compact ? "88px" : "130px"}
-                                        className="object-contain drop-shadow-md"
-                                    />
-                                ) : (
-                                    <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-                                        <ImageIcon
-                                            size={compact ? 22 : 28}
-                                            strokeWidth={1.5}
-                                        />
-                                    </div>
-                                )}
-                            </div>
-
-                            {interactive && onRemoveItem && (
-                                <Button
-                                    type="button"
-                                    variant="destructive"
-                                    size="icon-xs"
-                                    aria-label={`حذف ${slot.product.name}`}
-                                    onClick={() =>
-                                        onRemoveItem(slot.product.id)
-                                    }
-                                    className="absolute -top-1 -left-1 z-10 size-5 rounded-full opacity-100 shadow-xs transition-opacity sm:opacity-0 sm:group-hover:opacity-100"
+                                <div
+                                    className={`relative h-full w-full min-h-12 transition-transform duration-200 ${
+                                        compact
+                                            ? "scale-110"
+                                            : "scale-115 group-hover:scale-120"
+                                    }`}
                                 >
-                                    <X />
-                                </Button>
-                            )}
-                        </div>
-                    );
-                })}
+                                    {slot.product.image_url ? (
+                                        <Image
+                                            src={slot.product.image_url}
+                                            alt={slot.product.name}
+                                            fill
+                                            sizes={compact ? "88px" : "130px"}
+                                            className="object-contain drop-shadow-md"
+                                        />
+                                    ) : (
+                                        <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+                                            <ImageIcon
+                                                size={compact ? 22 : 28}
+                                                strokeWidth={1.5}
+                                            />
+                                        </div>
+                                    )}
+                                </div>
+
+                                {interactive && onRemoveItem && (
+                                    <Button
+                                        type="button"
+                                        variant="destructive"
+                                        size="icon-xs"
+                                        aria-label={`حذف ${slot.product.name}`}
+                                        onClick={() =>
+                                            onRemoveItem(slot.product.id)
+                                        }
+                                        className="absolute -top-1 -left-1 z-10 size-5 rounded-full opacity-100 shadow-xs transition-opacity sm:opacity-0 sm:group-hover:opacity-100"
+                                    >
+                                        <X />
+                                    </Button>
+                                )}
+                            </motion.div>
+                        );
+                    })}
+                </AnimatePresence>
 
                 {Array.from({ length: emptySlotsCount }).map((_, idx) => (
                     <div
@@ -165,12 +178,17 @@ export function GiftBoxPreview({
             )}
 
             {/* Layer 3: Animated box lid closing over the contents */}
-            <div
+            <motion.div
                 aria-hidden={!lidClosed}
-                className={`pointer-events-none absolute inset-0 z-20 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                initial={false}
+                animate={
                     lidClosed
-                        ? "translate-y-0 scale-100 opacity-100 drop-shadow-xl"
-                        : "-translate-y-10 scale-[1.06] opacity-0"
+                        ? { y: 0, scale: 1, opacity: 1 }
+                        : { y: -42, scale: 1.06, opacity: 0 }
+                }
+                transition={{ duration: 0.72, ease: EASE_OUT_EXPO }}
+                className={`pointer-events-none absolute inset-0 z-20 will-change-transform ${
+                    lidClosed ? "drop-shadow-xl" : ""
                 }`}
             >
                 <Image
@@ -184,7 +202,7 @@ export function GiftBoxPreview({
                     sizes={compact ? "300px" : "(max-width: 640px) 90vw, 560px"}
                     className="select-none object-contain"
                 />
-            </div>
+            </motion.div>
         </div>
     );
 }

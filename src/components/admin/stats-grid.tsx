@@ -1,5 +1,6 @@
 "use client";
 
+import { animate } from "framer-motion";
 import {
     CheckCircle2,
     Clock,
@@ -10,6 +11,11 @@ import {
 import { useEffect, useState } from "react";
 
 import { Card, CardContent } from "@/components/ui/card";
+import {
+    EASE_OUT_EXPO,
+    MotionStagger,
+    MotionStaggerItem,
+} from "@/components/ui/motion";
 import { formatPersianNumber } from "@/features/admin/constants";
 
 export type DashboardStats = {
@@ -69,23 +75,13 @@ function AnimatedCount({ value }: { value: number }) {
             return () => window.cancelAnimationFrame(resetId);
         }
 
-        const duration = 750;
-        const start = performance.now();
-        let rafId = 0;
+        const controls = animate(0, value, {
+            duration: 0.75,
+            ease: EASE_OUT_EXPO,
+            onUpdate: (latest) => setDisplayValue(Math.round(latest)),
+        });
 
-        const tick = (now: number) => {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setDisplayValue(Math.round(value * eased));
-
-            if (progress < 1) {
-                rafId = window.requestAnimationFrame(tick);
-            }
-        };
-
-        rafId = window.requestAnimationFrame(tick);
-        return () => window.cancelAnimationFrame(rafId);
+        return () => controls.stop();
     }, [value]);
 
     return (
@@ -97,16 +93,23 @@ function AnimatedCount({ value }: { value: number }) {
 
 export function StatsGrid({ stats }: { stats: DashboardStats }) {
     return (
-        <section
-            aria-label="آمار درخواست‌ها"
-            className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
-        >
-            {STAT_CARDS.map((card) => {
-                const Icon = card.icon;
-                const value = stats[card.key];
+        <section aria-label="آمار درخواست‌ها">
+            <MotionStagger className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                {STAT_CARDS.map((card) => {
+                    const Icon = card.icon;
+                    const value = stats[card.key];
 
-                return (
-                    <Card key={card.key} className="py-4">
+                    return (
+                        <MotionStaggerItem
+                            key={card.key}
+                            whileHover={{ y: -2 }}
+                            transition={{
+                                type: "spring",
+                                stiffness: 360,
+                                damping: 24,
+                            }}
+                        >
+                            <Card className="h-full py-4">
                         <CardContent className="flex items-start justify-between gap-3 px-4">
                             <div className="min-w-0 flex-1">
                                 <p className="text-xs font-semibold text-muted-foreground">
@@ -129,8 +132,10 @@ export function StatsGrid({ stats }: { stats: DashboardStats }) {
                             </span>
                         </CardContent>
                     </Card>
+                        </MotionStaggerItem>
                 );
             })}
+            </MotionStagger>
         </section>
     );
 }

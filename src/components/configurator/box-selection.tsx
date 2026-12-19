@@ -14,6 +14,7 @@ import {
     CardHeader,
     CardTitle,
 } from "@/components/ui/card";
+import { MotionStagger, MotionStaggerItem } from "@/components/ui/motion";
 import {
     BOX_GRADE_LABELS,
     SELECTABLE_BOX_GRADES,
@@ -42,20 +43,29 @@ export function BoxSelection({ boxes }: { boxes: GiftBox[] }) {
                 </CardHeader>
 
                 <CardContent className="px-4 sm:px-6">
-                    <div className="grid gap-4 md:grid-cols-3">
+                    <MotionStagger className="grid gap-4 md:grid-cols-3">
                         {boxes.map((item) => {
                             const active = box?.id === item.id;
                             const size = item.code;
 
                             return (
-                                <Card
+                                <MotionStaggerItem
                                     key={item.id}
-                                    className={`relative justify-between py-4 transition ${
-                                        active
-                                            ? "bg-primary/5 ring-2 ring-primary"
-                                            : "hover:ring-primary/50"
-                                    }`}
+                                    whileHover={{ y: -3 }}
+                                    transition={{
+                                        type: "spring",
+                                        stiffness: 360,
+                                        damping: 24,
+                                    }}
+                                    className="flex"
                                 >
+                                    <Card
+                                        className={`relative w-full justify-between py-4 transition ${
+                                            active
+                                                ? "bg-primary/5 ring-2 ring-primary"
+                                                : "hover:ring-primary/50"
+                                        }`}
+                                    >
                                     {size === "M" && (
                                         <Badge className="absolute left-3 top-3 z-10 text-[10px] font-bold">
                                             محبوب‌ترین
@@ -138,9 +148,10 @@ export function BoxSelection({ boxes }: { boxes: GiftBox[] }) {
                                         </Button>
                                     </CardFooter>
                                 </Card>
+                                </MotionStaggerItem>
                             );
                         })}
-                    </div>
+                    </MotionStagger>
                 </CardContent>
             </Card>
         </section>

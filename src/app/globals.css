@@ -254,66 +254,25 @@
   }
 }
 
-@keyframes box-item-in {
-  0% {
-    opacity: 0;
-    transform: scale(0.84) translateY(-8px);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.06) translateY(2px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+/* =========================================
+   LENIS SMOOTH SCROLLING
+========================================= */
+
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
-.animate-box-item-in {
-  animation: box-item-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
 }
 
-@keyframes product-fly-x {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(var(--fly-dx), 0, 0);
-  }
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch] {
+  overscroll-behavior: contain;
 }
 
-@keyframes product-fly-y {
-  0% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  30% {
-    opacity: 1;
-    transform: translate3d(0, -48px, 0) scale(1.24);
-    animation-timing-function: cubic-bezier(0.45, 0, 0.72, 0.95);
-  }
-  78% {
-    opacity: 1;
-    transform: translate3d(0, calc(var(--fly-dy) + 5px), 0) scale(1.14);
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  90% {
-    opacity: 1;
-    transform: translate3d(0, var(--fly-dy), 0) scale(1.08);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(0, var(--fly-dy), 0) scale(1.04);
-  }
-}
-
-.animate-product-fly-x {
-  animation: product-fly-x 760ms cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
-  will-change: transform;
-}
-
-.animate-product-fly-y {
-  animation: product-fly-y 760ms forwards;
-  will-change: transform, opacity;
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { DirectionProvider } from "@/components/ui/direction";
 import {
     getSiteUrl,
@@ -71,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
             <body className="min-h-full flex flex-col">
                 <DirectionProvider direction="rtl">
-                    {children}
+                    <SmoothScrollProvider>{children}</SmoothScrollProvider>
                 </DirectionProvider>
             </body>
         </html>
