@@ -25,6 +25,12 @@ import {
     type GiftBox,
 } from "@/features/gift-configurator/types";
 
+const BOX_CARD_IMAGE_SIZE_CLASS: Record<string, string> = {
+    S: "h-16 w-16",
+    M: "h-20 w-20",
+    L: "h-24 w-24",
+};
+
 export function BoxSelection({ boxes }: { boxes: GiftBox[] }) {
     const box = useConfigurationStore((state) => state.box);
     const selectBox = useConfigurationStore((state) => state.selectBox);
@@ -74,14 +80,22 @@ export function BoxSelection({ boxes }: { boxes: GiftBox[] }) {
 
                                     {/* Box image + information */}
                                     <CardContent className="flex min-w-0 items-center gap-3 pt-2">
-                                        <div className="relative h-16 w-16 shrink-0">
-                                            <Image
-                                                src={BoxImage.src}
-                                                alt={`جعبه ${item.name}`}
-                                                fill
-                                                sizes="64px"
-                                                className="object-contain"
-                                            />
+                                        <div className="flex h-24 w-24 shrink-0 items-center justify-center">
+                                            <div
+                                                className={`relative ${
+                                                    BOX_CARD_IMAGE_SIZE_CLASS[
+                                                        size
+                                                    ] ?? "h-16 w-16"
+                                                }`}
+                                            >
+                                                <Image
+                                                    src={BoxImage.src}
+                                                    alt={`جعبه ${item.name}`}
+                                                    fill
+                                                    sizes="96px"
+                                                    className="object-contain"
+                                                />
+                                            </div>
                                         </div>
 
                                         <div className="min-w-0">
