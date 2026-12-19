@@ -7,6 +7,7 @@ import { BOX_GRADE_CODES } from "@/features/gift-configurator/pricing";
 import { getBoxProductLimit } from "@/features/gift-configurator/types";
 import { recordAuditLog } from "@/lib/audit/log-activity";
 import { prisma } from "@/lib/prisma";
+import { sendOrderConfirmationSms } from "@/lib/sms/mehrafraz";
 
 export const runtime = "nodejs";
 
@@ -257,7 +258,65 @@ export async function POST(request: Request) {
             severity: "INFO",
         });
 
-        return NextResponse.json({ configuration }, { status: 201 });
+        const smsResult = await sendOrderConfirmationSms({
+            requestId: configuration.id,
+            phone: input.phone,
+            contactName: input.contactName,
+            companyName: input.companyName,
+            trackingCode: configuration.tracking_code,
+            boxName: box.name,
+            boxCode: box.code,
+            boxGrade: input.boxGrade,
+        });
+
+        if (smsResult.status === "sent") {
+            await recordAuditLog({
+                actorUsername: input.contactName,
+                actorName: input.contactName,
+                actorRole: "visitor",
+                action: "SMS_CONFIRMATION_SENT",
+                resource: "sms",
+                resourceId: configuration.id,
+                summary: `ارسال پیامک تاییدیه ${configuration.tracking_code} به شماره ${smsResult.mobile}`,
+                details: {
+                    trackingCode: configuration.tracking_code,
+                    mobile: smsResult.mobile,
+                    returnCodes: smsResult.returnCodes,
+                },
+                request,
+                severity: "INFO",
+            });
+        } else if (smsResult.status === "failed") {
+            console.error("[SMS] Failed to send confirmation:", smsResult);
+            await recordAuditLog({
+                actorUsername: input.contactName,
+                actorName: input.contactName,
+                actorRole: "visitor",
+                action: "SMS_CONFIRMATION_FAILED",
+                resource: "sms",
+                resourceId: configuration.id,
+                summary: `خطا در ارسال پیامک تاییدیه ${configuration.tracking_code} به شماره ${smsResult.mobile}`,
+                details: {
+                    trackingCode: configuration.tracking_code,
+                    mobile: smsResult.mobile,
+                    gatewayStatus: smsResult.gatewayStatus ?? null,
+                    error: smsResult.error,
+                },
+                request,
+                severity: "WARNING",
+            });
+        }
+
+        return NextResponse.json(
+            {
+                configuration,
+                sms: {
+                    sent: smsResult.sent,
+                    status: smsResult.status,
+                },
+            },
+            { status: 201 },
+        );
     } catch (error) {
         console.error("[POST /api/configurations]", error);
 

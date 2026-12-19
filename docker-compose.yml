@@ -72,6 +72,14 @@ services:
       DATABASE_NAME: ${DATABASE_NAME:?DATABASE_NAME is required}
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+      SMS_ENABLED: ${SMS_ENABLED:-true}
+      SMS_API_BASE_URL: ${SMS_API_BASE_URL:-http://sms.tsco.ir/fullrest}
+      SMS_USERNAME: ${SMS_USERNAME:-}
+      SMS_PASSWORD: ${SMS_PASSWORD:-}
+      SMS_DOMAIN_NAME: ${SMS_DOMAIN_NAME:-}
+      SMS_SENDER_NUMBERS: ${SMS_SENDER_NUMBERS:-}
+      SMS_SENDER_NUMBER: ${SMS_SENDER_NUMBER:-}
 
 volumes:
   mysql_data:

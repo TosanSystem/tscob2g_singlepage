@@ -54,6 +54,7 @@ export const AUDIT_RESOURCE_LABELS: Record<string, string> = {
     roles: "نقش‌ها و دسترسی‌ها",
     settings: "تنظیمات سامانه",
     security: "سیستم امنیت",
+    sms: "سرویس پیامک",
 };
 
 export const AUDIT_ACTION_LABELS: Record<string, string> = {
@@ -85,4 +86,6 @@ export const AUDIT_ACTION_LABELS: Record<string, string> = {
     ROLE_DELETED: "حذف نقش",
     SETTINGS_UPDATED: "تغییر تنظیمات",
     SYSTEM_AUDIT_INITIALIZED: "راه‌اندازی گزارش امنیتی",
+    SMS_CONFIRMATION_SENT: "ارسال پیامک تاییدیه",
+    SMS_CONFIRMATION_FAILED: "خطا در ارسال پیامک تاییدیه",
 };

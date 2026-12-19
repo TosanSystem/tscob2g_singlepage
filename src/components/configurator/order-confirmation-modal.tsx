@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Clipboard } from "lucide-react";
+import { Check, Clipboard, MessageSquareCheck } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { GiftBoxPreview } from "@/components/configurator/gift-box-preview";
@@ -34,6 +34,8 @@ type OrderConfirmationModalProps = {
     boxGrade?: BoxGradeCode;
     totalPrice?: number;
     items: BoxSlotItem[];
+    smsSent?: boolean;
+    contactPhone?: string;
     onFinish: () => void;
 };
 
@@ -44,6 +46,8 @@ function ConfirmationDialogBody({
     boxGrade = "NORMAL",
     totalPrice = 0,
     items,
+    smsSent = false,
+    contactPhone,
     onFinish,
 }: Omit<OrderConfirmationModalProps, "trackingCode"> & {
     trackingCode: string;
@@ -162,6 +166,19 @@ function ConfirmationDialogBody({
                         </Button>
                     </CardContent>
                 </Card>
+
+                {smsSent && contactPhone && (
+                    <div className="flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-[11px] font-medium text-emerald-700">
+                        <MessageSquareCheck size={14} className="shrink-0" />
+                        <span>
+                            پیامک تاییدیه و کد پیگیری به شماره{" "}
+                            <span dir="ltr" className="font-mono font-bold">
+                                {contactPhone}
+                            </span>{" "}
+                            ارسال شد.
+                        </span>
+                    </div>
+                )}
 
                 {totalPrice > 0 && (
                     <Card size="sm" className="bg-muted/30 py-2.5">

@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, Headphones, ShieldCheck, Truck } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
 import { OrderConfirmationModal } from "@/components/configurator/order-confirmation-modal";
@@ -47,8 +47,10 @@ export function CustomerForm({ products }: { products: Product[] }) {
         (state) => state.setTrackingCode,
     );
     const reset = useConfigurationStore((state) => state.reset);
+    const [smsSent, setSmsSent] = useState(false);
 
     const handleRedirectHome = useCallback(() => {
+        setSmsSent(false);
         reset();
         router.push("/");
     }, [reset, router]);
@@ -126,6 +128,7 @@ export function CustomerForm({ products }: { products: Product[] }) {
                 throw new Error(result.error ?? "ثبت درخواست انجام نشد.");
             }
 
+            setSmsSent(Boolean(result.sms?.sent));
             setTrackingCode(result.configuration.tracking_code);
         } catch (error) {
             form.setError("root", {
@@ -421,6 +424,8 @@ export function CustomerForm({ products }: { products: Product[] }) {
                 boxGrade={grade}
                 totalPrice={totalPrice}
                 items={slotItems}
+                smsSent={smsSent}
+                contactPhone={details.phone}
                 onFinish={handleRedirectHome}
             />
         </>
