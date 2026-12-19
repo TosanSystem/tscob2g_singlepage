@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import type {
@@ -31,6 +32,10 @@ function isValidStatus(value?: string): value is gift_requests_status {
 function isValidBoxCode(value?: string): value is box_sizes_code {
     return value === "S" || value === "M" || value === "L";
 }
+
+export const metadata: Metadata = {
+    title: "مدیریت درخواست‌های هدیه",
+};
 
 export default async function AdminRequestsPage({
     searchParams,

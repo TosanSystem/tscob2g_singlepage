@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { SecurityReport } from "@/components/admin/security-report";
@@ -7,6 +8,10 @@ import type {
 } from "@/features/admin/security-types";
 import { getAuthenticatedActor, hasPermission } from "@/lib/auth/access-control";
 import { prisma } from "@/lib/prisma";
+
+export const metadata: Metadata = {
+    title: "امنیت و گزارش فعالیت کاربران",
+};
 
 export default async function AdminSecurityPage() {
     const actor = await getAuthenticatedActor();

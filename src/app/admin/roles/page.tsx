@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import {
@@ -6,6 +7,10 @@ import {
 } from "@/components/admin/roles-manager";
 import { getAuthenticatedActor, hasPermission } from "@/lib/auth/access-control";
 import { prisma } from "@/lib/prisma";
+
+export const metadata: Metadata = {
+    title: "مدیریت نقش‌ها و مجوزها",
+};
 
 export default async function AdminRolesPage() {
     const actor = await getAuthenticatedActor();

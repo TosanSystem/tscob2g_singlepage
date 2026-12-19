@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Clipboard } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { GiftBoxPreview } from "@/components/configurator/gift-box-preview";
 import { Button } from "@/components/ui/button";
@@ -51,6 +51,13 @@ function ConfirmationDialogBody({
     const [lidClosed, setLidClosed] = useState(false);
     const [secondsLeft, setSecondsLeft] = useState(REDIRECT_SECONDS);
     const [copied, setCopied] = useState(false);
+    const finishedRef = useRef(false);
+
+    const triggerFinish = useCallback(() => {
+        if (finishedRef.current) return;
+        finishedRef.current = true;
+        onFinish();
+    }, [onFinish]);
 
     useEffect(() => {
         const lidTimer = window.setTimeout(() => {
@@ -70,9 +77,9 @@ function ConfirmationDialogBody({
 
     useEffect(() => {
         if (secondsLeft <= 0) {
-            onFinish();
+            triggerFinish();
         }
-    }, [secondsLeft, onFinish]);
+    }, [secondsLeft, triggerFinish]);
 
     async function copyTrackingCode() {
         try {
@@ -91,7 +98,7 @@ function ConfirmationDialogBody({
         <Dialog
             open
             onOpenChange={(open) => {
-                if (!open) onFinish();
+                if (!open) triggerFinish();
             }}
         >
             <DialogContent
@@ -219,7 +226,7 @@ function ConfirmationDialogBody({
                 <DialogFooter className="sm:justify-center">
                     <Button
                         type="button"
-                        onClick={onFinish}
+                        onClick={triggerFinish}
                         className="w-full font-bold"
                     >
                         بازگشت به صفحه اصلی

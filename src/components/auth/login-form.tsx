@@ -1,13 +1,14 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, EyeOff, LogIn } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, LogIn } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
     Card,
     CardContent,
@@ -195,6 +196,19 @@ export function LoginForm() {
                             : "ورود به پنل"}
                         <LogIn data-icon="inline-end" />
                     </Button>
+
+                    <Link
+                        href="/"
+                        className={buttonVariants({
+                            variant: "ghost",
+                            size: "sm",
+                            className:
+                                "mt-1 w-full gap-1.5 text-xs text-muted-foreground",
+                        })}
+                    >
+                        <ArrowRight size={14} />
+                        بازگشت به صفحه اصلی
+                    </Link>
                 </form>
             </CardContent>
         </Card>

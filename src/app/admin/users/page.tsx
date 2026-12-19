@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import {
@@ -8,6 +9,10 @@ import {
 import { normalizeAccessScope } from "@/features/auth/types";
 import { getAuthenticatedActor, hasPermission } from "@/lib/auth/access-control";
 import { prisma } from "@/lib/prisma";
+
+export const metadata: Metadata = {
+    title: "مدیریت کاربران و دسترسی‌ها",
+};
 
 export default async function AdminUsersPage() {
     const actor = await getAuthenticatedActor();

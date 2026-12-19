@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { LatestRequestsList } from "@/components/admin/latest-requests-list";
@@ -24,6 +25,10 @@ import {
     hasPermission,
 } from "@/lib/auth/access-control";
 import { prisma } from "@/lib/prisma";
+
+export const metadata: Metadata = {
+    title: "داشبورد مدیریت",
+};
 
 export default async function AdminPage() {
     const actor = await getAuthenticatedActor();

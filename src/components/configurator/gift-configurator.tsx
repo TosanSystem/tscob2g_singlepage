@@ -2,8 +2,8 @@
 
 import useSWR from "swr";
 import { useEffect } from "react";
-import { ArrowLeft, PackageCheck } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { ArrowLeft, PackageCheck, RefreshCw } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BoxSelection } from "@/components/configurator/box-selection";
@@ -73,13 +73,31 @@ export function GiftConfigurator() {
         <div id="gift-top" className="min-h-screen bg-background">
             <FlyingProductLayer />
             <main className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-3 pb-12 pt-4 sm:gap-6 sm:px-6 sm:pt-6">
+                <h1 className="sr-only">
+                    طراحی و سفارش جعبه هدیه سازمانی تسکو (TSCO)
+                </h1>
                 {loading ? (
                     <LoadingCatalog />
                 ) : error ? (
                     <Card role="alert" className="ring-destructive/30">
-                        <CardContent className="py-8 text-center text-sm text-destructive">
-                            {error.message} مطمئن شوید پایگاه داده آماده است و
-                            صفحه را دوباره بارگذاری کنید.
+                        <CardContent className="flex flex-col items-center gap-3 py-8 text-center text-sm text-destructive">
+                            <p>
+                                {error.message} مطمئن شوید پایگاه داده آماده است
+                                و دوباره تلاش کنید.
+                            </p>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                className="gap-1.5 text-xs text-foreground"
+                                onClick={() => {
+                                    void catalog.mutate();
+                                    void boxData.mutate();
+                                }}
+                            >
+                                <RefreshCw size={14} />
+                                تلاش مجدد
+                            </Button>
                         </CardContent>
                     </Card>
                 ) : catalog.data && boxData.data ? (

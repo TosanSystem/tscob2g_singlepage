@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Award, Gift, Truck } from "lucide-react";
@@ -6,10 +7,51 @@ import BoxImage from "@/assets/images/box/gift-box.png";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+    getSiteUrl,
+    SITE_DEFAULT_TITLE,
+    SITE_DESCRIPTION,
+    SITE_NAME,
+} from "@/lib/seo";
+
+export const metadata: Metadata = {
+    title: {
+        absolute: SITE_DEFAULT_TITLE,
+    },
+    description: SITE_DESCRIPTION,
+    alternates: {
+        canonical: "/",
+    },
+};
 
 export default function Home() {
+    const siteUrl = getSiteUrl();
+    const structuredData = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                name: SITE_NAME,
+                url: siteUrl,
+            },
+            {
+                "@type": "WebSite",
+                name: SITE_NAME,
+                url: siteUrl,
+                inLanguage: "fa-IR",
+                description: SITE_DESCRIPTION,
+            },
+        ],
+    };
+
     return (
         <main className="mx-auto flex min-h-screen w-full max-w-5xl items-center justify-center px-4 py-10">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(structuredData),
+                }}
+            />
             <Card className="w-full py-8 sm:py-12">
                 <CardContent className="grid items-center gap-8 px-6 sm:px-10 md:grid-cols-[1.15fr_0.85fr]">
                     <div className="flex flex-col items-center text-center md:items-start md:text-right">

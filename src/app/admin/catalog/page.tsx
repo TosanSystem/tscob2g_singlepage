@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { CatalogManager } from "@/components/admin/catalog/catalog-manager";
+
+export const metadata: Metadata = {
+    title: "مدیریت محصولات، قیمت‌ها و جعبه‌ها",
+};
 import {
     serializeAdminBox,
     serializeAdminCategory,
