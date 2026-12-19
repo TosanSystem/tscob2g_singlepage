@@ -1,0 +1,35 @@
+name: Deploy TSCO Gift
+
+on:
+    push:
+        branches:
+            - main
+
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: tsco-gift-production
+    cancel-in-progress: false
+
+jobs:
+    deploy:
+        name: Production Deployment
+
+        runs-on:
+            - self-hosted
+            - Linux
+            - X64
+            - tsco-gift
+            - production
+
+        timeout-minutes: 45
+
+        steps:
+            - name: Checkout deployment code
+              uses: actions/checkout@v4
+
+            - name: Run production deployment
+              run: bash .github/scripts/deploy.sh
