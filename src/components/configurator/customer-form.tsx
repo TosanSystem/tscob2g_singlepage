@@ -1,24 +1,25 @@
 "use client";
 
+import Image from "next/image";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Check, Headphones, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, Check, ImageIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
+import type { ConfiguratorStep } from "@/components/configurator/configurator-stepper";
 import { OrderConfirmationModal } from "@/components/configurator/order-confirmation-modal";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
-} from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import { formatPersianNumber } from "@/features/admin/constants";
 import { expandSelectedItems } from "@/features/gift-configurator/box-visuals";
-import { calculateBoxPricing } from "@/features/gift-configurator/pricing";
+import {
+    BOX_GRADE_LABELS,
+    calculateBoxPricing,
+    formatToman,
+} from "@/features/gift-configurator/pricing";
 import {
     configurationSchema,
     type ConfigurationFormValues,
@@ -28,12 +29,19 @@ import {
     VISITOR_REQUEST_OPTIONS,
     type Product,
 } from "@/features/gift-configurator/types";
-import { smoothScrollTo } from "@/lib/smooth-scroll";
 
 const fieldClass =
     "h-10 rounded-lg border-border bg-card text-right text-xs shadow-none placeholder:text-muted-foreground/65 focus-visible:ring-primary";
 
-export function CustomerForm({ products }: { products: Product[] }) {
+export function CustomerForm({
+    products,
+    onBack,
+    onGoToStep,
+}: {
+    products: Product[];
+    onBack: () => void;
+    onGoToStep: (step: ConfiguratorStep) => void;
+}) {
     const router = useRouter();
     const box = useConfigurationStore((state) => state.box);
     const grade = useConfigurationStore((state) => state.grade);
@@ -86,9 +94,7 @@ export function CustomerForm({ products }: { products: Product[] }) {
             form.setError("root", {
                 message: "ابتدا اندازه جعبه هدیه را انتخاب کنید.",
             });
-
-            smoothScrollTo("#box-size", { offset: -20 });
-
+            onGoToStep(1);
             return;
         }
 
@@ -96,9 +102,7 @@ export function CustomerForm({ products }: { products: Product[] }) {
             form.setError("root", {
                 message: "حداقل یک محصول برای جعبه انتخاب کنید.",
             });
-
-            smoothScrollTo("#products", { offset: -20 });
-
+            onGoToStep(2);
             return;
         }
 
@@ -142,279 +146,267 @@ export function CustomerForm({ products }: { products: Product[] }) {
 
     return (
         <>
-            <section id="customer-info">
-                <Card className="py-6 sm:py-8">
-                    <CardHeader className="px-4 pb-2 text-center sm:px-6">
-                        <CardTitle className="text-lg font-bold sm:text-xl">
-                            ۴. اطلاعات بازدیدکنندگان
-                        </CardTitle>
+            <section
+                id="customer-info"
+                className="mx-auto flex w-full max-w-2xl flex-col gap-5"
+            >
+                <div className="mx-auto max-w-lg text-center">
+                    <h2 className="text-xl font-black tracking-tight text-foreground sm:text-2xl">
+                        اطلاعات تماس و ثبت درخواست
+                    </h2>
+                    <p className="mt-1.5 text-xs leading-6 text-muted-foreground sm:text-sm">
+                        اطلاعات سازمانی خود را وارد کنید تا کد پیگیری و پیامک
+                        تاییدیه بلافاصله صادر شود.
+                    </p>
+                </div>
 
-                        <CardDescription className="text-xs">
-                            لطفا اطلاعات خود را برای ثبت درخواست وارد کنید.
-                        </CardDescription>
-                    </CardHeader>
-
-                    <CardContent className="px-4 sm:px-6">
-                        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_290px]">
-                            <form
-                                onSubmit={form.handleSubmit(onSubmit)}
-                                noValidate
-                                className="flex flex-col gap-5"
-                            >
-                                <div className="grid gap-4 sm:grid-cols-2">
-                                    <label className="flex flex-col gap-1.5 text-xs font-semibold">
-                                        نام و نام خانوادگی{" "}
-                                        <span className="text-primary">*</span>
-                                        <Input
-                                            className={fieldClass}
-                                            placeholder="مثال: محمد رضایی"
-                                            {...form.register("contactName")}
+                {/* Compact centered order summary strip */}
+                <div className="flex flex-col gap-3 rounded-2xl bg-muted/40 p-3.5 ring-1 ring-border/70 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+                    <div className="flex min-w-0 items-center gap-3">
+                        <div className="flex items-center -space-x-2 space-x-reverse">
+                            {selectedProducts.slice(0, 4).map((product) => (
+                                <div
+                                    key={product.id}
+                                    title={product.name}
+                                    className="relative size-9 shrink-0 overflow-hidden rounded-lg bg-card ring-2 ring-background shadow-2xs"
+                                >
+                                    {product.image_url ? (
+                                        <Image
+                                            src={product.image_url}
+                                            alt={product.name}
+                                            fill
+                                            sizes="36px"
+                                            className="object-contain p-1"
                                         />
-                                        {form.formState.errors.contactName && (
-                                            <span className="font-normal text-primary">
-                                                {
-                                                    form.formState.errors
-                                                        .contactName.message
-                                                }
-                                            </span>
-                                        )}
-                                    </label>
-
-                                    <label className="flex flex-col gap-1.5 text-xs font-semibold">
-                                        نام شرکت{" "}
-                                        <span className="text-primary">*</span>
-                                        <Input
-                                            className={fieldClass}
-                                            placeholder="مثال: شرکت توسعه فناوری"
-                                            {...form.register("companyName")}
+                                    ) : (
+                                        <ImageIcon
+                                            size={14}
+                                            className="m-auto mt-2.5 text-muted-foreground"
                                         />
-                                        {form.formState.errors.companyName && (
-                                            <span className="font-normal text-primary">
-                                                {
-                                                    form.formState.errors
-                                                        .companyName.message
-                                                }
-                                            </span>
-                                        )}
-                                    </label>
-
-                                    <label className="flex flex-col gap-1.5 text-xs font-semibold">
-                                        سمت{" "}
-                                        <span className="text-primary">*</span>
-                                        <Input
-                                            className={fieldClass}
-                                            placeholder="مثال: مدیر خرید"
-                                            {...form.register("jobTitle")}
-                                        />
-                                        {form.formState.errors.jobTitle && (
-                                            <span className="font-normal text-primary">
-                                                {
-                                                    form.formState.errors
-                                                        .jobTitle.message
-                                                }
-                                            </span>
-                                        )}
-                                    </label>
-
-                                    <label className="flex flex-col gap-1.5 text-xs font-semibold">
-                                        شماره تماس{" "}
-                                        <span className="text-primary">*</span>
-                                        <Input
-                                            dir="ltr"
-                                            className={`${fieldClass} text-left`}
-                                            placeholder="09123456789 یا 021-12345678"
-                                            {...form.register("phone")}
-                                        />
-                                        {form.formState.errors.phone && (
-                                            <span className="font-normal text-primary">
-                                                {
-                                                    form.formState.errors.phone
-                                                        .message
-                                                }
-                                            </span>
-                                        )}
-                                    </label>
+                                    )}
                                 </div>
-
-                                <Card size="sm" className="py-4">
-                                    <CardContent className="px-4">
-                                        <fieldset className="flex flex-col gap-2.5">
-                                            <legend className="text-xs font-semibold">
-                                                درخواست
-                                            </legend>
-
-                                            <Controller
-                                                control={form.control}
-                                                name="requests"
-                                                defaultValue={[]}
-                                                render={({ field }) => {
-                                                    const selectedRequests =
-                                                        Array.isArray(
-                                                            field.value,
-                                                        )
-                                                            ? field.value
-                                                            : [];
-
-                                                    return (
-                                                        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2.5">
-                                                            {VISITOR_REQUEST_OPTIONS.map(
-                                                                (option) => {
-                                                                    const checked =
-                                                                        selectedRequests.includes(
-                                                                            option.value,
-                                                                        );
-                                                                    const checkboxId = `visitor-request-${option.value}`;
-
-                                                                    return (
-                                                                        <label
-                                                                            key={
-                                                                                option.value
-                                                                            }
-                                                                            htmlFor={
-                                                                                checkboxId
-                                                                            }
-                                                                            className="flex cursor-pointer items-center gap-2 text-xs font-medium"
-                                                                        >
-                                                                            <Checkbox
-                                                                                id={
-                                                                                    checkboxId
-                                                                                }
-                                                                                checked={
-                                                                                    checked
-                                                                                }
-                                                                                onCheckedChange={(
-                                                                                    value,
-                                                                                ) => {
-                                                                                    const isChecked =
-                                                                                        value ===
-                                                                                        true;
-                                                                                    const nextValues =
-                                                                                        isChecked
-                                                                                            ? [
-                                                                                                  ...selectedRequests,
-                                                                                                  option.value,
-                                                                                              ]
-                                                                                            : selectedRequests.filter(
-                                                                                                  (
-                                                                                                      item,
-                                                                                                  ) =>
-                                                                                                      item !==
-                                                                                                      option.value,
-                                                                                              );
-                                                                                    field.onChange(
-                                                                                        nextValues,
-                                                                                    );
-                                                                                }}
-                                                                            />
-                                                                            <span>
-                                                                                {
-                                                                                    option.label
-                                                                                }
-                                                                            </span>
-                                                                        </label>
-                                                                    );
-                                                                },
-                                                            )}
-                                                        </div>
-                                                    );
-                                                }}
-                                            />
-                                        </fieldset>
-                                    </CardContent>
-                                </Card>
-
-                                {form.formState.errors.root && (
-                                    <p
-                                        role="alert"
-                                        className="text-xs text-primary"
-                                    >
-                                        {form.formState.errors.root.message}
-                                    </p>
-                                )}
-
-                                <div className="flex justify-end">
-                                    <Button
-                                        type="submit"
-                                        disabled={form.formState.isSubmitting}
-                                        className="h-10 w-full gap-2 px-5 text-xs font-bold sm:w-auto"
-                                    >
-                                        {form.formState.isSubmitting
-                                            ? "در حال ثبت..."
-                                            : "ثبت نهایی و دریافت هدیه"}
-
-                                        <Check data-icon="inline-start" />
-                                    </Button>
-                                </div>
-                            </form>
-
-                            <aside>
-                                <Card className="bg-muted/40 py-5">
-                                    <CardHeader className="px-5">
-                                        <CardTitle className="text-sm font-bold">
-                                            چرا انتخاب شما مهم است؟
-                                        </CardTitle>
-                                    </CardHeader>
-
-                                    <CardContent className="flex flex-col gap-4 px-5">
-                                        <div className="flex items-start gap-3">
-                                            <Truck
-                                                size={23}
-                                                className="shrink-0 text-muted-foreground"
-                                            />
-
-                                            <div>
-                                                <p className="text-xs font-semibold">
-                                                    ارسال هدیه به موقع
-                                                </p>
-
-                                                <p className="mt-1 text-[10px] leading-5 text-muted-foreground">
-                                                    اطلاعات شما برای ارسال سریع
-                                                    و دقیق هدیه استفاده می‌شود.
-                                                </p>
-                                            </div>
-                                        </div>
-
-                                        <div className="flex items-start gap-3">
-                                            <ShieldCheck
-                                                size={23}
-                                                className="shrink-0 text-muted-foreground"
-                                            />
-
-                                            <div>
-                                                <p className="text-xs font-semibold">
-                                                    کیفیت تضمین‌شده
-                                                </p>
-
-                                                <p className="mt-1 text-[10px] leading-5 text-muted-foreground">
-                                                    تمامی محصولات TSCO اورجینال
-                                                    و با گارانتی هستند.
-                                                </p>
-                                            </div>
-                                        </div>
-
-                                        <div className="flex items-start gap-3">
-                                            <Headphones
-                                                size={23}
-                                                className="shrink-0 text-muted-foreground"
-                                            />
-
-                                            <div>
-                                                <p className="text-xs font-semibold">
-                                                    پشتیبانی اختصاصی
-                                                </p>
-
-                                                <p className="mt-1 text-[10px] leading-5 text-muted-foreground">
-                                                    برای پاسخ به سوالات و پیگیری
-                                                    سفارش در کنار شما هستیم.
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                            </aside>
+                            ))}
+                            {selectedProducts.length > 4 && (
+                                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-[11px] font-bold text-primary ring-2 ring-background tabular-nums">
+                                    +
+                                    {formatPersianNumber(
+                                        selectedProducts.length - 4,
+                                    )}
+                                </span>
+                            )}
                         </div>
-                    </CardContent>
-                </Card>
+
+                        <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-xs font-bold text-foreground">
+                                    {box?.name ?? "جعبه متوسط"} ({box?.code ?? "M"})
+                                </span>
+                                <Badge
+                                    variant="secondary"
+                                    className="text-[10px]"
+                                >
+                                    {grade === "NORMAL"
+                                        ? "استاندارد"
+                                        : BOX_GRADE_LABELS[grade]}
+                                </Badge>
+                            </div>
+                            <p className="mt-0.5 text-[11px] text-muted-foreground tabular-nums">
+                                {formatPersianNumber(selectedProducts.length)}{" "}
+                                محصول انتخاب‌شده
+                            </p>
+                        </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 border-t border-border/60 pt-2.5 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
+                        <span className="text-[11px] text-muted-foreground">
+                            جمع برآوردی
+                        </span>
+                        <span className="text-base font-black text-primary tabular-nums">
+                            {formatToman(totalPrice)}
+                        </span>
+                    </div>
+                </div>
+
+                {/* Centered visitor form */}
+                <form
+                    onSubmit={form.handleSubmit(onSubmit)}
+                    noValidate
+                    className="flex flex-col gap-5 rounded-2xl bg-card p-4 ring-1 ring-border/80 sm:p-6"
+                >
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        <label className="flex flex-col gap-1.5 text-xs font-semibold">
+                            <span>
+                                نام و نام خانوادگی{" "}
+                                <span className="text-primary">*</span>
+                            </span>
+                            <Input
+                                className={fieldClass}
+                                placeholder="مثال: محمد رضایی"
+                                {...form.register("contactName")}
+                            />
+                            {form.formState.errors.contactName && (
+                                <span className="font-normal text-primary">
+                                    {form.formState.errors.contactName.message}
+                                </span>
+                            )}
+                        </label>
+
+                        <label className="flex flex-col gap-1.5 text-xs font-semibold">
+                            <span>
+                                نام شرکت{" "}
+                                <span className="text-primary">*</span>
+                            </span>
+                            <Input
+                                className={fieldClass}
+                                placeholder="مثال: شرکت توسعه فناوری"
+                                {...form.register("companyName")}
+                            />
+                            {form.formState.errors.companyName && (
+                                <span className="font-normal text-primary">
+                                    {form.formState.errors.companyName.message}
+                                </span>
+                            )}
+                        </label>
+
+                        <label className="flex flex-col gap-1.5 text-xs font-semibold">
+                            <span>
+                                سمت <span className="text-primary">*</span>
+                            </span>
+                            <Input
+                                className={fieldClass}
+                                placeholder="مثال: مدیر خرید"
+                                {...form.register("jobTitle")}
+                            />
+                            {form.formState.errors.jobTitle && (
+                                <span className="font-normal text-primary">
+                                    {form.formState.errors.jobTitle.message}
+                                </span>
+                            )}
+                        </label>
+
+                        <label className="flex flex-col gap-1.5 text-xs font-semibold">
+                            <span>
+                                شماره تماس{" "}
+                                <span className="text-primary">*</span>
+                            </span>
+                            <Input
+                                dir="ltr"
+                                className={`${fieldClass} text-left`}
+                                placeholder="09123456789 یا 021-12345678"
+                                {...form.register("phone")}
+                            />
+                            {form.formState.errors.phone && (
+                                <span className="font-normal text-primary">
+                                    {form.formState.errors.phone.message}
+                                </span>
+                            )}
+                        </label>
+                    </div>
+
+                    <fieldset className="flex flex-col gap-2.5 rounded-xl bg-muted/40 p-3.5 ring-1 ring-border/60 sm:p-4">
+                        <legend className="px-1 text-xs font-semibold text-foreground">
+                            درخواست تکمیلی
+                        </legend>
+
+                        <Controller
+                            control={form.control}
+                            name="requests"
+                            defaultValue={[]}
+                            render={({ field }) => {
+                                const selectedRequests = Array.isArray(
+                                    field.value,
+                                )
+                                    ? field.value
+                                    : [];
+
+                                return (
+                                    <div className="flex flex-col gap-2.5">
+                                        {VISITOR_REQUEST_OPTIONS.map(
+                                            (option) => {
+                                                const checked =
+                                                    selectedRequests.includes(
+                                                        option.value,
+                                                    );
+                                                const checkboxId = `visitor-request-${option.value}`;
+
+                                                return (
+                                                    <label
+                                                        key={option.value}
+                                                        htmlFor={checkboxId}
+                                                        className="flex cursor-pointer items-center gap-2.5 text-xs font-medium text-foreground"
+                                                    >
+                                                        <Checkbox
+                                                            id={checkboxId}
+                                                            checked={checked}
+                                                            onCheckedChange={(
+                                                                value,
+                                                            ) => {
+                                                                const isChecked =
+                                                                    value ===
+                                                                    true;
+                                                                const nextValues =
+                                                                    isChecked
+                                                                        ? [
+                                                                              ...selectedRequests,
+                                                                              option.value,
+                                                                          ]
+                                                                        : selectedRequests.filter(
+                                                                              (
+                                                                                  item,
+                                                                              ) =>
+                                                                                  item !==
+                                                                                  option.value,
+                                                                          );
+                                                                field.onChange(
+                                                                    nextValues,
+                                                                );
+                                                            }}
+                                                        />
+                                                        <span>
+                                                            {option.label}
+                                                        </span>
+                                                    </label>
+                                                );
+                                            },
+                                        )}
+                                    </div>
+                                );
+                            }}
+                        />
+                    </fieldset>
+
+                    {form.formState.errors.root && (
+                        <p
+                            role="alert"
+                            className="rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-xs text-primary"
+                        >
+                            {form.formState.errors.root.message}
+                        </p>
+                    )}
+
+                    <div className="flex flex-col-reverse gap-2.5 border-t border-border/70 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={onBack}
+                            className="h-10 w-full gap-1.5 text-xs font-semibold sm:w-auto"
+                        >
+                            <ArrowRight size={14} />
+                            <span>بازگشت به پیش‌نمایش</span>
+                        </Button>
+
+                        <Button
+                            type="submit"
+                            disabled={form.formState.isSubmitting}
+                            className="h-10 w-full gap-2 px-6 text-xs font-bold sm:w-auto sm:min-w-48"
+                        >
+                            <Check data-icon="inline-start" />
+                            {form.formState.isSubmitting
+                                ? "در حال ثبت..."
+                                : "ثبت نهایی درخواست"}
+                        </Button>
+                    </div>
+                </form>
             </section>
 
             <OrderConfirmationModal

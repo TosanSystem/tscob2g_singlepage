@@ -117,7 +117,7 @@ function ConfirmationDialogBody({
                         lidClosed={lidClosed}
                         compact
                     />
-                    <p className="mt-1.5 text-[11px] font-medium text-emerald-700 sm:mt-2 sm:text-xs">
+                    <p className="mt-1.5 text-[11px] font-medium text-primary sm:mt-2 sm:text-xs">
                         {lidClosed
                             ? "جعبه هدیه شما بسته‌بندی شد!"
                             : "در حال بسته‌بندی هدیه شما..."}
@@ -126,7 +126,7 @@ function ConfirmationDialogBody({
 
                 <DialogHeader className="items-center gap-1 text-center sm:text-center">
                     <DialogTitle className="flex flex-wrap items-center justify-center gap-2 text-sm font-bold leading-snug sm:text-base">
-                        <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 sm:size-6">
+                        <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary sm:size-6">
                             <Check size={14} />
                         </span>
                         ثبت درخواست شما با موفقیت انجام شد!
@@ -159,7 +159,7 @@ function ConfirmationDialogBody({
                             className="shrink-0 text-muted-foreground hover:text-primary"
                         >
                             {copied ? (
-                                <Check className="text-emerald-600" />
+                                <Check className="text-primary" />
                             ) : (
                                 <Clipboard />
                             )}
@@ -168,7 +168,7 @@ function ConfirmationDialogBody({
                 </Card>
 
                 {smsSent && contactPhone && (
-                    <div className="flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50/70 px-2.5 py-1.5 text-[10px] font-medium text-emerald-700 sm:px-3 sm:py-2 sm:text-[11px]">
+                    <div className="flex items-center justify-center gap-1.5 rounded-lg border border-primary/25 bg-primary/5 px-2.5 py-1.5 text-[10px] font-medium text-primary sm:px-3 sm:py-2 sm:text-[11px]">
                         <MessageSquareCheck size={14} className="shrink-0" />
                         <span className="leading-relaxed">
                             پیامک تاییدیه و کد پیگیری به شماره{" "}

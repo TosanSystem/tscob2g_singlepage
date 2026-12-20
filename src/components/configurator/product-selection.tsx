@@ -1,20 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { Check, CircleHelp, ImageIcon, Package, Trash2 } from "lucide-react";
+import {
+    ArrowLeft,
+    ArrowRight,
+    Check,
+    ImageIcon,
+    Package,
+    X,
+} from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 
-import BoxImage from "@/assets/images/box/gift-box.png";
-import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardFooter,
-    CardHeader,
-    CardTitle,
-} from "@/components/ui/card";
+import { GiftBoxPreview } from "@/components/configurator/gift-box-preview";
+import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import {
     Select,
@@ -23,14 +21,14 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
-
+import { formatPersianNumber } from "@/features/admin/constants";
+import { expandSelectedItems } from "@/features/gift-configurator/box-visuals";
 import {
     calculateBoxPricing,
     formatToman,
 } from "@/features/gift-configurator/pricing";
 import { useConfigurationStore } from "@/features/gift-configurator/stores/configuration-store";
 import { useFlyAnimationStore } from "@/features/gift-configurator/stores/fly-animation-store";
-
 import {
     getBoxProductLimit,
     type Product,
@@ -40,9 +38,13 @@ import {
 export function ProductSelection({
     products,
     categories,
+    onBack,
+    onNext,
 }: {
     products: Product[];
     categories: ProductCategory[];
+    onBack: () => void;
+    onNext: () => void;
 }) {
     const [activeCategory, setActiveCategory] = useState<number | null>(
         categories[0]?.id ?? null,
@@ -56,8 +58,16 @@ export function ProductSelection({
     const toggleProduct = useConfigurationStore((state) => state.toggleProduct);
     const removeProduct = useConfigurationStore((state) => state.removeProduct);
 
+    const boxCode = box?.code ?? "M";
+    const productLimit = getBoxProductLimit(boxCode);
+
     const selectedProducts = useMemo(
         () => products.filter((product) => selected[product.id]),
+        [products, selected],
+    );
+
+    const slotItems = useMemo(
+        () => expandSelectedItems(products, selected),
         [products, selected],
     );
 
@@ -67,8 +77,6 @@ export function ProductSelection({
         () => calculateBoxPricing(box, grade, selectedProducts),
         [box, grade, selectedProducts],
     );
-
-    const productLimit = getBoxProductLimit(box?.code ?? "M");
 
     const visibleProducts = useMemo(
         () =>
@@ -83,433 +91,416 @@ export function ProductSelection({
             ? Math.min(100, (productCount / productLimit) * 100)
             : 0;
 
+    const activeCat = categories.find((c) => c.id === activeCategory);
+    const categoryItems = categories.map((category) => ({
+        value: String(category.id),
+        label: `${category.name} (${category._count.products})`,
+    }));
+
     return (
-        <section id="products">
-            <Card className="py-6 sm:py-8">
-                <CardHeader className="px-4 pb-2 text-center sm:px-6">
-                    <CardTitle className="text-lg font-bold sm:text-xl">
-                        ۲. محصولات مورد علاقه‌تان را انتخاب کنید
-                    </CardTitle>
+        <section
+            id="products"
+            className="mx-auto flex w-full max-w-6xl flex-col gap-5 sm:gap-6"
+        >
+            {/* Step heading */}
+            <div className="flex flex-col items-center gap-1.5 text-center">
+                <h2 className="text-xl font-black tracking-tight text-foreground sm:text-2xl">
+                    محصولات داخل جعبه را انتخاب کنید
+                </h2>
+                <p className="text-xs text-muted-foreground sm:text-sm">
+                    برای {box?.name ?? "جعبه متوسط"} ({boxCode}) حداکثر{" "}
+                    {formatPersianNumber(productLimit)} محصول می‌توانید انتخاب
+                    کنید.
+                </p>
 
-                    <CardDescription className="text-xs">
-                        محصولات را از دسته‌بندی‌ها انتخاب کنید؛ تعداد کل به
-                        اندازه جعبه محدود است.
-                    </CardDescription>
-                </CardHeader>
+                <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={onBack}
+                    className="mt-1 gap-1.5 text-xs text-muted-foreground hover:text-primary lg:hidden"
+                >
+                    <ArrowRight size={14} />
+                    <span>تغییر اندازه جعبه</span>
+                </Button>
+            </div>
 
-                <CardContent className="px-3 sm:px-6">
-                    <div className="grid gap-4 sm:gap-6 lg:grid-cols-[185px_minmax(0,1fr)_250px] lg:items-start">
-                        {/* Mobile Category Selector (replaces horizontal slider) */}
-                        <div className="flex flex-col gap-1.5 lg:hidden">
-                            <span className="text-[11px] font-semibold text-muted-foreground">
-                                دسته‌بندی محصولات
-                            </span>
-                            {(() => {
-                                const activeCat = categories.find(
-                                    (c) => c.id === activeCategory,
-                                );
-                                const categoryItems = categories.map(
-                                    (category) => ({
-                                        value: String(category.id),
-                                        label: `${category.name} (${category._count.products})`,
-                                    }),
-                                );
-
-                                return (
-                                    <Select
-                                        value={
-                                            activeCategory !== null
-                                                ? String(activeCategory)
-                                                : ""
-                                        }
-                                        items={categoryItems}
-                                        onValueChange={(val) => {
-                                            if (val) {
-                                                setActiveCategory(Number(val));
-                                            }
-                                        }}
-                                    >
-                                        <SelectTrigger
-                                            aria-label="دسته‌بندی محصولات"
-                                            className="h-10 w-full text-xs font-semibold"
-                                        >
-                                            <span className="flex min-w-0 items-center gap-2">
-                                                <Package
-                                                    size={15}
-                                                    className="shrink-0 text-primary"
-                                                />
-                                                <SelectValue placeholder="انتخاب دسته‌بندی">
-                                                    {activeCat
-                                                        ? `${activeCat.name} (${activeCat._count.products})`
-                                                        : undefined}
-                                                </SelectValue>
-                                            </span>
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            {categories.map((category) => (
-                                                <SelectItem
-                                                    key={category.id}
-                                                    value={String(category.id)}
-                                                >
-                                                    <span className="flex w-full items-center justify-between gap-3">
-                                                        <span>
-                                                            {category.name}
-                                                        </span>
-                                                        <span className="text-[11px] tabular-nums text-muted-foreground">
-                                                            (
-                                                            {
-                                                                category._count
-                                                                    .products
-                                                            }
-                                                            )
-                                                        </span>
-                                                    </span>
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
-                                );
-                            })()}
-                        </div>
-
-                        {/* Desktop Categories Sidebar */}
-                        <nav
-                            aria-label="دسته‌بندی محصولات"
-                            className="hidden gap-2 lg:flex lg:flex-col lg:border-l lg:border-border lg:pl-4"
-                        >
-                            {categories.map((category) => {
-                                const isActive = activeCategory === category.id;
-
-                                return (
-                                    <Button
-                                        key={category.id}
-                                        type="button"
-                                        variant={
-                                            isActive ? "default" : "outline"
-                                        }
-                                        size="sm"
-                                        onClick={() =>
-                                            setActiveCategory(category.id)
-                                        }
-                                        aria-pressed={isActive}
-                                        className="w-full shrink-0 justify-between text-xs"
-                                    >
-                                        <span className="flex items-center gap-2">
-                                            <Package size={14} />
+            {/* Section 1 + 2: Category Aside + Products Main */}
+            <div className="grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start">
+                {/* Aside: Categories */}
+                <aside className="hidden flex-col gap-1.5 rounded-2xl bg-card p-2.5 ring-1 ring-border/80 lg:sticky lg:top-20 lg:flex">
+                    <span className="px-2.5 pt-1 pb-1.5 text-[11px] font-bold text-muted-foreground">
+                        دسته‌بندی محصولات
+                    </span>
+                    <nav
+                        aria-label="دسته‌بندی محصولات"
+                        className="flex flex-col gap-1"
+                    >
+                        {categories.map((category) => {
+                            const isActive = activeCategory === category.id;
+                            return (
+                                <button
+                                    key={category.id}
+                                    type="button"
+                                    aria-pressed={isActive}
+                                    onClick={() =>
+                                        setActiveCategory(category.id)
+                                    }
+                                    className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-right text-xs font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                                        isActive
+                                            ? "bg-primary text-primary-foreground shadow-xs"
+                                            : "text-foreground hover:bg-muted/75"
+                                    }`}
+                                >
+                                    <span className="flex min-w-0 items-center gap-2">
+                                        <Package
+                                            size={14}
+                                            className={`shrink-0 ${
+                                                isActive
+                                                    ? "text-primary-foreground"
+                                                    : "text-primary"
+                                            }`}
+                                        />
+                                        <span className="truncate">
                                             {category.name}
                                         </span>
-
-                                        <span className="text-[11px] tabular-nums opacity-75">
-                                            ({category._count.products})
-                                        </span>
-                                    </Button>
-                                );
-                            })}
-                        </nav>
-
-                        {/* Products */}
-                        <div className="grid auto-rows-max grid-cols-2 content-start items-stretch gap-2.5 self-start sm:gap-4 md:grid-cols-3">
-                            {visibleProducts.map((product) => {
-                                const active = Boolean(selected[product.id]);
-
-                                const wouldExceedLimit =
-                                    !active && productCount >= productLimit;
-
-                                return (
-                                    <Card
-                                        key={product.id}
-                                        size="sm"
-                                        className={`justify-between py-2.5 text-center sm:py-3.5 ${
-                                            active ? "ring-2 ring-primary" : ""
+                                    </span>
+                                    <span
+                                        className={`shrink-0 text-[11px] tabular-nums ${
+                                            isActive
+                                                ? "text-primary-foreground/85"
+                                                : "text-muted-foreground"
                                         }`}
                                     >
-                                        <CardContent className="flex flex-col items-center px-2.5 sm:px-3.5">
-                                            <div
-                                                ref={(el) => {
-                                                    productImageRefs.current[
-                                                        product.id
-                                                    ] = el;
-                                                }}
-                                                className="relative flex h-20 w-full items-center justify-center overflow-hidden rounded-lg bg-muted/50 text-foreground sm:h-24"
-                                            >
-                                                {product.image_url ? (
-                                                    <Image
-                                                        src={product.image_url}
-                                                        alt={product.name}
-                                                        fill
-                                                        sizes="(max-width: 640px) 45vw, 220px"
-                                                        className="object-contain p-1"
-                                                    />
-                                                ) : (
-                                                    <ImageIcon
-                                                        size={34}
-                                                        strokeWidth={1.35}
-                                                    />
+                                        (
+                                        {formatPersianNumber(
+                                            category._count.products,
+                                        )}
+                                        )
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </nav>
+                </aside>
+
+                {/* Main: Mobile Category Select + Spacious Product Grid */}
+                <div className="flex min-w-0 flex-col gap-3.5">
+                    {/* Mobile / Tablet Category Select */}
+                    <div className="lg:hidden">
+                        <Select
+                            value={
+                                activeCategory !== null
+                                    ? String(activeCategory)
+                                    : ""
+                            }
+                            items={categoryItems}
+                            onValueChange={(val) => {
+                                if (val) setActiveCategory(Number(val));
+                            }}
+                        >
+                            <SelectTrigger
+                                aria-label="دسته‌بندی محصولات"
+                                className="h-10 w-full rounded-xl text-xs font-semibold"
+                            >
+                                <span className="flex min-w-0 items-center gap-2">
+                                    <Package
+                                        size={15}
+                                        className="shrink-0 text-primary"
+                                    />
+                                    <SelectValue placeholder="انتخاب دسته‌بندی">
+                                        {activeCat
+                                            ? `${activeCat.name} (${formatPersianNumber(activeCat._count.products)})`
+                                            : undefined}
+                                    </SelectValue>
+                                </span>
+                            </SelectTrigger>
+                            <SelectContent>
+                                {categories.map((category) => (
+                                    <SelectItem
+                                        key={category.id}
+                                        value={String(category.id)}
+                                    >
+                                        <span className="flex w-full items-center justify-between gap-3">
+                                            <span>{category.name}</span>
+                                            <span className="text-[11px] tabular-nums text-muted-foreground">
+                                                (
+                                                {formatPersianNumber(
+                                                    category._count.products,
                                                 )}
-                                            </div>
+                                                )
+                                            </span>
+                                        </span>
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
 
-                                            <div className="mt-2 w-full">
-                                                <p className="line-clamp-2 text-[11px] font-semibold leading-snug sm:text-xs">
-                                                    {product.name}
-                                                </p>
+                    {/* Active category header on desktop */}
+                    {activeCat && (
+                        <div className="hidden items-center justify-between border-b border-border/70 pb-2.5 lg:flex">
+                            <span className="text-sm font-bold text-foreground">
+                                {activeCat.name}
+                            </span>
+                            <span className="text-xs text-muted-foreground tabular-nums">
+                                {formatPersianNumber(visibleProducts.length)}{" "}
+                                محصول
+                            </span>
+                        </div>
+                    )}
 
-                                                <p className="mt-0.5 truncate text-[10px] text-muted-foreground sm:text-[11px]">
-                                                    {product.sku}
-                                                </p>
+                    {/* Spacious Product Grid */}
+                    <div className="grid auto-rows-max grid-cols-2 content-start items-stretch gap-3 sm:grid-cols-3 sm:gap-4">
+                        {visibleProducts.map((product) => {
+                            const active = Boolean(selected[product.id]);
+                            const wouldExceedLimit =
+                                !active && productCount >= productLimit;
 
-                                                {product.description && (
-                                                    <p
-                                                        title={
-                                                            product.description
-                                                        }
-                                                        className="mt-1 hidden line-clamp-1 text-[10px] text-muted-foreground sm:block"
-                                                    >
-                                                        {product.description}
-                                                    </p>
-                                                )}
-                                            </div>
-                                        </CardContent>
+                            return (
+                                <div
+                                    key={product.id}
+                                    className={`group relative flex flex-col justify-between rounded-2xl p-2.5 transition-all sm:p-3.5 ${
+                                        active
+                                            ? "bg-primary/[0.03] ring-2 ring-primary"
+                                            : "bg-card ring-1 ring-border/80 hover:ring-primary/45"
+                                    }`}
+                                >
+                                    {active && (
+                                        <span
+                                            aria-hidden="true"
+                                            className="absolute top-2.5 left-2.5 z-10 flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xs"
+                                        >
+                                            <Check size={12} strokeWidth={3} />
+                                        </span>
+                                    )}
 
-                                        <CardFooter className="border-0 bg-transparent px-2.5 pb-2.5 pt-2 sm:px-3.5 sm:pb-3.5">
-                                            <Button
-                                                type="button"
-                                                size="sm"
-                                                variant={
-                                                    active
-                                                        ? "default"
-                                                        : "outline"
-                                                }
-                                                disabled={wouldExceedLimit}
-                                                className="h-8 w-full px-2 text-[11px] sm:text-xs"
-                                                onClick={() => {
-                                                    if (
-                                                        !active &&
-                                                        !wouldExceedLimit
-                                                    ) {
-                                                        launchToBox({
-                                                            productId:
-                                                                product.id,
-                                                            sourceEl:
-                                                                productImageRefs
-                                                                    .current[
-                                                                    product.id
-                                                                ] ?? null,
-                                                            imageUrl:
-                                                                product.image_url,
-                                                            alt: product.name,
-                                                        });
-                                                    }
-                                                    toggleProduct(product);
-                                                }}
-                                            >
-                                                {active ? (
-                                                    <>
-                                                        <Check data-icon="inline-start" />
-                                                        انتخاب شده
-                                                    </>
-                                                ) : wouldExceedLimit ? (
-                                                    <>
-                                                        <span className="sm:hidden">
-                                                            ظرفیت تکمیل
-                                                        </span>
-                                                        <span className="hidden sm:inline">
-                                                            ظرفیت تعداد تکمیل است
-                                                        </span>
-                                                    </>
-                                                ) : (
-                                                    "انتخاب"
-                                                )}
-                                            </Button>
-                                        </CardFooter>
-                                    </Card>
-                                );
-                            })}
+                                    <div className="flex flex-col items-center text-center">
+                                        <div
+                                            ref={(el) => {
+                                                productImageRefs.current[
+                                                    product.id
+                                                ] = el;
+                                            }}
+                                            className="relative flex h-24 w-full items-center justify-center overflow-hidden rounded-xl bg-muted/40 sm:h-28"
+                                        >
+                                            {product.image_url ? (
+                                                <Image
+                                                    src={product.image_url}
+                                                    alt={product.name}
+                                                    fill
+                                                    sizes="(max-width: 640px) 44vw, 240px"
+                                                    className="object-contain p-2 transition-transform duration-200 group-hover:scale-105"
+                                                />
+                                            ) : (
+                                                <ImageIcon
+                                                    size={32}
+                                                    strokeWidth={1.35}
+                                                    className="text-muted-foreground"
+                                                />
+                                            )}
+                                        </div>
 
-                            {visibleProducts.length === 0 && (
-                                <p className="col-span-full py-10 text-center text-sm text-muted-foreground">
-                                    محصولی در این دسته موجود نیست.
-                                </p>
+                                        <div className="mt-2.5 w-full px-0.5">
+                                            <p className="line-clamp-2 min-h-[2.2rem] text-[11px] font-semibold leading-snug text-foreground sm:text-xs">
+                                                {product.name}
+                                            </p>
+                                            <p className="mt-0.5 truncate font-mono text-[10px] text-muted-foreground">
+                                                {product.sku}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <Button
+                                        type="button"
+                                        size="sm"
+                                        variant={active ? "default" : "outline"}
+                                        disabled={wouldExceedLimit}
+                                        className="mt-3 h-8 w-full px-2 text-[11px] font-semibold sm:h-9 sm:text-xs"
+                                        onClick={() => {
+                                            if (
+                                                !active &&
+                                                !wouldExceedLimit
+                                            ) {
+                                                launchToBox({
+                                                    productId: product.id,
+                                                    sourceEl:
+                                                        productImageRefs
+                                                            .current[
+                                                            product.id
+                                                        ] ?? null,
+                                                    imageUrl: product.image_url,
+                                                    alt: product.name,
+                                                });
+                                            }
+                                            toggleProduct(product);
+                                        }}
+                                    >
+                                        {active ? (
+                                            <>
+                                                <Check data-icon="inline-start" />
+                                                انتخاب شده
+                                            </>
+                                        ) : wouldExceedLimit ? (
+                                            <>
+                                                <span className="sm:hidden">
+                                                    ظرفیت تکمیل
+                                                </span>
+                                                <span className="hidden sm:inline">
+                                                    ظرفیت تکمیل است
+                                                </span>
+                                            </>
+                                        ) : (
+                                            "افزودن به جعبه"
+                                        )}
+                                    </Button>
+                                </div>
+                            );
+                        })}
+
+                        {visibleProducts.length === 0 && (
+                            <div className="col-span-full rounded-2xl border border-dashed border-border py-12 text-center text-sm text-muted-foreground">
+                                محصولی در این دسته موجود نیست.
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
+
+            {/* Section 3 (Below both sections on desktop): Live Box & Step Confirmation */}
+            <div className="hidden rounded-2xl bg-card p-5 ring-1 ring-border/80 lg:block">
+                <div className="grid items-center gap-6 lg:grid-cols-[220px_minmax(0,1fr)_auto]">
+                    {/* Live open-box drop target */}
+                    <div className="rounded-xl bg-muted/35 p-3 ring-1 ring-border/60">
+                        <GiftBoxPreview
+                            boxCode={boxCode}
+                            boxName={box?.name}
+                            items={slotItems}
+                            interactive
+                            compact
+                            onRemoveItem={removeProduct}
+                        />
+                    </div>
+
+                    {/* Selection summary, capacity & chips */}
+                    <div className="flex min-w-0 flex-col gap-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                                <span className="text-sm font-bold text-foreground">
+                                    {box?.name ?? "جعبه متوسط"} ({boxCode})
+                                </span>
+                                <span
+                                    dir="ltr"
+                                    className="rounded-md bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary tabular-nums"
+                                >
+                                    {productCount} / {productLimit}
+                                </span>
+                            </div>
+
+                            {productCount > 0 ? (
+                                <div className="flex items-baseline gap-2">
+                                    <span className="text-xs text-muted-foreground">
+                                        جمع کل باکس:
+                                    </span>
+                                    <span className="text-lg font-black text-primary tabular-nums">
+                                        {formatToman(totalPrice)}
+                                    </span>
+                                </div>
+                            ) : (
+                                <span className="text-xs text-muted-foreground">
+                                    حداقل یک محصول انتخاب کنید
+                                </span>
                             )}
                         </div>
 
-                        {/* Selection Summary (desktop only — mobile uses floating bottom dock) */}
-                        <aside className="hidden lg:sticky lg:top-4 lg:block lg:self-start">
-                            <Card size="sm" className="py-4">
-                                <CardHeader className="flex flex-row items-center justify-between space-y-0 px-4">
-                                    <CardTitle className="text-sm font-bold">
-                                        ظرفیت جعبه
-                                    </CardTitle>
+                        <Progress
+                            value={progress}
+                            aria-label="ظرفیت پرشده جعبه"
+                            className="h-2"
+                        />
 
-                                    <CircleHelp
-                                        size={16}
-                                        className="text-primary"
-                                    />
-                                </CardHeader>
-
-                                <CardContent className="flex flex-col gap-4 px-4">
-                                    <div className="rounded-lg bg-muted/50 p-3 text-center">
-                                        <Image
-                                            src={BoxImage}
-                                            alt="جعبه انتخاب‌شده"
-                                            width={64}
-                                            height={64}
-                                            className="mx-auto size-16 object-contain"
-                                        />
-
-                                        <p className="mt-2 text-xs font-semibold">
-                                            جعبه انتخاب‌شده
-                                        </p>
-
-                                        <p className="mt-1 text-xs">
-                                            {box
-                                                ? `${box.name} (${box.code})`
-                                                : "جعبه متوسط (M)"}
-                                        </p>
-
-                                        <Badge
-                                            variant="ghost"
-                                            className="mt-1.5 text-[11px] font-bold text-primary"
-                                        >
-                                            حداکثر {productLimit} محصول
-                                        </Badge>
-
-                                        <div className="mt-3 flex justify-between text-[10px] text-muted-foreground">
-                                            <span>تعداد انتخاب‌شده</span>
-
-                                            <span dir="ltr">
-                                                {productCount} / {productLimit}
-                                            </span>
-                                        </div>
-
-                                        <Progress
-                                            value={progress}
-                                            aria-label="تعداد محصولات انتخاب‌شده"
-                                            className="mt-2"
-                                        />
-
-                                        {selectedProducts.length > 0 && (
-                                            <div className="mt-3 flex items-center justify-between border-t border-border/60 pt-2.5 text-[11px]">
-                                                <span className="text-muted-foreground">
-                                                    جمع کل باکس
-                                                </span>
-                                                <span className="font-bold text-primary tabular-nums">
-                                                    {formatToman(totalPrice)}
-                                                </span>
-                                            </div>
-                                        )}
-
-                                        {productCount > productLimit && (
-                                            <p className="mt-2 text-[10px] font-medium text-primary">
-                                                تعداد محصولات از حد جعبه بیشتر
-                                                است؛ تعداد را کاهش دهید.
-                                            </p>
-                                        )}
-                                    </div>
-
-                                    <div>
-                                        <div className="flex items-center justify-between">
-                                            <span className="text-xs font-semibold">
-                                                محصولات انتخاب‌شده
-                                            </span>
-
-                                            <span className="text-[10px] text-muted-foreground">
-                                                {productCount} / {productLimit}
-                                            </span>
-                                        </div>
-
-                                        <div className="mt-2 flex flex-col gap-2">
-                                            {selectedProducts.length > 0 ? (
-                                                selectedProducts.map(
-                                                    (product) => (
-                                                        <Card
-                                                            key={product.id}
-                                                            size="sm"
-                                                            className="py-2.5"
-                                                        >
-                                                            <CardContent className="flex items-center justify-between gap-2 px-2.5">
-                                                                <div className="flex min-w-0 items-center gap-2">
-                                                                    <div className="relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted">
-                                                                        {product.image_url ? (
-                                                                            <Image
-                                                                                src={
-                                                                                    product.image_url
-                                                                                }
-                                                                                alt={
-                                                                                    product.name
-                                                                                }
-                                                                                fill
-                                                                                sizes="36px"
-                                                                                className="object-cover"
-                                                                            />
-                                                                        ) : (
-                                                                            <Package
-                                                                                size={
-                                                                                    19
-                                                                                }
-                                                                                className="text-foreground"
-                                                                            />
-                                                                        )}
-                                                                    </div>
-
-                                                                    <div className="min-w-0">
-                                                                        <p className="truncate text-[10px] font-semibold">
-                                                                            {
-                                                                                product.name
-                                                                            }
-                                                                        </p>
-
-                                                                        <p className="truncate text-[9px] text-muted-foreground">
-                                                                            {
-                                                                                product.sku
-                                                                            }
-                                                                        </p>
-                                                                    </div>
-                                                                </div>
-
-                                                                <Button
-                                                                    type="button"
-                                                                    variant="ghost"
-                                                                    size="icon-xs"
-                                                                    aria-label={`حذف ${product.name}`}
-                                                                    onClick={() =>
-                                                                        removeProduct(
-                                                                            product.id,
-                                                                        )
-                                                                    }
-                                                                    className="shrink-0 text-destructive"
-                                                                >
-                                                                    <Trash2 />
-                                                                </Button>
-                                                            </CardContent>
-                                                        </Card>
-                                                    ),
-                                                )
+                        {selectedProducts.length > 0 ? (
+                            <div className="flex flex-wrap gap-2">
+                                {selectedProducts.map((product) => (
+                                    <div
+                                        key={product.id}
+                                        className="flex max-w-56 items-center gap-2 rounded-xl bg-muted/45 py-1.5 ps-1.5 pe-2.5 ring-1 ring-border/70"
+                                    >
+                                        <div className="relative size-8 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-border/60">
+                                            {product.image_url ? (
+                                                <Image
+                                                    src={product.image_url}
+                                                    alt={product.name}
+                                                    fill
+                                                    sizes="32px"
+                                                    className="object-contain p-0.5"
+                                                />
                                             ) : (
-                                                <p className="rounded-lg border border-dashed p-4 text-center text-[11px] text-muted-foreground">
-                                                    هنوز محصولی انتخاب نشده است.
-                                                </p>
+                                                <ImageIcon
+                                                    size={14}
+                                                    className="m-auto mt-2 text-muted-foreground"
+                                                />
                                             )}
                                         </div>
+                                        <span className="truncate text-xs font-medium text-foreground">
+                                            {product.name}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            aria-label={`حذف ${product.name}`}
+                                            onClick={() =>
+                                                removeProduct(product.id)
+                                            }
+                                            className="flex size-5 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                                        >
+                                            <X size={13} />
+                                        </button>
                                     </div>
-                                </CardContent>
+                                ))}
+                            </div>
+                        ) : (
+                            <p className="text-xs text-muted-foreground">
+                                محصولات انتخاب‌شده این‌جا نمایش داده می‌شوند و با
+                                انیمیشن داخل جعبه قرار می‌گیرند.
+                            </p>
+                        )}
 
-                                <CardFooter className="p-4">
-                                    <a
-                                        href="#box-preview"
-                                        className={buttonVariants({
-                                            className:
-                                                "w-full gap-2 text-xs font-bold",
-                                        })}
-                                    >
-                                        مشاهده پیش‌نمایش و قیمت جعبه
-                                        <span aria-hidden="true">←</span>
-                                    </a>
-                                </CardFooter>
-                            </Card>
-                        </aside>
+                        {productCount > productLimit && (
+                            <p className="text-xs font-medium text-primary">
+                                تعداد محصولات بیشتر از ظرفیت جعبه است؛ یک یا چند
+                                محصول را حذف کنید.
+                            </p>
+                        )}
                     </div>
-                </CardContent>
-            </Card>
+
+                    {/* Ordered step actions */}
+                    <div className="flex min-w-48 flex-col gap-2">
+                        <Button
+                            type="button"
+                            size="lg"
+                            disabled={
+                                productCount === 0 ||
+                                productCount > productLimit
+                            }
+                            onClick={onNext}
+                            className="h-11 w-full gap-2 text-xs font-bold"
+                        >
+                            <span>بررسی و انتخاب گرید</span>
+                            <ArrowLeft size={15} />
+                        </Button>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={onBack}
+                            className="h-9 w-full gap-1.5 text-xs font-semibold"
+                        >
+                            <ArrowRight size={14} />
+                            <span>بازگشت به اندازه جعبه</span>
+                        </Button>
+                    </div>
+                </div>
+            </div>
         </section>
     );
 }

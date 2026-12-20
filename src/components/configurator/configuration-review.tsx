@@ -1,20 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo } from "react";
-import { ArrowLeft, Check, Package, Plus, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ImageIcon, Trash2 } from "lucide-react";
 
 import { GiftBoxPreview } from "@/components/configurator/gift-box-preview";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardFooter,
-    CardHeader,
-    CardTitle,
-} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { formatPersianNumber } from "@/features/admin/constants";
 import { expandSelectedItems } from "@/features/gift-configurator/box-visuals";
 import {
     BOX_GRADE_LABELS,
@@ -28,7 +22,15 @@ import {
     type Product,
 } from "@/features/gift-configurator/types";
 
-export function ConfigurationReview({ products }: { products: Product[] }) {
+export function ConfigurationReview({
+    products,
+    onBack,
+    onNext,
+}: {
+    products: Product[];
+    onBack: () => void;
+    onNext: () => void;
+}) {
     const selected = useConfigurationStore((state) => state.selected);
     const removeProduct = useConfigurationStore((state) => state.removeProduct);
     const box = useConfigurationStore((state) => state.box);
@@ -54,177 +56,197 @@ export function ConfigurationReview({ products }: { products: Product[] }) {
     );
 
     return (
-        <section id="box-preview">
-            <Card className="py-6 sm:py-8">
-                <CardHeader className="px-4 pb-2 text-center sm:px-6">
-                    <CardTitle className="text-lg font-bold sm:text-xl">
-                        ۳. پیش‌نمایش زنده و قیمت جعبه هدیه شما
-                    </CardTitle>
-                    <CardDescription className="text-xs">
-                        چیدمان محصولات انتخاب‌شده را مشاهده کنید و در صورت نیاز
-                        گرید بسته‌بندی جعبه را ارتقا دهید.
-                    </CardDescription>
-                </CardHeader>
+        <section id="box-preview" className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+            <div className="mx-auto max-w-xl text-center">
+                <h2 className="text-xl font-black tracking-tight text-foreground sm:text-2xl">
+                    پیش‌نمایش جعبه و انتخاب گرید بسته‌بندی
+                </h2>
+                <p className="mt-1.5 text-xs leading-6 text-muted-foreground sm:text-sm">
+                    چیدمان محصولات را بررسی کنید و در صورت تمایل گرید بسته‌بندی
+                    جعبه را ارتقا دهید.
+                </p>
+            </div>
 
-                <CardContent className="px-4 py-4 sm:px-6">
-                    <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_330px]">
-                        <GiftBoxPreview
-                            boxCode={boxCode}
-                            boxName={box?.name}
-                            items={slotItems}
-                            interactive
-                            onRemoveItem={removeProduct}
-                        />
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+                {/* Inspection stage */}
+                <div className="flex flex-col items-center justify-center rounded-2xl bg-muted/35 p-4 ring-1 ring-border/70 sm:p-6 lg:min-h-[420px]">
+                    <GiftBoxPreview
+                        boxCode={boxCode}
+                        boxName={box?.name}
+                        items={slotItems}
+                        interactive
+                        onRemoveItem={removeProduct}
+                    />
+                    <p className="mt-4 text-xs text-muted-foreground">
+                        {box?.name ?? "جعبه متوسط"} ({boxCode}) — ظرفیت پرشده:{" "}
+                        <span
+                            dir="ltr"
+                            className="font-bold text-foreground tabular-nums"
+                        >
+                            {slotItems.length} / {productLimit}
+                        </span>
+                    </p>
+                </div>
 
-                        {/* Live Price & Box Grade Panel beside/below box */}
-                        <Card className="bg-muted/30 py-4">
-                            <CardHeader className="px-4 pb-2">
-                                <div className="flex items-center justify-between gap-2">
-                                    <CardTitle className="text-sm font-bold">
-                                        خلاصه قیمت باکس
-                                    </CardTitle>
-                                    <Badge
-                                        variant="secondary"
-                                        className="text-[10px]"
-                                    >
-                                        {grade === "NORMAL"
-                                            ? "بسته‌بندی استاندارد"
-                                            : BOX_GRADE_LABELS[grade]}
-                                    </Badge>
-                                </div>
-                                {selectedProducts.length > 0 ? (
-                                    <p className="mt-2 text-xl font-black text-primary tabular-nums sm:text-2xl">
-                                        {formatToman(totalPrice)}
-                                    </p>
-                                ) : (
-                                    <p className="mt-2 text-xs text-muted-foreground">
-                                        پس از انتخاب حداقل یک محصول، قیمت کل
-                                        محاسبه می‌شود.
-                                    </p>
-                                )}
-                            </CardHeader>
-
-                            <CardContent className="flex flex-col gap-3 px-4 pt-1">
-                                {selectedProducts.length > 0 && (
-                                    <p className="text-[11px] text-muted-foreground">
-                                        شامل {selectedProducts.length} محصول
-                                        انتخاب‌شده و جعبه با{" "}
-                                        {grade === "NORMAL"
-                                            ? "بسته‌بندی استاندارد"
-                                            : BOX_GRADE_LABELS[grade]}
-                                    </p>
-                                )}
-
-                                {hasUnpricedProduct && (
-                                    <p className="text-[11px] text-muted-foreground">
-                                        برخی محصولات انتخاب‌شده قیمت توافقی
-                                        دارند.
-                                    </p>
-                                )}
-
-                                <Separator />
-
-                                <div className="flex flex-col gap-2">
-                                    <div className="flex items-center justify-between gap-2">
-                                        <span className="flex items-center gap-1.5 text-xs font-bold">
-                                            <Sparkles
-                                                size={14}
-                                                className="text-primary"
-                                            />
-                                            انتخاب گرید جعبه (اختیاری)
-                                        </span>
-                                    </div>
-
-                                    <div className="grid grid-cols-3 gap-2">
-                                        {SELECTABLE_BOX_GRADES.map((tier) => {
-                                            const active = grade === tier;
-
-                                            return (
-                                                <Button
-                                                    key={tier}
-                                                    type="button"
-                                                    variant={
-                                                        active
-                                                            ? "default"
-                                                            : "outline"
-                                                    }
-                                                    size="sm"
-                                                    aria-pressed={active}
-                                                    onClick={() =>
-                                                        toggleGrade(tier)
-                                                    }
-                                                    className="justify-center gap-1.5 text-xs font-bold"
-                                                >
-                                                    {active && (
-                                                        <Check size={14} />
-                                                    )}
-                                                    <span>
-                                                        {BOX_GRADE_LABELS[tier]}
-                                                    </span>
-                                                </Button>
-                                            );
-                                        })}
-                                    </div>
-
-                                    <p className="text-[11px] leading-4 text-muted-foreground sm:text-[10px]">
-                                        گرید انتخاب‌شده به‌صورت خودکار در قیمت کل
-                                        باکس محاسبه می‌شود؛ برای بازگشت به حالت
-                                        استاندارد مجدداً روی گرید فعال کلیک کنید.
-                                    </p>
-                                </div>
-                            </CardContent>
-                        </Card>
-                    </div>
-                </CardContent>
-
-                <CardFooter className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-                    <div className="flex items-center gap-3">
-                        <Package className="text-primary" size={22} />
-                        <div>
-                            <p className="text-xs font-semibold">
-                                {box
-                                    ? `${box.name} (${box.code})`
-                                    : "جعبه متوسط (M)"}
-                            </p>
-                            <p className="text-[11px] text-muted-foreground">
-                                ظرفیت پرشده:{" "}
-                                <span
-                                    dir="ltr"
-                                    className="font-bold text-primary"
-                                >
-                                    {slotItems.length} / {productLimit}
-                                </span>
-                            </p>
+                {/* Grade & summary panel */}
+                <aside className="flex flex-col gap-4 rounded-2xl bg-card p-4 ring-1 ring-border/80 sm:p-5">
+                    {/* Live overall price */}
+                    <div className="flex flex-col gap-1">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-semibold text-muted-foreground">
+                                جمع برآوردی باکس
+                            </span>
+                            <Badge variant="secondary" className="text-[10px]">
+                                {grade === "NORMAL"
+                                    ? "بسته‌بندی استاندارد"
+                                    : BOX_GRADE_LABELS[grade]}
+                            </Badge>
                         </div>
+
+                        {selectedProducts.length > 0 ? (
+                            <p className="mt-1 text-2xl font-black text-primary tabular-nums">
+                                {formatToman(totalPrice)}
+                            </p>
+                        ) : (
+                            <p className="mt-1 text-xs text-muted-foreground">
+                                هیچ محصولی انتخاب نشده است.
+                            </p>
+                        )}
+
+                        {hasUnpricedProduct && (
+                            <p className="text-[11px] text-muted-foreground">
+                                برخی محصولات قیمت توافقی دارند.
+                            </p>
+                        )}
                     </div>
 
-                    <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-                        <a
-                            href="#products"
-                            className={buttonVariants({
-                                variant: "outline",
-                                size: "sm",
-                                className:
-                                    "h-9 w-full gap-2 text-xs font-semibold sm:w-auto",
+                    <Separator />
+
+                    {/* Grade selector */}
+                    <div className="flex flex-col gap-2">
+                        <span className="text-xs font-bold text-foreground">
+                            ارتقای گرید جعبه (اختیاری)
+                        </span>
+                        <div className="grid grid-cols-3 gap-2">
+                            {SELECTABLE_BOX_GRADES.map((tier) => {
+                                const active = grade === tier;
+                                return (
+                                    <Button
+                                        key={tier}
+                                        type="button"
+                                        variant={active ? "default" : "outline"}
+                                        size="sm"
+                                        aria-pressed={active}
+                                        onClick={() => toggleGrade(tier)}
+                                        className="h-9 justify-center gap-1.5 text-xs font-bold"
+                                    >
+                                        {active && <Check size={13} />}
+                                        <span>{BOX_GRADE_LABELS[tier]}</span>
+                                    </Button>
+                                );
                             })}
-                        >
-                            <Plus size={15} />
-                            تغییر محصولات
-                        </a>
-                        <a
-                            href="#customer-info"
-                            className={buttonVariants({
-                                size: "sm",
-                                className:
-                                    "h-9 w-full gap-2 text-xs font-bold sm:w-auto sm:px-5",
-                            })}
-                        >
-                            ادامه و ثبت اطلاعات
-                            <ArrowLeft size={14} />
-                        </a>
+                        </div>
+                        <p className="text-[11px] leading-5 text-muted-foreground">
+                            با انتخاب مجدد گرید فعال، بسته‌بندی به حالت استاندارد
+                            برمی‌گردد.
+                        </p>
                     </div>
-                </CardFooter>
-            </Card>
+
+                    <Separator />
+
+                    {/* Selected items list */}
+                    <div className="flex flex-col gap-2">
+                        <div className="flex items-center justify-between text-xs">
+                            <span className="font-bold text-foreground">
+                                محصولات انتخاب‌شده
+                            </span>
+                            <span className="text-muted-foreground tabular-nums">
+                                {formatPersianNumber(selectedProducts.length)}{" "}
+                                مورد
+                            </span>
+                        </div>
+
+                        {selectedProducts.length > 0 ? (
+                            <div className="flex flex-col gap-2">
+                                {selectedProducts.map((product) => (
+                                    <div
+                                        key={product.id}
+                                        className="flex items-center justify-between gap-2.5 rounded-xl bg-muted/40 p-2 ring-1 ring-border/60"
+                                    >
+                                        <div className="flex min-w-0 items-center gap-2.5">
+                                            <div className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-border/60">
+                                                {product.image_url ? (
+                                                    <Image
+                                                        src={product.image_url}
+                                                        alt={product.name}
+                                                        fill
+                                                        sizes="40px"
+                                                        className="object-contain p-1"
+                                                    />
+                                                ) : (
+                                                    <ImageIcon
+                                                        size={16}
+                                                        className="m-auto mt-3 text-muted-foreground"
+                                                    />
+                                                )}
+                                            </div>
+                                            <div className="min-w-0">
+                                                <p className="truncate text-xs font-semibold text-foreground">
+                                                    {product.name}
+                                                </p>
+                                                <p className="truncate text-[10px] text-muted-foreground">
+                                                    {product.sku}
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <Button
+                                            type="button"
+                                            variant="ghost"
+                                            size="icon-xs"
+                                            aria-label={`حذف ${product.name}`}
+                                            onClick={() =>
+                                                removeProduct(product.id)
+                                            }
+                                            className="shrink-0 text-muted-foreground hover:text-destructive"
+                                        >
+                                            <Trash2 size={14} />
+                                        </Button>
+                                    </div>
+                                ))}
+                            </div>
+                        ) : (
+                            <p className="rounded-xl border border-dashed border-border p-4 text-center text-xs text-muted-foreground">
+                                هنوز محصولی داخل جعبه قرار ندارد.
+                            </p>
+                        )}
+                    </div>
+
+                    {/* Step actions */}
+                    <div className="flex flex-col gap-2 pt-2">
+                        <Button
+                            type="button"
+                            size="lg"
+                            disabled={slotItems.length === 0}
+                            onClick={onNext}
+                            className="h-10 w-full gap-2 text-xs font-bold"
+                        >
+                            <span>تکمیل اطلاعات و ثبت</span>
+                            <ArrowLeft size={15} />
+                        </Button>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={onBack}
+                            className="h-9 w-full gap-1.5 text-xs font-semibold"
+                        >
+                            <ArrowRight size={14} />
+                            <span>تغییر محصولات</span>
+                        </Button>
+                    </div>
+                </aside>
+            </div>
         </section>
     );
 }

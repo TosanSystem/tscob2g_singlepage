@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { GiftBoxPreview } from "@/components/configurator/gift-box-preview";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { EASE_OUT_EXPO } from "@/components/ui/motion";
 import { Progress } from "@/components/ui/progress";
 import {
@@ -25,7 +25,13 @@ import {
     type Product,
 } from "@/features/gift-configurator/types";
 
-export function MobileFloatingBoxDock({ products }: { products: Product[] }) {
+export function MobileFloatingBoxDock({
+    products,
+    onContinue,
+}: {
+    products: Product[];
+    onContinue: () => void;
+}) {
     const dockBoxRef = useRef<HTMLDivElement | null>(null);
     const [previewOpen, setPreviewOpen] = useState(false);
 
@@ -217,18 +223,22 @@ export function MobileFloatingBoxDock({ products }: { products: Product[] }) {
                             />
                         </Button>
 
-                        <a
-                            href="#box-preview"
-                            onClick={() => setPreviewOpen(false)}
-                            className={buttonVariants({
-                                size: "sm",
-                                className:
-                                    "h-8 shrink-0 gap-1 px-2.5 text-[11px] font-bold",
-                            })}
+                        <Button
+                            type="button"
+                            size="sm"
+                            disabled={
+                                productCount === 0 ||
+                                productCount > productLimit
+                            }
+                            onClick={() => {
+                                setPreviewOpen(false);
+                                onContinue();
+                            }}
+                            className="h-8 shrink-0 gap-1 px-2.5 text-[11px] font-bold"
                         >
                             <span>ادامه</span>
                             <ArrowLeft size={13} />
-                        </a>
+                        </Button>
                     </div>
                 </div>
 
