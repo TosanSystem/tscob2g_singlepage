@@ -321,7 +321,7 @@ export function SecurityReport({
             {/* Filters */}
             <Card size="sm" className="py-4">
                 <CardContent className="flex flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="relative w-full max-w-sm">
+                    <div className="relative w-full min-w-0 sm:max-w-sm">
                         <Search
                             size={15}
                             className="pointer-events-none absolute right-3 top-2.5 text-muted-foreground"
@@ -333,8 +333,23 @@ export function SecurityReport({
                                 setCurrentPage(1);
                             }}
                             placeholder="جستجوی کاربر، شرح رویداد، عملیات یا IP..."
-                            className="h-9 bg-muted/50 pr-9 text-xs shadow-none"
+                            className="h-9 bg-muted/50 pr-9 pl-8 text-xs shadow-none"
                         />
+                        {searchQuery && (
+                            <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon-xs"
+                                aria-label="پاک کردن جستجو"
+                                onClick={() => {
+                                    setSearchQuery("");
+                                    setCurrentPage(1);
+                                }}
+                                className="absolute left-1.5 top-1.5 text-muted-foreground"
+                            >
+                                <X />
+                            </Button>
+                        )}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">

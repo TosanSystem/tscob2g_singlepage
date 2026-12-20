@@ -29,20 +29,26 @@ export function AdminHeader({
     );
 
     return (
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border bg-card px-4 sm:px-6">
-            <div className="flex min-w-0 flex-1 items-center gap-2.5">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-border bg-card px-3 sm:gap-3 sm:px-6">
+            <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5">
                 <Button
                     type="button"
                     variant="outline"
                     size="icon"
                     onClick={onOpenMobileMenu}
                     aria-label="باز کردن منو"
-                    className="lg:hidden"
+                    className="shrink-0 lg:hidden"
                 >
                     <Menu size={18} />
                 </Button>
 
-                {canSearch && <AdminSearchBox actor={actor} />}
+                {canSearch && (
+                    <AdminSearchBox
+                        actor={actor}
+                        dropdownPlacement="header"
+                        className="min-w-0 max-w-sm"
+                    />
+                )}
             </div>
 
             <div className="flex shrink-0 items-center gap-2">

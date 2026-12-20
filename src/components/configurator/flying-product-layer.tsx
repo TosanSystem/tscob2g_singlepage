@@ -15,7 +15,7 @@ export function FlyingProductLayer() {
     return (
         <div
             aria-hidden="true"
-            className="pointer-events-none fixed inset-0 z-50 overflow-hidden"
+            className="pointer-events-none fixed inset-0 z-[55] overflow-hidden"
         >
             <AnimatePresence>
                 {flyingItems.map((item) => (
@@ -30,13 +30,17 @@ export function FlyingProductLayer() {
                         initial={{ x: 0, y: 0, scale: 1, opacity: 1 }}
                         animate={{
                             x: [0, item.dx],
-                            y: [0, -52, item.dy + 4, item.dy],
-                            scale: [1, 1.24, 1.12, 1.04],
+                            y: item.targetIsMobile
+                                ? [0, -44, item.dy + 4, item.dy]
+                                : [0, -52, item.dy + 4, item.dy],
+                            scale: item.targetIsMobile
+                                ? [1, 1.18, Math.max(item.endScale, 0.62), item.endScale]
+                                : [1, 1.24, 1.12, item.endScale],
                             opacity: [1, 1, 1, 0],
                         }}
                         transition={{
-                            duration: 0.76,
-                            times: [0, 0.3, 0.82, 1],
+                            duration: 0.72,
+                            times: [0, 0.28, 0.82, 1],
                             ease: [0.22, 1, 0.36, 1],
                         }}
                         onAnimationComplete={() => removeFlyingItem(item.id)}

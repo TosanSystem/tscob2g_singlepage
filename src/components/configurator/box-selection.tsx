@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { Check, Gift } from "lucide-react";
+import { ArrowLeft, Check, Gift } from "lucide-react";
 
 import BoxImage from "@/assets/images/box/gift-box.png";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
     Card,
     CardContent,
@@ -26,9 +26,9 @@ import {
 } from "@/features/gift-configurator/types";
 
 const BOX_CARD_IMAGE_SIZE_CLASS: Record<string, string> = {
-    S: "h-16 w-16",
-    M: "h-20 w-20",
-    L: "h-24 w-24",
+    S: "h-14 w-14 sm:h-16 sm:w-16",
+    M: "h-18 w-18 sm:h-20 sm:w-20",
+    L: "h-22 w-22 sm:h-24 sm:w-24",
 };
 
 export function BoxSelection({ boxes }: { boxes: GiftBox[] }) {
@@ -48,8 +48,8 @@ export function BoxSelection({ boxes }: { boxes: GiftBox[] }) {
                     </CardDescription>
                 </CardHeader>
 
-                <CardContent className="px-4 sm:px-6">
-                    <MotionStagger className="grid gap-4 md:grid-cols-3">
+                <CardContent className="px-3 sm:px-6">
+                    <MotionStagger className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
                         {boxes.map((item) => {
                             const active = box?.id === item.id;
                             const size = item.code;
@@ -79,13 +79,13 @@ export function BoxSelection({ boxes }: { boxes: GiftBox[] }) {
                                     )}
 
                                     {/* Box image + information */}
-                                    <CardContent className="flex min-w-0 items-center gap-3 pt-2">
-                                        <div className="flex h-24 w-24 shrink-0 items-center justify-center">
+                                    <CardContent className="flex min-w-0 flex-row items-center gap-3 pt-2 sm:flex-col sm:text-center lg:flex-row lg:text-right">
+                                        <div className="flex h-22 w-22 shrink-0 items-center justify-center sm:h-24 sm:w-24">
                                             <div
                                                 className={`relative ${
                                                     BOX_CARD_IMAGE_SIZE_CLASS[
                                                         size
-                                                    ] ?? "h-16 w-16"
+                                                    ] ?? "h-14 w-14 sm:h-16 sm:w-16"
                                                 }`}
                                             >
                                                 <Image
@@ -98,12 +98,12 @@ export function BoxSelection({ boxes }: { boxes: GiftBox[] }) {
                                             </div>
                                         </div>
 
-                                        <div className="min-w-0">
-                                            <span className="font-mono text-4xl font-black italic leading-none text-foreground">
+                                        <div className="min-w-0 w-full">
+                                            <span className="font-mono text-3xl font-black italic leading-none text-foreground sm:text-4xl">
                                                 {size}
                                             </span>
 
-                                            <p className="mt-2 text-sm font-semibold">
+                                            <p className="mt-1.5 text-sm font-semibold sm:mt-2">
                                                 {item.name}
                                             </p>
 
@@ -123,7 +123,7 @@ export function BoxSelection({ boxes }: { boxes: GiftBox[] }) {
                                                     (tier) => (
                                                         <li
                                                             key={tier}
-                                                            className="flex items-center gap-1.5 rounded-md bg-muted/50 px-2 py-1 font-medium text-foreground"
+                                                            className="flex items-center justify-start gap-1.5 rounded-md bg-muted/50 px-2 py-1 font-medium text-foreground sm:justify-center lg:justify-start"
                                                         >
                                                             <span
                                                                 aria-hidden="true"
@@ -167,6 +167,20 @@ export function BoxSelection({ boxes }: { boxes: GiftBox[] }) {
                         })}
                     </MotionStagger>
                 </CardContent>
+
+                <CardFooter className="flex justify-center border-0 bg-transparent px-4 pt-2 sm:justify-end sm:px-6">
+                    <a
+                        href="#products"
+                        className={buttonVariants({
+                            size: "sm",
+                            className:
+                                "h-9 w-full gap-2 text-xs font-bold sm:w-auto sm:px-5",
+                        })}
+                    >
+                        ادامه به انتخاب محصولات
+                        <ArrowLeft size={14} />
+                    </a>
+                </CardFooter>
             </Card>
         </section>
     );

@@ -22,7 +22,7 @@ export function AdminShell({
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     return (
-        <div className="flex min-h-screen bg-background">
+        <div className="flex min-h-screen overflow-x-clip bg-background">
             {/* Desktop Sidebar */}
             <aside className="hidden w-64 shrink-0 border-l border-sidebar-border lg:block">
                 <div className="sticky top-0 h-screen" data-lenis-prevent="">
@@ -81,7 +81,7 @@ export function AdminShell({
                     onOpenMobileMenu={() => setMobileMenuOpen(true)}
                 />
 
-                <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6">
+                <main className="mx-auto w-full max-w-7xl flex-1 p-3 sm:p-6">
                     <motion.div
                         key={pathname}
                         initial={{ opacity: 0, y: 10 }}

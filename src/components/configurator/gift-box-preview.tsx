@@ -58,7 +58,7 @@ export function GiftBoxPreview({
         <div
             ref={containerRef}
             className={`relative mx-auto w-full overflow-visible ${
-                compact ? "max-w-[300px]" : visual.maxWidthClass
+                compact ? "max-w-[200px] sm:max-w-[260px]" : visual.maxWidthClass
             } ${visual.aspectClass}`}
         >
             {/* Layer 1: Top-down open box (without lid) */}
@@ -70,7 +70,7 @@ export function GiftBoxPreview({
                     typeof visual.openImage === "string" &&
                     visual.openImage.endsWith(".svg")
                 }
-                sizes={compact ? "300px" : "(max-width: 640px) 90vw, 560px"}
+                sizes={compact ? "(max-width: 640px) 200px, 260px" : "(max-width: 640px) 90vw, 560px"}
                 className="select-none object-contain"
                 priority
             />
@@ -199,7 +199,7 @@ export function GiftBoxPreview({
                         typeof visual.lidImage === "string" &&
                         visual.lidImage.endsWith(".svg")
                     }
-                    sizes={compact ? "300px" : "(max-width: 640px) 90vw, 560px"}
+                    sizes={compact ? "(max-width: 640px) 200px, 260px" : "(max-width: 640px) 90vw, 560px"}
                     className="select-none object-contain"
                 />
             </motion.div>

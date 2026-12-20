@@ -276,13 +276,14 @@ export function RequestsTable({
         <div className="flex flex-col gap-4">
             {/* Search & Dropdown Filters (Full Requests Page Mode) */}
             {!compact && (
-                <Card size="sm" className="py-4">
+                <Card size="sm" className="overflow-visible py-4">
                     <CardContent className="flex flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between">
                         {canSearch ? (
                             <AdminSearchBox
                                 actor={actor}
                                 initialQuery={initialQuery}
-                                className="max-w-md"
+                                dropdownPlacement="inline"
+                                className="w-full sm:max-w-md"
                                 placeholder="جستجو در درخواست‌ها (کد پیگیری، نام درخواست‌کننده، شرکت)..."
                             />
                         ) : (

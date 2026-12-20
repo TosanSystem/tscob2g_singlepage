@@ -16,6 +16,13 @@ import {
     CardTitle,
 } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 
 import {
     calculateBoxPricing,
@@ -90,12 +97,85 @@ export function ProductSelection({
                     </CardDescription>
                 </CardHeader>
 
-                <CardContent className="px-4 sm:px-6">
-                    <div className="grid gap-6 lg:grid-cols-[185px_minmax(0,1fr)_250px] lg:items-start">
-                        {/* Categories */}
+                <CardContent className="px-3 sm:px-6">
+                    <div className="grid gap-4 sm:gap-6 lg:grid-cols-[185px_minmax(0,1fr)_250px] lg:items-start">
+                        {/* Mobile Category Selector (replaces horizontal slider) */}
+                        <div className="flex flex-col gap-1.5 lg:hidden">
+                            <span className="text-[11px] font-semibold text-muted-foreground">
+                                دسته‌بندی محصولات
+                            </span>
+                            {(() => {
+                                const activeCat = categories.find(
+                                    (c) => c.id === activeCategory,
+                                );
+                                const categoryItems = categories.map(
+                                    (category) => ({
+                                        value: String(category.id),
+                                        label: `${category.name} (${category._count.products})`,
+                                    }),
+                                );
+
+                                return (
+                                    <Select
+                                        value={
+                                            activeCategory !== null
+                                                ? String(activeCategory)
+                                                : ""
+                                        }
+                                        items={categoryItems}
+                                        onValueChange={(val) => {
+                                            if (val) {
+                                                setActiveCategory(Number(val));
+                                            }
+                                        }}
+                                    >
+                                        <SelectTrigger
+                                            aria-label="دسته‌بندی محصولات"
+                                            className="h-10 w-full text-xs font-semibold"
+                                        >
+                                            <span className="flex min-w-0 items-center gap-2">
+                                                <Package
+                                                    size={15}
+                                                    className="shrink-0 text-primary"
+                                                />
+                                                <SelectValue placeholder="انتخاب دسته‌بندی">
+                                                    {activeCat
+                                                        ? `${activeCat.name} (${activeCat._count.products})`
+                                                        : undefined}
+                                                </SelectValue>
+                                            </span>
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {categories.map((category) => (
+                                                <SelectItem
+                                                    key={category.id}
+                                                    value={String(category.id)}
+                                                >
+                                                    <span className="flex w-full items-center justify-between gap-3">
+                                                        <span>
+                                                            {category.name}
+                                                        </span>
+                                                        <span className="text-[11px] tabular-nums text-muted-foreground">
+                                                            (
+                                                            {
+                                                                category._count
+                                                                    .products
+                                                            }
+                                                            )
+                                                        </span>
+                                                    </span>
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                );
+                            })()}
+                        </div>
+
+                        {/* Desktop Categories Sidebar */}
                         <nav
                             aria-label="دسته‌بندی محصولات"
-                            className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:border-l lg:border-border lg:pl-4"
+                            className="hidden gap-2 lg:flex lg:flex-col lg:border-l lg:border-border lg:pl-4"
                         >
                             {categories.map((category) => {
                                 const isActive = activeCategory === category.id;
@@ -112,7 +192,7 @@ export function ProductSelection({
                                             setActiveCategory(category.id)
                                         }
                                         aria-pressed={isActive}
-                                        className="shrink-0 justify-between text-xs lg:w-full"
+                                        className="w-full shrink-0 justify-between text-xs"
                                     >
                                         <span className="flex items-center gap-2">
                                             <Package size={14} />
@@ -128,7 +208,7 @@ export function ProductSelection({
                         </nav>
 
                         {/* Products */}
-                        <div className="grid auto-rows-max grid-cols-1 content-start items-stretch gap-4 self-start sm:grid-cols-2 md:grid-cols-3">
+                        <div className="grid auto-rows-max grid-cols-2 content-start items-stretch gap-2.5 self-start sm:gap-4 md:grid-cols-3">
                             {visibleProducts.map((product) => {
                                 const active = Boolean(selected[product.id]);
 
@@ -139,41 +219,41 @@ export function ProductSelection({
                                     <Card
                                         key={product.id}
                                         size="sm"
-                                        className={`justify-between py-3.5 text-center ${
+                                        className={`justify-between py-2.5 text-center sm:py-3.5 ${
                                             active ? "ring-2 ring-primary" : ""
                                         }`}
                                     >
-                                        <CardContent className="flex flex-col items-center px-3.5">
+                                        <CardContent className="flex flex-col items-center px-2.5 sm:px-3.5">
                                             <div
                                                 ref={(el) => {
                                                     productImageRefs.current[
                                                         product.id
                                                     ] = el;
                                                 }}
-                                                className="relative flex h-20 w-full items-center justify-center overflow-hidden rounded-lg bg-muted/50 text-foreground"
+                                                className="relative flex h-20 w-full items-center justify-center overflow-hidden rounded-lg bg-muted/50 text-foreground sm:h-24"
                                             >
                                                 {product.image_url ? (
                                                     <Image
                                                         src={product.image_url}
                                                         alt={product.name}
                                                         fill
-                                                        sizes="(max-width: 640px) 50vw, 220px"
-                                                        className="object-contain"
+                                                        sizes="(max-width: 640px) 45vw, 220px"
+                                                        className="object-contain p-1"
                                                     />
                                                 ) : (
                                                     <ImageIcon
-                                                        size={39}
+                                                        size={34}
                                                         strokeWidth={1.35}
                                                     />
                                                 )}
                                             </div>
 
                                             <div className="mt-2 w-full">
-                                                <p className="text-xs font-semibold">
+                                                <p className="line-clamp-2 text-[11px] font-semibold leading-snug sm:text-xs">
                                                     {product.name}
                                                 </p>
 
-                                                <p className="text-[11px] text-muted-foreground">
+                                                <p className="mt-0.5 truncate text-[10px] text-muted-foreground sm:text-[11px]">
                                                     {product.sku}
                                                 </p>
 
@@ -182,7 +262,7 @@ export function ProductSelection({
                                                         title={
                                                             product.description
                                                         }
-                                                        className="mt-1 line-clamp-1 text-[10px] text-muted-foreground"
+                                                        className="mt-1 hidden line-clamp-1 text-[10px] text-muted-foreground sm:block"
                                                     >
                                                         {product.description}
                                                     </p>
@@ -190,7 +270,7 @@ export function ProductSelection({
                                             </div>
                                         </CardContent>
 
-                                        <CardFooter className="border-0 bg-transparent px-3.5 pb-3.5 pt-2">
+                                        <CardFooter className="border-0 bg-transparent px-2.5 pb-2.5 pt-2 sm:px-3.5 sm:pb-3.5">
                                             <Button
                                                 type="button"
                                                 size="sm"
@@ -200,7 +280,7 @@ export function ProductSelection({
                                                         : "outline"
                                                 }
                                                 disabled={wouldExceedLimit}
-                                                className="w-full text-xs"
+                                                className="h-8 w-full px-2 text-[11px] sm:text-xs"
                                                 onClick={() => {
                                                     if (
                                                         !active &&
@@ -228,7 +308,14 @@ export function ProductSelection({
                                                         انتخاب شده
                                                     </>
                                                 ) : wouldExceedLimit ? (
-                                                    "ظرفیت تعداد تکمیل است"
+                                                    <>
+                                                        <span className="sm:hidden">
+                                                            ظرفیت تکمیل
+                                                        </span>
+                                                        <span className="hidden sm:inline">
+                                                            ظرفیت تعداد تکمیل است
+                                                        </span>
+                                                    </>
                                                 ) : (
                                                     "انتخاب"
                                                 )}
@@ -245,8 +332,8 @@ export function ProductSelection({
                             )}
                         </div>
 
-                        {/* Selection Summary */}
-                        <aside className="lg:sticky lg:top-4 lg:self-start">
+                        {/* Selection Summary (desktop only — mobile uses floating bottom dock) */}
+                        <aside className="hidden lg:sticky lg:top-4 lg:block lg:self-start">
                             <Card size="sm" className="py-4">
                                 <CardHeader className="flex flex-row items-center justify-between space-y-0 px-4">
                                     <CardTitle className="text-sm font-bold">
@@ -408,13 +495,13 @@ export function ProductSelection({
 
                                 <CardFooter className="p-4">
                                     <a
-                                        href="#customer-info"
+                                        href="#box-preview"
                                         className={buttonVariants({
                                             className:
                                                 "w-full gap-2 text-xs font-bold",
                                         })}
                                     >
-                                        ادامه و ثبت اطلاعات
+                                        مشاهده پیش‌نمایش و قیمت جعبه
                                         <span aria-hidden="true">←</span>
                                     </a>
                                 </CardFooter>

@@ -12,6 +12,7 @@ import { ProductSelection } from "@/components/configurator/product-selection";
 import { ConfigurationReview } from "@/components/configurator/configuration-review";
 import { CustomerForm } from "@/components/configurator/customer-form";
 import { FlyingProductLayer } from "@/components/configurator/flying-product-layer";
+import { MobileFloatingBoxDock } from "@/components/configurator/mobile-floating-box-dock";
 import { useConfigurationStore } from "@/features/gift-configurator/stores/configuration-store";
 import type {
     GiftBox,
@@ -71,9 +72,9 @@ export function GiftConfigurator() {
     const error = catalog.error || boxData.error;
 
     return (
-        <div id="gift-top" className="min-h-screen bg-background">
+        <div id="gift-top" className="min-h-screen overflow-x-clip bg-background">
             <FlyingProductLayer />
-            <main className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-3 pb-12 pt-4 sm:gap-6 sm:px-6 sm:pt-6">
+            <main className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-3 pb-36 pt-4 sm:gap-6 sm:px-6 sm:pt-6 lg:pb-12">
                 <h1 className="sr-only">
                     طراحی و سفارش جعبه هدیه سازمانی تسکو (TSCO)
                 </h1>
@@ -154,6 +155,9 @@ export function GiftConfigurator() {
                     </footer>
                 </MotionReveal>
             </main>
+            {catalog.data && boxData.data ? (
+                <MobileFloatingBoxDock products={catalog.data.products} />
+            ) : null}
         </div>
     );
 }

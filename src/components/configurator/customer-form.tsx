@@ -336,7 +336,7 @@ export function CustomerForm({ products }: { products: Product[] }) {
                                     <Button
                                         type="submit"
                                         disabled={form.formState.isSubmitting}
-                                        className="h-10 gap-2 px-5 text-xs font-bold"
+                                        className="h-10 w-full gap-2 px-5 text-xs font-bold sm:w-auto"
                                     >
                                         {form.formState.isSubmitting
                                             ? "در حال ثبت..."

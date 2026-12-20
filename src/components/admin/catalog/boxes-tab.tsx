@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus, Save, Trash2 } from "lucide-react";
+import { ChevronDown, Plus, Save, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 
@@ -89,7 +89,17 @@ export function BoxesTab({
         Object.fromEntries(boxes.map((box) => [box.id, buildBoxDraft(box)])),
     );
     const [savingBoxId, setSavingBoxId] = useState<number | null>(null);
+    const [expandedBoxIds, setExpandedBoxIds] = useState<
+        Record<number, boolean>
+    >({});
     const [deleteTarget, setDeleteTarget] = useState<AdminBoxRow | null>(null);
+
+    function toggleBoxExpanded(boxId: number) {
+        setExpandedBoxIds((prev) => ({
+            ...prev,
+            [boxId]: !prev[boxId],
+        }));
+    }
     const [deleting, setDeleting] = useState(false);
 
     const [createOpen, setCreateOpen] = useState(false);
@@ -360,14 +370,18 @@ export function BoxesTab({
                 </p>
             )}
 
-            <div className="grid gap-4 lg:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {boxes.map((box) => {
                     const draft = drafts[box.id] ?? buildBoxDraft(box);
                     const isSaving = savingBoxId === box.id;
+                    const isExpanded = Boolean(expandedBoxIds[box.id]);
 
                     return (
                         <Card key={box.id} className="justify-between py-4">
-                            <CardHeader className="px-4 pb-2">
+                            <CardHeader
+                                onClick={() => toggleBoxExpanded(box.id)}
+                                className="cursor-pointer px-4 pb-2 md:cursor-default"
+                            >
                                 <div className="flex items-center gap-2">
                                     <Badge className="font-mono text-xs font-black">
                                         {box.code}
@@ -385,8 +399,17 @@ export function BoxesTab({
                                     {formatPersianNumber(box.requestCount)}{" "}
                                     درخواست
                                 </CardDescription>
-                                {canManageCatalog && (
-                                    <CardAction>
+                                <CardAction className="flex items-center gap-1.5">
+                                    <Badge
+                                        variant="outline"
+                                        className="text-[10px] md:hidden"
+                                    >
+                                        {formatPersianNumber(
+                                            BOX_GRADE_CODES.length,
+                                        )}{" "}
+                                        گرید
+                                    </Badge>
+                                    {canManageCatalog && (
                                         <Button
                                             type="button"
                                             variant="ghost"
@@ -397,132 +420,167 @@ export function BoxesTab({
                                                     ? "جعبه دارای درخواست ثبت‌شده قابل حذف نیست"
                                                     : "حذف جعبه"
                                             }
-                                            onClick={() => setDeleteTarget(box)}
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                setDeleteTarget(box);
+                                            }}
                                             className="text-destructive"
                                         >
                                             <Trash2 size={14} />
                                         </Button>
-                                    </CardAction>
-                                )}
+                                    )}
+                                    <Button
+                                        type="button"
+                                        variant="ghost"
+                                        size="icon-xs"
+                                        aria-expanded={isExpanded}
+                                        aria-label={
+                                            isExpanded
+                                                ? `بستن تنظیمات گریدهای ${box.name}`
+                                                : `باز کردن تنظیمات گریدهای ${box.name}`
+                                        }
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            toggleBoxExpanded(box.id);
+                                        }}
+                                        className="text-muted-foreground md:hidden"
+                                    >
+                                        <ChevronDown
+                                            size={16}
+                                            className={`transition-transform duration-200 ${
+                                                isExpanded ? "rotate-180" : ""
+                                            }`}
+                                        />
+                                    </Button>
+                                </CardAction>
                             </CardHeader>
 
-                            <CardContent className="flex flex-col gap-3 px-4">
-                                <label className="flex flex-col gap-1 text-xs font-semibold">
-                                    نام نمایشی جعبه
-                                    <Input
-                                        disabled={!canManageCatalog}
-                                        value={draft.name}
-                                        onChange={(e) =>
-                                            updateDraftName(
-                                                box.id,
-                                                e.target.value,
-                                            )
-                                        }
-                                        className="h-9 text-xs"
-                                    />
-                                </label>
+                            <div
+                                className={`${
+                                    isExpanded ? "flex" : "hidden"
+                                } flex-col gap-3 md:flex`}
+                            >
+                                <CardContent className="flex flex-col gap-3 px-4 pt-1">
+                                    <label className="flex flex-col gap-1 text-xs font-semibold">
+                                        نام نمایشی جعبه
+                                        <Input
+                                            disabled={!canManageCatalog}
+                                            value={draft.name}
+                                            onChange={(e) =>
+                                                updateDraftName(
+                                                    box.id,
+                                                    e.target.value,
+                                                )
+                                            }
+                                            className="h-9 text-xs"
+                                        />
+                                    </label>
 
-                                <Separator />
+                                    <Separator />
 
-                                <div className="flex flex-col gap-2.5">
-                                    <p className="text-xs font-bold">
-                                        قیمت گریدهای بسته‌بندی (تومان)
-                                    </p>
+                                    <div className="flex flex-col gap-2.5">
+                                        <p className="text-xs font-bold">
+                                            قیمت گریدهای بسته‌بندی (تومان)
+                                        </p>
 
-                                    {BOX_GRADE_CODES.map((gradeCode) => {
-                                        const g = draft.grades[gradeCode];
-                                        const numericValid = /^\d+$/.test(
-                                            g.price.trim(),
-                                        );
+                                        {BOX_GRADE_CODES.map((gradeCode) => {
+                                            const g = draft.grades[gradeCode];
+                                            const numericValid = /^\d+$/.test(
+                                                g.price.trim(),
+                                            );
 
-                                        return (
-                                            <div
-                                                key={gradeCode}
-                                                className="flex flex-col gap-1.5 rounded-lg border border-border bg-muted/25 p-2.5"
-                                            >
-                                                <div className="flex items-center justify-between gap-2">
-                                                    <Badge
-                                                        variant={
-                                                            gradeCode ===
+                                            return (
+                                                <div
+                                                    key={gradeCode}
+                                                    className="flex flex-col gap-1.5 rounded-lg border border-border bg-muted/25 p-2.5"
+                                                >
+                                                    <div className="flex items-center justify-between gap-2">
+                                                        <Badge
+                                                            variant={
+                                                                gradeCode ===
+                                                                "NORMAL"
+                                                                    ? "secondary"
+                                                                    : "outline"
+                                                            }
+                                                            className="text-[10px]"
+                                                        >
+                                                            {gradeCode ===
                                                             "NORMAL"
-                                                                ? "secondary"
-                                                                : "outline"
-                                                        }
-                                                        className="text-[10px]"
-                                                    >
-                                                        {gradeCode === "NORMAL"
-                                                            ? "NORMAL (پیش‌فرض مخفی)"
-                                                            : `گرید ${gradeCode}`}
-                                                    </Badge>
-                                                    <span className="text-[10px] font-semibold text-primary tabular-nums">
-                                                        {numericValid
-                                                            ? formatToman(
-                                                                  Number(
-                                                                      g.price.trim(),
-                                                                  ),
-                                                              )
-                                                            : "نامعتبر"}
-                                                    </span>
-                                                </div>
+                                                                ? "NORMAL (پیش‌فرض مخفی)"
+                                                                : `گرید ${gradeCode}`}
+                                                        </Badge>
+                                                        <span className="text-[10px] font-semibold text-primary tabular-nums">
+                                                            {numericValid
+                                                                ? formatToman(
+                                                                      Number(
+                                                                          g.price.trim(),
+                                                                      ),
+                                                                  )
+                                                                : "نامعتبر"}
+                                                        </span>
+                                                    </div>
 
-                                                <div className="grid grid-cols-2 gap-2">
-                                                    <Input
-                                                        disabled={
-                                                            !canManageCatalog
-                                                        }
-                                                        value={g.label}
-                                                        onChange={(e) =>
-                                                            updateDraftGrade(
-                                                                box.id,
-                                                                gradeCode,
-                                                                "label",
-                                                                e.target.value,
-                                                            )
-                                                        }
-                                                        placeholder="عنوان"
-                                                        className="h-8 bg-card text-[11px]"
-                                                    />
-                                                    <Input
-                                                        dir="ltr"
-                                                        inputMode="numeric"
-                                                        disabled={
-                                                            !canManagePrices
-                                                        }
-                                                        value={g.price}
-                                                        onChange={(e) =>
-                                                            updateDraftGrade(
-                                                                box.id,
-                                                                gradeCode,
-                                                                "price",
-                                                                e.target.value,
-                                                            )
-                                                        }
-                                                        placeholder="قیمت تومان"
-                                                        className="h-8 bg-card text-left font-mono text-[11px]"
-                                                    />
+                                                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                                                        <Input
+                                                            disabled={
+                                                                !canManageCatalog
+                                                            }
+                                                            value={g.label}
+                                                            onChange={(e) =>
+                                                                updateDraftGrade(
+                                                                    box.id,
+                                                                    gradeCode,
+                                                                    "label",
+                                                                    e.target
+                                                                        .value,
+                                                                )
+                                                            }
+                                                            placeholder="عنوان"
+                                                            className="h-8 bg-card text-[11px]"
+                                                        />
+                                                        <Input
+                                                            dir="ltr"
+                                                            inputMode="numeric"
+                                                            disabled={
+                                                                !canManagePrices
+                                                            }
+                                                            value={g.price}
+                                                            onChange={(e) =>
+                                                                updateDraftGrade(
+                                                                    box.id,
+                                                                    gradeCode,
+                                                                    "price",
+                                                                    e.target
+                                                                        .value,
+                                                                )
+                                                            }
+                                                            placeholder="قیمت تومان"
+                                                            className="h-8 bg-card text-left font-mono text-[11px]"
+                                                        />
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-                            </CardContent>
+                                            );
+                                        })}
+                                    </div>
+                                </CardContent>
 
-                            <CardFooter className="border-0 bg-transparent px-4 pt-3">
-                                <Button
-                                    type="button"
-                                    size="sm"
-                                    disabled={isSaving || !canManagePrices}
-                                    onClick={() => handleSaveBox(box)}
-                                    className="w-full gap-1.5 text-xs font-bold"
-                                >
-                                    <Save size={14} />
-                                    {isSaving
-                                        ? "در حال ذخیره..."
-                                        : canManageCatalog
-                                          ? `ذخیره جعبه ${box.code}`
-                                          : `ذخیره قیمت‌های جعبه ${box.code}`}
-                                </Button>
-                            </CardFooter>
+                                <CardFooter className="border-0 bg-transparent px-4 pt-1">
+                                    <Button
+                                        type="button"
+                                        size="sm"
+                                        disabled={isSaving || !canManagePrices}
+                                        onClick={() => handleSaveBox(box)}
+                                        className="w-full gap-1.5 text-xs font-bold"
+                                    >
+                                        <Save size={14} />
+                                        {isSaving
+                                            ? "در حال ذخیره..."
+                                            : canManageCatalog
+                                              ? `ذخیره جعبه ${box.code}`
+                                              : `ذخیره قیمت‌های جعبه ${box.code}`}
+                                    </Button>
+                                </CardFooter>
+                            </div>
                         </Card>
                     );
                 })}

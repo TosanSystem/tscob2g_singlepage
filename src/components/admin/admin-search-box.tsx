@@ -112,11 +112,13 @@ export function AdminSearchBox({
     actor,
     initialQuery = "",
     className = "max-w-sm",
+    dropdownPlacement = "inline",
     placeholder = "جستجوی کد پیگیری، نام درخواست‌کننده یا شرکت...",
 }: {
     actor?: AuthActor;
     initialQuery?: string;
     className?: string;
+    dropdownPlacement?: "header" | "inline";
     placeholder?: string;
 }) {
     const router = useRouter();
@@ -227,9 +229,17 @@ export function AdminSearchBox({
         }
     }
 
+    const dropdownClasses =
+        dropdownPlacement === "header"
+            ? "fixed inset-x-3 top-16 z-50 max-h-[70dvh] overflow-y-auto py-2 shadow-xl sm:absolute sm:inset-x-auto sm:top-11 sm:right-0 sm:w-full sm:min-w-[340px] sm:max-w-[calc(100vw-2rem)]"
+            : "absolute top-11 right-0 left-0 z-50 max-h-80 w-full min-w-0 overflow-y-auto py-2 shadow-xl";
+
     return (
         <>
-            <div ref={containerRef} className={`relative w-full ${className}`}>
+            <div
+                ref={containerRef}
+                className={`relative w-full min-w-0 ${className}`}
+            >
                 <form
                     onSubmit={(event) => {
                         event.preventDefault();
@@ -274,7 +284,8 @@ export function AdminSearchBox({
                 {open && (
                     <Card
                         size="sm"
-                        className="absolute top-11 right-0 left-0 z-50 py-2 shadow-lg"
+                        data-lenis-prevent=""
+                        className={dropdownClasses}
                     >
                         <CardContent className="flex flex-col gap-1 px-2">
                             {loading ? (
@@ -295,10 +306,10 @@ export function AdminSearchBox({
                                             onClick={() =>
                                                 handleOpenResultDetails(item)
                                             }
-                                            className="h-auto w-full justify-between px-2.5 py-2 text-right"
+                                            className="h-auto w-full justify-between gap-2 whitespace-normal px-2.5 py-2 text-right"
                                         >
-                                            <div className="min-w-0">
-                                                <div className="flex items-center gap-2">
+                                            <div className="min-w-0 flex-1">
+                                                <div className="flex flex-wrap items-center gap-1.5">
                                                     <span
                                                         dir="ltr"
                                                         className="font-mono text-[11px] font-bold text-primary"

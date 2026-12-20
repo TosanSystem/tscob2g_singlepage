@@ -107,9 +107,9 @@ function ConfirmationDialogBody({
         >
             <DialogContent
                 showCloseButton={false}
-                className="text-center sm:max-w-lg"
+                className="gap-2.5 p-4 text-center sm:max-w-lg sm:gap-3.5 sm:p-6"
             >
-                <div className="pt-2">
+                <div className="pt-0.5 sm:pt-1">
                     <GiftBoxPreview
                         boxCode={boxCode}
                         boxName={boxName}
@@ -117,34 +117,34 @@ function ConfirmationDialogBody({
                         lidClosed={lidClosed}
                         compact
                     />
-                    <p className="mt-2 text-xs font-medium text-emerald-700">
+                    <p className="mt-1.5 text-[11px] font-medium text-emerald-700 sm:mt-2 sm:text-xs">
                         {lidClosed
                             ? "جعبه هدیه شما بسته‌بندی شد!"
                             : "در حال بسته‌بندی هدیه شما..."}
                     </p>
                 </div>
 
-                <DialogHeader className="items-center text-center sm:text-center">
-                    <DialogTitle className="flex items-center gap-2 text-base font-bold">
-                        <span className="flex size-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
-                            <Check size={15} />
+                <DialogHeader className="items-center gap-1 text-center sm:text-center">
+                    <DialogTitle className="flex flex-wrap items-center justify-center gap-2 text-sm font-bold leading-snug sm:text-base">
+                        <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 sm:size-6">
+                            <Check size={14} />
                         </span>
                         ثبت درخواست شما با موفقیت انجام شد!
                     </DialogTitle>
-                    <DialogDescription className="text-xs">
+                    <DialogDescription className="text-[11px] sm:text-xs">
                         به‌زودی همکاران ما با شما تماس خواهند گرفت.
                     </DialogDescription>
                 </DialogHeader>
 
-                <Card size="sm" className="bg-muted/40 py-3">
-                    <CardContent className="flex items-center justify-between gap-3 px-4">
-                        <div className="text-right">
-                            <p className="text-[11px] text-muted-foreground">
+                <Card size="sm" className="bg-muted/40 py-2.5 sm:py-3">
+                    <CardContent className="flex items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4">
+                        <div className="min-w-0 text-right">
+                            <p className="text-[10px] text-muted-foreground sm:text-[11px]">
                                 شماره پیگیری شما
                             </p>
                             <p
                                 dir="ltr"
-                                className="mt-1 font-mono text-sm font-bold text-foreground"
+                                className="mt-0.5 truncate font-mono text-xs font-bold text-foreground sm:mt-1 sm:text-sm"
                             >
                                 {trackingCode}
                             </p>
@@ -156,7 +156,7 @@ function ConfirmationDialogBody({
                             size="icon-sm"
                             onClick={copyTrackingCode}
                             aria-label="کپی شماره پیگیری"
-                            className="text-muted-foreground hover:text-primary"
+                            className="shrink-0 text-muted-foreground hover:text-primary"
                         >
                             {copied ? (
                                 <Check className="text-emerald-600" />
@@ -168,9 +168,9 @@ function ConfirmationDialogBody({
                 </Card>
 
                 {smsSent && contactPhone && (
-                    <div className="flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-[11px] font-medium text-emerald-700">
+                    <div className="flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50/70 px-2.5 py-1.5 text-[10px] font-medium text-emerald-700 sm:px-3 sm:py-2 sm:text-[11px]">
                         <MessageSquareCheck size={14} className="shrink-0" />
-                        <span>
+                        <span className="leading-relaxed">
                             پیامک تاییدیه و کد پیگیری به شماره{" "}
                             <span dir="ltr" className="font-mono font-bold">
                                 {contactPhone}
@@ -181,8 +181,8 @@ function ConfirmationDialogBody({
                 )}
 
                 {totalPrice > 0 && (
-                    <Card size="sm" className="bg-muted/30 py-2.5">
-                        <CardContent className="flex items-center justify-between gap-3 px-4 text-xs">
+                    <Card size="sm" className="bg-muted/30 py-2 sm:py-2.5">
+                        <CardContent className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 text-[11px] sm:px-4 sm:text-xs">
                             <span className="text-muted-foreground">
                                 جمع برآوردی ({boxName ?? `جعبه ${boxCode}`} —{" "}
                                 {BOX_GRADE_LABELS[boxGrade]})
@@ -194,9 +194,9 @@ function ConfirmationDialogBody({
                     </Card>
                 )}
 
-                <div className="flex flex-col items-center gap-1.5 py-1">
+                <div className="flex flex-col items-center gap-1 py-0.5 sm:gap-1.5 sm:py-1">
                     <div
-                        className="relative flex size-20 items-center justify-center"
+                        className="relative flex size-14 items-center justify-center sm:size-18"
                         role="timer"
                         aria-live="polite"
                         aria-label={`بازگشت خودکار تا ${secondsLeft} ثانیه دیگر`}
@@ -226,12 +226,12 @@ function ConfirmationDialogBody({
                                 className="stroke-primary transition-[stroke-dashoffset] duration-1000 ease-linear"
                             />
                         </svg>
-                        <span className="absolute font-mono text-lg font-bold tabular-nums text-foreground">
+                        <span className="absolute font-mono text-sm font-bold tabular-nums text-foreground sm:text-lg">
                             {secondsLeft}
                         </span>
                     </div>
 
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-[11px] text-muted-foreground sm:text-xs">
                         بازگشت خودکار به صفحه اصلی تا{" "}
                         <span className="font-bold text-foreground">
                             {secondsLeft}
@@ -244,7 +244,7 @@ function ConfirmationDialogBody({
                     <Button
                         type="button"
                         onClick={triggerFinish}
-                        className="w-full font-bold"
+                        className="h-9 w-full text-xs font-bold sm:h-10 sm:text-sm"
                     >
                         بازگشت به صفحه اصلی
                     </Button>

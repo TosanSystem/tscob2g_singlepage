@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { Check, Package, Plus, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, Package, Plus, Sparkles } from "lucide-react";
 
 import { GiftBoxPreview } from "@/components/configurator/gift-box-preview";
 import { Badge } from "@/components/ui/badge";
@@ -93,7 +93,7 @@ export function ConfigurationReview({ products }: { products: Product[] }) {
                                     </Badge>
                                 </div>
                                 {selectedProducts.length > 0 ? (
-                                    <p className="mt-2 text-2xl font-black text-primary tabular-nums">
+                                    <p className="mt-2 text-xl font-black text-primary tabular-nums sm:text-2xl">
                                         {formatToman(totalPrice)}
                                     </p>
                                 ) : (
@@ -166,7 +166,7 @@ export function ConfigurationReview({ products }: { products: Product[] }) {
                                         })}
                                     </div>
 
-                                    <p className="text-[10px] leading-4 text-muted-foreground">
+                                    <p className="text-[11px] leading-4 text-muted-foreground sm:text-[10px]">
                                         گرید انتخاب‌شده به‌صورت خودکار در قیمت کل
                                         باکس محاسبه می‌شود؛ برای بازگشت به حالت
                                         استاندارد مجدداً روی گرید فعال کلیک کنید.
@@ -198,17 +198,31 @@ export function ConfigurationReview({ products }: { products: Product[] }) {
                         </div>
                     </div>
 
-                    <a
-                        href="#products"
-                        className={buttonVariants({
-                            variant: "outline",
-                            size: "sm",
-                            className: "gap-2 text-xs font-semibold",
-                        })}
-                    >
-                        <Plus size={15} />
-                        افزودن یا تغییر محصول
-                    </a>
+                    <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+                        <a
+                            href="#products"
+                            className={buttonVariants({
+                                variant: "outline",
+                                size: "sm",
+                                className:
+                                    "h-9 w-full gap-2 text-xs font-semibold sm:w-auto",
+                            })}
+                        >
+                            <Plus size={15} />
+                            تغییر محصولات
+                        </a>
+                        <a
+                            href="#customer-info"
+                            className={buttonVariants({
+                                size: "sm",
+                                className:
+                                    "h-9 w-full gap-2 text-xs font-bold sm:w-auto sm:px-5",
+                            })}
+                        >
+                            ادامه و ثبت اطلاعات
+                            <ArrowLeft size={14} />
+                        </a>
+                    </div>
                 </CardFooter>
             </Card>
         </section>
