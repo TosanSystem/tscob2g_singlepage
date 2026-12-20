@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 
 import {
@@ -39,6 +39,13 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 import {
     Table,
     TableBody,
@@ -90,6 +97,8 @@ export type CompanyOption = {
     id: number;
     company_name: string;
 };
+
+const NO_COMPANY_VALUE = "__none__";
 
 const createUserFormSchema = z.object({
     firstName: z.string().trim().min(2, "نام حداقل ۲ کاراکتر باشد").max(120),
@@ -820,74 +829,177 @@ export function UsersManager({
 
                             <label className="flex flex-col gap-1 text-xs font-semibold">
                                 نقش کاربری
-                                <select
-                                    className="h-9 rounded-lg border border-input bg-card px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-                                    {...createForm.register("roleId", {
-                                        onChange: (e) => {
-                                            const chosen = roles.find(
+                                <Controller
+                                    control={createForm.control}
+                                    name="roleId"
+                                    render={({ field }) => {
+                                        const selectedRole =
+                                            assignableRoles.find(
                                                 (r) =>
-                                                    r.id ===
-                                                    Number(e.target.value),
+                                                    String(r.id) ===
+                                                    String(field.value),
                                             );
-                                            setCreateAttrPerms(
-                                                buildDraftPermissionsForRole(
-                                                    chosen,
-                                                ),
-                                            );
-                                            createForm.setValue(
-                                                "accessScope",
-                                                getDefaultAccessScopeForRole(
-                                                    chosen,
-                                                ),
-                                            );
-                                        },
-                                    })}
-                                >
-                                    {assignableRoles.map((role) => (
-                                        <option key={role.id} value={role.id}>
-                                            {role.name}
-                                            {role.description
-                                                ? ` — ${role.description}`
-                                                : ""}
-                                        </option>
-                                    ))}
-                                </select>
+                                        const roleItems = assignableRoles.map(
+                                            (role) => ({
+                                                value: String(role.id),
+                                                label: `${role.name}${role.description ? ` — ${role.description}` : ""}`,
+                                            }),
+                                        );
+                                        return (
+                                            <Select
+                                                value={
+                                                    field.value
+                                                        ? String(field.value)
+                                                        : ""
+                                                }
+                                                items={roleItems}
+                                                onValueChange={(val) => {
+                                                    if (!val) return;
+                                                    field.onChange(val);
+                                                    const chosen = roles.find(
+                                                        (r) =>
+                                                            r.id ===
+                                                            Number(val),
+                                                    );
+                                                    setCreateAttrPerms(
+                                                        buildDraftPermissionsForRole(
+                                                            chosen,
+                                                        ),
+                                                    );
+                                                    createForm.setValue(
+                                                        "accessScope",
+                                                        getDefaultAccessScopeForRole(
+                                                            chosen,
+                                                        ),
+                                                    );
+                                                }}
+                                            >
+                                                <SelectTrigger className="h-9 w-full text-xs">
+                                                    <SelectValue placeholder="انتخاب نقش کاربری">
+                                                        {selectedRole
+                                                            ? `${selectedRole.name}${selectedRole.description ? ` — ${selectedRole.description}` : ""}`
+                                                            : undefined}
+                                                    </SelectValue>
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    {roleItems.map((item) => (
+                                                        <SelectItem
+                                                            key={item.value}
+                                                            value={item.value}
+                                                        >
+                                                            {item.label}
+                                                        </SelectItem>
+                                                    ))}
+                                                </SelectContent>
+                                            </Select>
+                                        );
+                                    }}
+                                />
                             </label>
 
                             <label className="flex flex-col gap-1 text-xs font-semibold">
                                 محدوده دسترسی (ABAC)
-                                <select
-                                    className="h-9 rounded-lg border border-input bg-card px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-                                    {...createForm.register("accessScope")}
-                                >
-                                    {Object.entries(ACCESS_SCOPE_LABELS).map(
-                                        ([value, label]) => (
-                                            <option key={value} value={value}>
-                                                {label}
-                                            </option>
-                                        ),
+                                <Controller
+                                    control={createForm.control}
+                                    name="accessScope"
+                                    render={({ field }) => (
+                                        <Select
+                                            value={field.value}
+                                            items={ACCESS_SCOPE_LABELS}
+                                            onValueChange={(val) => {
+                                                if (val) field.onChange(val);
+                                            }}
+                                        >
+                                            <SelectTrigger className="h-9 w-full text-xs">
+                                                <SelectValue>
+                                                    {
+                                                        ACCESS_SCOPE_LABELS[
+                                                            field.value
+                                                        ]
+                                                    }
+                                                </SelectValue>
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                {Object.entries(
+                                                    ACCESS_SCOPE_LABELS,
+                                                ).map(([value, label]) => (
+                                                    <SelectItem
+                                                        key={value}
+                                                        value={value}
+                                                    >
+                                                        {label}
+                                                    </SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
                                     )}
-                                </select>
+                                />
                             </label>
 
                             <label className="flex flex-col gap-1 text-xs font-semibold">
                                 انتخاب شرکت موجود
-                                <select
-                                    className="h-9 rounded-lg border border-input bg-card px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-                                    {...createForm.register("companyId")}
-                                >
-                                    <option value="">
-                                        — بدون شرکت / ایجاد شرکت جدید —
-                                    </option>
-                                    {companies.map((company) => (
-                                        <option
-                                            key={company.id}
-                                            value={company.id}
-                                        >
-                                            {company.company_name}
-                                        </option>
-                                    ))}
-                                </select>
+                                <Controller
+                                    control={createForm.control}
+                                    name="companyId"
+                                    render={({ field }) => {
+                                        const selectedCompany = companies.find(
+                                            (c) =>
+                                                String(c.id) ===
+                                                String(field.value),
+                                        );
+                                        const companyItems = [
+                                            {
+                                                value: NO_COMPANY_VALUE,
+                                                label: "— بدون شرکت / ایجاد شرکت جدید —",
+                                            },
+                                            ...companies.map((company) => ({
+                                                value: String(company.id),
+                                                label: company.company_name,
+                                            })),
+                                        ];
+                                        return (
+                                            <Select
+                                                value={
+                                                    field.value
+                                                        ? String(field.value)
+                                                        : NO_COMPANY_VALUE
+                                                }
+                                                items={companyItems}
+                                                onValueChange={(val) => {
+                                                    field.onChange(
+                                                        !val ||
+                                                            val ===
+                                                                NO_COMPANY_VALUE
+                                                            ? ""
+                                                            : val,
+                                                    );
+                                                }}
+                                            >
+                                                <SelectTrigger className="h-9 w-full text-xs">
+                                                    <SelectValue>
+                                                        {selectedCompany
+                                                            ? selectedCompany.company_name
+                                                            : "— بدون شرکت / ایجاد شرکت جدید —"}
+                                                    </SelectValue>
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    {companyItems.map(
+                                                        (item) => (
+                                                            <SelectItem
+                                                                key={item.value}
+                                                                value={
+                                                                    item.value
+                                                                }
+                                                            >
+                                                                {item.label}
+                                                            </SelectItem>
+                                                        ),
+                                                    )}
+                                                </SelectContent>
+                                            </Select>
+                                        );
+                                    }}
+                                />
                             </label>
 
                             <label className="flex flex-col gap-1 text-xs font-semibold">
@@ -988,50 +1100,159 @@ export function UsersManager({
 
                             <label className="flex flex-col gap-1 text-xs font-semibold">
                                 نقش کاربری
-                                <select
-                                    className="h-9 rounded-lg border border-input bg-card px-2.5 text-xs outline-none"
-                                    {...editForm.register("roleId")}
-                                >
-                                    {assignableRoles.map((role) => (
-                                        <option key={role.id} value={role.id}>
-                                            {role.name}
-                                        </option>
-                                    ))}
-                                </select>
+                                <Controller
+                                    control={editForm.control}
+                                    name="roleId"
+                                    render={({ field }) => {
+                                        const selectedRole =
+                                            assignableRoles.find(
+                                                (r) =>
+                                                    String(r.id) ===
+                                                    String(field.value),
+                                            );
+                                        const roleItems = assignableRoles.map(
+                                            (role) => ({
+                                                value: String(role.id),
+                                                label: role.name,
+                                            }),
+                                        );
+                                        return (
+                                            <Select
+                                                value={
+                                                    field.value
+                                                        ? String(field.value)
+                                                        : ""
+                                                }
+                                                items={roleItems}
+                                                onValueChange={(val) => {
+                                                    if (val)
+                                                        field.onChange(val);
+                                                }}
+                                            >
+                                                <SelectTrigger className="h-9 w-full text-xs">
+                                                    <SelectValue placeholder="انتخاب نقش کاربری">
+                                                        {selectedRole?.name}
+                                                    </SelectValue>
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    {roleItems.map((item) => (
+                                                        <SelectItem
+                                                            key={item.value}
+                                                            value={item.value}
+                                                        >
+                                                            {item.label}
+                                                        </SelectItem>
+                                                    ))}
+                                                </SelectContent>
+                                            </Select>
+                                        );
+                                    }}
+                                />
                             </label>
 
                             <label className="flex flex-col gap-1 text-xs font-semibold">
                                 محدوده دسترسی (ABAC)
-                                <select
-                                    className="h-9 rounded-lg border border-input bg-card px-2.5 text-xs outline-none"
-                                    {...editForm.register("accessScope")}
-                                >
-                                    {Object.entries(ACCESS_SCOPE_LABELS).map(
-                                        ([value, label]) => (
-                                            <option key={value} value={value}>
-                                                {label}
-                                            </option>
-                                        ),
+                                <Controller
+                                    control={editForm.control}
+                                    name="accessScope"
+                                    render={({ field }) => (
+                                        <Select
+                                            value={field.value}
+                                            items={ACCESS_SCOPE_LABELS}
+                                            onValueChange={(val) => {
+                                                if (val) field.onChange(val);
+                                            }}
+                                        >
+                                            <SelectTrigger className="h-9 w-full text-xs">
+                                                <SelectValue>
+                                                    {
+                                                        ACCESS_SCOPE_LABELS[
+                                                            field.value
+                                                        ]
+                                                    }
+                                                </SelectValue>
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                {Object.entries(
+                                                    ACCESS_SCOPE_LABELS,
+                                                ).map(([value, label]) => (
+                                                    <SelectItem
+                                                        key={value}
+                                                        value={value}
+                                                    >
+                                                        {label}
+                                                    </SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
                                     )}
-                                </select>
+                                />
                             </label>
 
                             <label className="flex flex-col gap-1 text-xs font-semibold">
                                 شرکت
-                                <select
-                                    className="h-9 rounded-lg border border-input bg-card px-2.5 text-xs outline-none"
-                                    {...editForm.register("companyId")}
-                                >
-                                    <option value="">— بدون شرکت —</option>
-                                    {companies.map((company) => (
-                                        <option
-                                            key={company.id}
-                                            value={company.id}
-                                        >
-                                            {company.company_name}
-                                        </option>
-                                    ))}
-                                </select>
+                                <Controller
+                                    control={editForm.control}
+                                    name="companyId"
+                                    render={({ field }) => {
+                                        const selectedCompany = companies.find(
+                                            (c) =>
+                                                String(c.id) ===
+                                                String(field.value),
+                                        );
+                                        const companyItems = [
+                                            {
+                                                value: NO_COMPANY_VALUE,
+                                                label: "— بدون شرکت —",
+                                            },
+                                            ...companies.map((company) => ({
+                                                value: String(company.id),
+                                                label: company.company_name,
+                                            })),
+                                        ];
+                                        return (
+                                            <Select
+                                                value={
+                                                    field.value
+                                                        ? String(field.value)
+                                                        : NO_COMPANY_VALUE
+                                                }
+                                                items={companyItems}
+                                                onValueChange={(val) => {
+                                                    field.onChange(
+                                                        !val ||
+                                                            val ===
+                                                                NO_COMPANY_VALUE
+                                                            ? ""
+                                                            : val,
+                                                    );
+                                                }}
+                                            >
+                                                <SelectTrigger className="h-9 w-full text-xs">
+                                                    <SelectValue>
+                                                        {selectedCompany
+                                                            ? selectedCompany.company_name
+                                                            : "— بدون شرکت —"}
+                                                    </SelectValue>
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    {companyItems.map(
+                                                        (item) => (
+                                                            <SelectItem
+                                                                key={item.value}
+                                                                value={
+                                                                    item.value
+                                                                }
+                                                            >
+                                                                {item.label}
+                                                            </SelectItem>
+                                                        ),
+                                                    )}
+                                                </SelectContent>
+                                            </Select>
+                                        );
+                                    }}
+                                />
                             </label>
 
                             <label className="flex flex-col gap-1 text-xs font-semibold">

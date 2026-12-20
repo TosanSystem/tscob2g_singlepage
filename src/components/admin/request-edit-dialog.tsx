@@ -18,6 +18,13 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import {
     ALL_GIFT_STATUSES,
@@ -462,17 +469,53 @@ export function RequestEditDialog({
                                     className="h-9 text-xs text-muted-foreground"
                                 />
                             ) : (
-                                <select
-                                    disabled={!canEditStatus}
-                                    className="h-9 rounded-lg border border-input bg-card px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
-                                    {...form.register("status")}
-                                >
-                                    {ALL_GIFT_STATUSES.map((status) => (
-                                        <option key={status} value={status}>
-                                            {GIFT_STATUS_META[status].label}
-                                        </option>
-                                    ))}
-                                </select>
+                                <Controller
+                                    control={form.control}
+                                    name="status"
+                                    render={({ field }) => (
+                                        <Select
+                                            disabled={!canEditStatus}
+                                            value={field.value}
+                                            items={ALL_GIFT_STATUSES.map(
+                                                (status) => ({
+                                                    value: status,
+                                                    label: GIFT_STATUS_META[
+                                                        status
+                                                    ].label,
+                                                }),
+                                            )}
+                                            onValueChange={(val) => {
+                                                if (val) field.onChange(val);
+                                            }}
+                                        >
+                                            <SelectTrigger className="h-9 w-full text-xs">
+                                                <SelectValue>
+                                                    {field.value
+                                                        ? GIFT_STATUS_META[
+                                                              field.value
+                                                          ]?.label
+                                                        : "انتخاب وضعیت"}
+                                                </SelectValue>
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                {ALL_GIFT_STATUSES.map(
+                                                    (status) => (
+                                                        <SelectItem
+                                                            key={status}
+                                                            value={status}
+                                                        >
+                                                            {
+                                                                GIFT_STATUS_META[
+                                                                    status
+                                                                ].label
+                                                            }
+                                                        </SelectItem>
+                                                    ),
+                                                )}
+                                            </SelectContent>
+                                        </Select>
+                                    )}
+                                />
                             )}
                         </label>
 
@@ -492,17 +535,56 @@ export function RequestEditDialog({
                                     className="h-9 text-xs text-muted-foreground"
                                 />
                             ) : (
-                                <select
-                                    disabled={!canEditBoxSize}
-                                    className="h-9 rounded-lg border border-input bg-card px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
-                                    {...form.register("box_size_id")}
-                                >
-                                    {boxSizes.map((box) => (
-                                        <option key={box.id} value={box.id}>
-                                            {box.name} ({box.code})
-                                        </option>
-                                    ))}
-                                </select>
+                                <Controller
+                                    control={form.control}
+                                    name="box_size_id"
+                                    render={({ field }) => {
+                                        const selectedBox = boxSizes.find(
+                                            (box) =>
+                                                String(box.id) ===
+                                                String(field.value),
+                                        );
+                                        return (
+                                            <Select
+                                                disabled={!canEditBoxSize}
+                                                value={
+                                                    field.value
+                                                        ? String(field.value)
+                                                        : ""
+                                                }
+                                                items={boxSizes.map((box) => ({
+                                                    value: String(box.id),
+                                                    label: `${box.name} (${box.code})`,
+                                                }))}
+                                                onValueChange={(val) => {
+                                                    if (val)
+                                                        field.onChange(val);
+                                                }}
+                                            >
+                                                <SelectTrigger className="h-9 w-full text-xs">
+                                                    <SelectValue placeholder="انتخاب اندازه جعبه">
+                                                        {selectedBox
+                                                            ? `${selectedBox.name} (${selectedBox.code})`
+                                                            : undefined}
+                                                    </SelectValue>
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    {boxSizes.map((box) => (
+                                                        <SelectItem
+                                                            key={box.id}
+                                                            value={String(
+                                                                box.id,
+                                                            )}
+                                                        >
+                                                            {box.name} (
+                                                            {box.code})
+                                                        </SelectItem>
+                                                    ))}
+                                                </SelectContent>
+                                            </Select>
+                                        );
+                                    }}
+                                />
                             )}
                         </label>
                     </div>

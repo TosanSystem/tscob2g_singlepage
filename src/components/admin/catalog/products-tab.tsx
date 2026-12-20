@@ -44,6 +44,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
+import {
     Table,
     TableBody,
     TableCell,
@@ -1012,16 +1019,57 @@ export function ProductsTab({
                                     دسته‌بندی{" "}
                                     <span className="text-primary">*</span>
                                 </span>
-                                <select
-                                    className="h-9 rounded-lg border border-input bg-card px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-                                    {...form.register("categoryId")}
-                                >
-                                    {categories.map((cat) => (
-                                        <option key={cat.id} value={cat.id}>
-                                            {cat.name}
-                                        </option>
-                                    ))}
-                                </select>
+                                <Controller
+                                    control={form.control}
+                                    name="categoryId"
+                                    render={({ field }) => {
+                                        const selectedCat = categories.find(
+                                            (cat) =>
+                                                String(cat.id) ===
+                                                String(field.value),
+                                        );
+                                        const categoryItems = categories.map(
+                                            (cat) => ({
+                                                value: String(cat.id),
+                                                label: cat.name,
+                                            }),
+                                        );
+                                        return (
+                                            <Select
+                                                value={
+                                                    field.value
+                                                        ? String(field.value)
+                                                        : ""
+                                                }
+                                                items={categoryItems}
+                                                onValueChange={(val) => {
+                                                    if (val)
+                                                        field.onChange(val);
+                                                }}
+                                            >
+                                                <SelectTrigger className="h-9 w-full text-xs">
+                                                    <SelectValue placeholder="انتخاب دسته‌بندی">
+                                                        {selectedCat?.name}
+                                                    </SelectValue>
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    {categoryItems.map(
+                                                        (item) => (
+                                                            <SelectItem
+                                                                key={item.value}
+                                                                value={
+                                                                    item.value
+                                                                }
+                                                            >
+                                                                {item.label}
+                                                            </SelectItem>
+                                                        ),
+                                                    )}
+                                                </SelectContent>
+                                            </Select>
+                                        );
+                                    }}
+                                />
                                 {form.formState.errors.categoryId && (
                                     <span className="font-normal text-destructive">
                                         {

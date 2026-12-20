@@ -4,6 +4,13 @@ import { Shield } from "lucide-react";
 
 import { Checkbox } from "@/components/ui/checkbox";
 import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
+import {
     Table,
     TableBody,
     TableCell,
@@ -100,25 +107,44 @@ export function AttributePermissionsEditor({
                                     />
                                 </TableCell>
                                 <TableCell>
-                                    <select
+                                    <Select
                                         disabled={disabled}
                                         value={perm.scope_rule}
-                                        onChange={(e) =>
-                                            updateItem(perm.attribute, {
-                                                scope_rule: e.target
-                                                    .value as AccessScope,
-                                            })
-                                        }
-                                        className="h-7 rounded-md border border-input bg-background px-1.5 text-[10px] outline-none disabled:opacity-50"
+                                        items={ACCESS_SCOPE_LABELS}
+                                        onValueChange={(val) => {
+                                            if (val) {
+                                                updateItem(perm.attribute, {
+                                                    scope_rule:
+                                                        val as AccessScope,
+                                                });
+                                            }
+                                        }}
                                     >
-                                        {Object.entries(ACCESS_SCOPE_LABELS).map(
-                                            ([val, label]) => (
-                                                <option key={val} value={val}>
+                                        <SelectTrigger
+                                            size="sm"
+                                            className="w-full min-w-[110px] text-[10px]"
+                                        >
+                                            <SelectValue>
+                                                {
+                                                    ACCESS_SCOPE_LABELS[
+                                                        perm.scope_rule
+                                                    ]
+                                                }
+                                            </SelectValue>
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {Object.entries(
+                                                ACCESS_SCOPE_LABELS,
+                                            ).map(([val, label]) => (
+                                                <SelectItem
+                                                    key={val}
+                                                    value={val}
+                                                >
                                                     {label}
-                                                </option>
-                                            ),
-                                        )}
-                                    </select>
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
                                 </TableCell>
                             </TableRow>
                         ))}

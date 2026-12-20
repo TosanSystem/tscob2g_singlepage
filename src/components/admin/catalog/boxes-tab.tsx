@@ -24,6 +24,13 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import {
     BOX_SIZE_CODES,
@@ -537,21 +544,27 @@ export function BoxesTab({
                         <div className="grid grid-cols-2 gap-3">
                             <label className="flex flex-col gap-1 text-xs font-semibold">
                                 کد سایز
-                                <select
+                                <Select
                                     value={createCode}
-                                    onChange={(e) =>
-                                        setCreateCode(
-                                            e.target.value as BoxSizeCode,
-                                        )
-                                    }
-                                    className="h-9 rounded-lg border border-input bg-card px-2.5 text-xs outline-none"
+                                    onValueChange={(val) => {
+                                        if (val) {
+                                            setCreateCode(val as BoxSizeCode);
+                                        }
+                                    }}
                                 >
-                                    {availableCodesToAdd.map((code) => (
-                                        <option key={code} value={code}>
-                                            {code}
-                                        </option>
-                                    ))}
-                                </select>
+                                    <SelectTrigger className="h-9 w-full text-xs">
+                                        <SelectValue>
+                                            {createCode}
+                                        </SelectValue>
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {availableCodesToAdd.map((code) => (
+                                            <SelectItem key={code} value={code}>
+                                                {code}
+                                            </SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
                             </label>
 
                             <label className="flex flex-col gap-1 text-xs font-semibold">

@@ -16,6 +16,19 @@ import {
 } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
+
+const BOX_SIZE_SETTING_OPTIONS: Record<string, string> = {
+    S: "کوچک (S)",
+    M: "متوسط (M)",
+    L: "بزرگ (L)",
+};
 
 export type AppSettingRow = {
     id: number;
@@ -170,21 +183,41 @@ export function SettingsManager({
                                         </span>
                                     </label>
                                 ) : isBoxSize ? (
-                                    <select
-                                        id={`setting-${setting.key}`}
+                                    <Select
                                         value={setting.value}
-                                        onChange={(e) =>
-                                            updateSettingValue(
-                                                setting.key,
-                                                e.target.value,
-                                            )
-                                        }
-                                        className="mt-1 h-9 rounded-lg border border-input bg-card px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                                        items={BOX_SIZE_SETTING_OPTIONS}
+                                        onValueChange={(val) => {
+                                            if (val) {
+                                                updateSettingValue(
+                                                    setting.key,
+                                                    val,
+                                                );
+                                            }
+                                        }}
                                     >
-                                        <option value="S">کوچک (S)</option>
-                                        <option value="M">متوسط (M)</option>
-                                        <option value="L">بزرگ (L)</option>
-                                    </select>
+                                        <SelectTrigger
+                                            id={`setting-${setting.key}`}
+                                            className="mt-1 h-9 w-full text-xs"
+                                        >
+                                            <SelectValue>
+                                                {BOX_SIZE_SETTING_OPTIONS[
+                                                    setting.value
+                                                ] ?? setting.value}
+                                            </SelectValue>
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {Object.entries(
+                                                BOX_SIZE_SETTING_OPTIONS,
+                                            ).map(([value, label]) => (
+                                                <SelectItem
+                                                    key={value}
+                                                    value={value}
+                                                >
+                                                    {label}
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
                                 ) : (
                                     <Input
                                         id={`setting-${setting.key}`}
