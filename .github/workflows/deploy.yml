@@ -28,8 +28,5 @@ jobs:
         timeout-minutes: 45
 
         steps:
-            - name: Checkout deployment code
-              uses: actions/checkout@v4
-
             - name: Run production deployment
-              run: bash .github/scripts/deploy.sh
+              run: bash /opt/tsco-gift/app/.github/scripts/deploy.sh
