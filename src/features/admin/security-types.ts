@@ -55,6 +55,7 @@ export const AUDIT_RESOURCE_LABELS: Record<string, string> = {
     settings: "تنظیمات سامانه",
     security: "سیستم امنیت",
     sms: "سرویس پیامک",
+    erp: "سیستم ERP (تیمیار)",
 };
 
 export const AUDIT_ACTION_LABELS: Record<string, string> = {
@@ -88,4 +89,6 @@ export const AUDIT_ACTION_LABELS: Record<string, string> = {
     SYSTEM_AUDIT_INITIALIZED: "راه‌اندازی گزارش امنیتی",
     SMS_CONFIRMATION_SENT: "ارسال پیامک تاییدیه",
     SMS_CONFIRMATION_FAILED: "خطا در ارسال پیامک تاییدیه",
+    ERP_TIMYAR_SYNCED: "ارسال درخواست به تیمیار",
+    ERP_TIMYAR_FAILED: "خطا در ارسال به تیمیار",
 };

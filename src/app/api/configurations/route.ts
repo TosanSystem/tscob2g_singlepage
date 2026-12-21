@@ -6,6 +6,7 @@ import { configurationSchema } from "@/features/gift-configurator/schemas/config
 import { BOX_GRADE_CODES } from "@/features/gift-configurator/pricing";
 import { getBoxProductLimit } from "@/features/gift-configurator/types";
 import { recordAuditLog } from "@/lib/audit/log-activity";
+import { sendGiftRequestToTimyar } from "@/lib/erp/timyar";
 import { prisma } from "@/lib/prisma";
 import { sendOrderConfirmationSms } from "@/lib/sms/mehrafraz";
 
@@ -258,16 +259,36 @@ export async function POST(request: Request) {
             severity: "INFO",
         });
 
-        const smsResult = await sendOrderConfirmationSms({
-            requestId: configuration.id,
-            phone: input.phone,
-            contactName: input.contactName,
-            companyName: input.companyName,
-            trackingCode: configuration.tracking_code,
-            boxName: box.name,
-            boxCode: box.code,
-            boxGrade: input.boxGrade,
-        });
+        const [smsResult, timyarResult] = await Promise.all([
+            sendOrderConfirmationSms({
+                requestId: configuration.id,
+                phone: input.phone,
+                contactName: input.contactName,
+                companyName: input.companyName,
+                trackingCode: configuration.tracking_code,
+                boxName: box.name,
+                boxCode: box.code,
+                boxGrade: input.boxGrade,
+            }),
+            sendGiftRequestToTimyar({
+                requestId: configuration.id,
+                trackingCode: configuration.tracking_code,
+                submittedAt: configuration.submitted_at,
+                customerName: configuration.contact_name,
+                companyName: configuration.company_name_snapshot,
+                phone: configuration.contact_phone,
+                boxName: box.name,
+                boxSizeCode: box.code,
+                boxGradeCode: input.boxGrade,
+                boxGradePrice: boxPriceSnapshot,
+                estimatedTotalPrice: totalPriceSnapshot,
+                items: configuration.gift_request_items.map((item) => ({
+                    name: item.product_name_snapshot,
+                    systemCode: item.sku_snapshot,
+                    price: item.unit_price_snapshot,
+                })),
+            }),
+        ]);
 
         if (smsResult.status === "sent") {
             await recordAuditLog({
@@ -307,12 +328,56 @@ export async function POST(request: Request) {
             });
         }
 
+        if (timyarResult.status === "sent") {
+            await recordAuditLog({
+                actorUsername: input.contactName,
+                actorName: input.contactName,
+                actorRole: "visitor",
+                action: "ERP_TIMYAR_SYNCED",
+                resource: "erp",
+                resourceId: configuration.id,
+                summary: `ارسال موفق درخواست ${configuration.tracking_code} به API تیمیار`,
+                details: {
+                    trackingCode: configuration.tracking_code,
+                    httpStatus: timyarResult.httpStatus,
+                    responsePreview: timyarResult.responsePreview,
+                },
+                request,
+                severity: "INFO",
+            });
+        } else if (timyarResult.status === "failed") {
+            console.error(
+                "[Timyar ERP] Failed to sync gift request:",
+                timyarResult,
+            );
+            await recordAuditLog({
+                actorUsername: input.contactName,
+                actorName: input.contactName,
+                actorRole: "visitor",
+                action: "ERP_TIMYAR_FAILED",
+                resource: "erp",
+                resourceId: configuration.id,
+                summary: `خطا در ارسال درخواست ${configuration.tracking_code} به API تیمیار`,
+                details: {
+                    trackingCode: configuration.tracking_code,
+                    httpStatus: timyarResult.httpStatus ?? null,
+                    error: timyarResult.error,
+                },
+                request,
+                severity: "WARNING",
+            });
+        }
+
         return NextResponse.json(
             {
                 configuration,
                 sms: {
                     sent: smsResult.sent,
                     status: smsResult.status,
+                },
+                erp: {
+                    sent: timyarResult.sent,
+                    status: timyarResult.status,
                 },
             },
             { status: 201 },
