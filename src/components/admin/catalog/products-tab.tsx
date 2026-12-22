@@ -606,6 +606,114 @@ export function ProductsTab({
                     </div>
                 </CardHeader>
                 <CardContent className="px-2 sm:px-4">
+                    {/* Mobile Card List */}
+                    <div className="flex flex-col gap-2.5 md:hidden">
+                        {paginatedProducts.length > 0 ? (
+                            paginatedProducts.map((product) => (
+                                <div
+                                    key={`m-${product.id}`}
+                                    className="flex flex-col gap-2.5 rounded-xl border border-border bg-card p-3"
+                                >
+                                    <div className="flex items-start gap-3">
+                                        <div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-muted/40">
+                                            {product.image_url &&
+                                            isValidProductImageUrl(
+                                                product.image_url,
+                                            ) ? (
+                                                <Image
+                                                    src={product.image_url}
+                                                    alt={product.name}
+                                                    fill
+                                                    sizes="48px"
+                                                    className="object-contain p-1"
+                                                />
+                                            ) : (
+                                                <ImageIcon
+                                                    size={18}
+                                                    className="text-muted-foreground"
+                                                />
+                                            )}
+                                        </div>
+                                        <div className="min-w-0 flex-1">
+                                            <p className="line-clamp-2 text-xs font-bold text-foreground">
+                                                {product.name}
+                                            </p>
+                                            <p
+                                                dir="ltr"
+                                                className="mt-0.5 text-right font-mono text-[11px] text-muted-foreground"
+                                            >
+                                                {product.sku}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2">
+                                        <div className="flex items-center gap-1.5">
+                                            <Badge
+                                                variant="secondary"
+                                                className="text-[11px]"
+                                            >
+                                                {product.category_name}
+                                            </Badge>
+                                            <Badge
+                                                variant="outline"
+                                                className={`text-[11px] ${
+                                                    product.is_active
+                                                        ? "border-success/30 bg-success/15 text-success"
+                                                        : "border-destructive/30 bg-destructive/10 text-destructive"
+                                                }`}
+                                            >
+                                                {product.is_active
+                                                    ? "فعال"
+                                                    : "غیرفعال"}
+                                            </Badge>
+                                        </div>
+                                        <span className="text-xs font-bold text-primary tabular-nums">
+                                            {formatProductPrice(product.price)}
+                                        </span>
+                                    </div>
+
+                                    {canEditProductDetails && (
+                                        <div className="flex items-center gap-2">
+                                            <Button
+                                                type="button"
+                                                variant="outline"
+                                                size="sm"
+                                                onClick={() =>
+                                                    openEditDialog(product)
+                                                }
+                                                className="h-9 flex-1 gap-1.5 text-xs"
+                                            >
+                                                <Pencil size={13} />
+                                                ویرایش
+                                            </Button>
+                                            {canManageCatalog && (
+                                                <Button
+                                                    type="button"
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={() =>
+                                                        setDeleteTarget(product)
+                                                    }
+                                                    className="h-9 gap-1 text-xs text-destructive"
+                                                >
+                                                    <Trash2 size={14} />
+                                                    حذف
+                                                </Button>
+                                            )}
+                                        </div>
+                                    )}
+                                </div>
+                            ))
+                        ) : (
+                            <p className="py-8 text-center text-xs text-muted-foreground">
+                                محصولی مطابق فیلترها پیدا نشد.
+                            </p>
+                        )}
+                    </div>
+
+                    {/* Desktop Table */}
+                    <div className="hidden md:block">
                     <Table>
                         <TableHeader>
                             <TableRow>
@@ -892,6 +1000,7 @@ export function ProductsTab({
                             )}
                         </TableBody>
                     </Table>
+                    </div>
 
                     {/* Pagination Bar */}
                     {filteredProducts.length > 0 && (

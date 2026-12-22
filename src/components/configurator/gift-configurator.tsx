@@ -114,6 +114,7 @@ export function GiftConfigurator() {
             />
 
             <main
+                id="main-content"
                 className={`mx-auto flex w-full max-w-7xl flex-1 flex-col px-3 pt-5 sm:px-6 sm:pt-8 ${
                     step === 2
                         ? "justify-start pb-36 lg:pb-12"

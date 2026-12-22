@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import type { gift_requests_status } from "@/../generated/prisma/client";
@@ -25,6 +27,7 @@ const RADIUS = 54;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 export function StatusPieChart({ items }: { items: StatusCountItem[] }) {
+    const router = useRouter();
     const [hoveredStatus, setHoveredStatus] =
         useState<gift_requests_status | null>(null);
 
@@ -83,7 +86,7 @@ export function StatusPieChart({ items }: { items: StatusCountItem[] }) {
                     وضعیت درخواست‌ها
                 </CardTitle>
                 <CardDescription className="text-xs">
-                    تفکیک درصدی وضعیت تمامی درخواست‌های قابل دسترس
+                    برای فیلتر سریع، روی هر وضعیت کلیک کنید.
                 </CardDescription>
             </CardHeader>
 
@@ -122,6 +125,11 @@ export function StatusPieChart({ items }: { items: StatusCountItem[] }) {
                                         setHoveredStatus(slice.status)
                                     }
                                     onMouseLeave={() => setHoveredStatus(null)}
+                                    onClick={() =>
+                                        router.push(
+                                            `/admin/requests?status=${slice.status}`,
+                                        )
+                                    }
                                     className="cursor-pointer transition-all duration-300"
                                 />
                             );
@@ -134,13 +142,13 @@ export function StatusPieChart({ items }: { items: StatusCountItem[] }) {
                                 activeSlice ? activeSlice.count : total,
                             )}
                         </span>
-                        <span className="mt-0.5 max-w-24 truncate text-[10px] font-medium text-muted-foreground">
+                        <span className="mt-0.5 max-w-24 truncate text-[11px] font-medium text-muted-foreground">
                             {activeSlice ? activeSlice.label : "کل درخواست‌ها"}
                         </span>
                     </div>
                 </div>
 
-                <div className="flex w-full flex-1 flex-col gap-2.5">
+                <div className="flex w-full flex-1 flex-col gap-1.5">
                     {ALL_GIFT_STATUSES.map((status) => {
                         const count = countMap.get(status) ?? 0;
                         const pct =
@@ -148,11 +156,12 @@ export function StatusPieChart({ items }: { items: StatusCountItem[] }) {
                         const meta = GIFT_STATUS_META[status];
 
                         return (
-                            <div
+                            <Link
                                 key={status}
+                                href={`/admin/requests?status=${status}`}
                                 onMouseEnter={() => setHoveredStatus(status)}
                                 onMouseLeave={() => setHoveredStatus(null)}
-                                className="flex items-center justify-between gap-2 rounded-lg px-2 py-1 text-xs transition-colors hover:bg-muted/60"
+                                className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors outline-none hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring"
                             >
                                 <div className="flex items-center gap-2">
                                     <span
@@ -174,7 +183,7 @@ export function StatusPieChart({ items }: { items: StatusCountItem[] }) {
                                         ({formatPersianNumber(pct)}٪)
                                     </span>
                                 </div>
-                            </div>
+                            </Link>
                         );
                     })}
                 </div>

@@ -473,6 +473,75 @@ export function SecurityReport({
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="px-2 sm:px-4">
+                    {/* Mobile Card List */}
+                    <div className="flex flex-col gap-2.5 md:hidden">
+                        {paginatedLogs.length > 0 ? (
+                            paginatedLogs.map((row) => {
+                                const sevMeta =
+                                    AUDIT_SEVERITY_META[row.severity];
+                                return (
+                                    <div
+                                        key={`m-${row.id}`}
+                                        className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3"
+                                    >
+                                        <div className="flex flex-wrap items-center justify-between gap-2">
+                                            <Badge
+                                                variant="outline"
+                                                className={`text-[11px] ${sevMeta.badgeClass}`}
+                                            >
+                                                {sevMeta.label}
+                                            </Badge>
+                                            <span className="text-[11px] text-muted-foreground">
+                                                {formatPersianDateTime(
+                                                    row.created_at,
+                                                )}
+                                            </span>
+                                        </div>
+
+                                        <div>
+                                            <p className="text-xs font-bold text-foreground">
+                                                {AUDIT_ACTION_LABELS[
+                                                    row.action
+                                                ] ?? row.action}
+                                            </p>
+                                            <p className="mt-0.5 text-[11px] leading-5 text-muted-foreground">
+                                                {row.summary}
+                                            </p>
+                                        </div>
+
+                                        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2 text-[11px]">
+                                            <span className="text-foreground">
+                                                {row.actor_name ||
+                                                    `@${row.actor_username}`}{" "}
+                                                <span className="text-muted-foreground">
+                                                    ({row.actor_role})
+                                                </span>
+                                            </span>
+                                            <Button
+                                                type="button"
+                                                variant="outline"
+                                                size="xs"
+                                                onClick={() =>
+                                                    setSelectedLog(row)
+                                                }
+                                                className="h-8 gap-1 text-[11px]"
+                                            >
+                                                <Eye size={13} />
+                                                جزئیات
+                                            </Button>
+                                        </div>
+                                    </div>
+                                );
+                            })
+                        ) : (
+                            <p className="py-8 text-center text-xs text-muted-foreground">
+                                رویدادی ثبت نشده است.
+                            </p>
+                        )}
+                    </div>
+
+                    {/* Desktop Table */}
+                    <div className="hidden md:block">
                     <Table>
                         <TableHeader>
                             <TableRow>
@@ -520,7 +589,7 @@ export function SecurityReport({
                                                         </span>
                                                         <Badge
                                                             variant="secondary"
-                                                            className="w-fit text-[9px]"
+                                                            className="w-fit text-[11px]"
                                                         >
                                                             {row.actor_role}
                                                         </Badge>
@@ -535,7 +604,7 @@ export function SecurityReport({
                                                             row.action
                                                         ] ?? row.action}
                                                     </span>
-                                                    <span className="text-[10px] text-muted-foreground">
+                                                    <span className="text-[11px] text-muted-foreground">
                                                         {AUDIT_RESOURCE_LABELS[
                                                             row.resource
                                                         ] ?? row.resource}
@@ -595,6 +664,7 @@ export function SecurityReport({
                             )}
                         </TableBody>
                     </Table>
+                    </div>
 
                     {filteredLogs.length > 0 && (
                         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border px-2 pt-3 text-xs">

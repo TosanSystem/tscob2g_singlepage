@@ -7,12 +7,14 @@ import {
     Check,
     ImageIcon,
     Package,
+    Search,
     X,
 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 
 import { GiftBoxPreview } from "@/components/configurator/gift-box-preview";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import {
     Select,
@@ -46,9 +48,8 @@ export function ProductSelection({
     onBack: () => void;
     onNext: () => void;
 }) {
-    const [activeCategory, setActiveCategory] = useState<number | null>(
-        categories[0]?.id ?? null,
-    );
+    const [activeCategory, setActiveCategory] = useState<number | null>(null);
+    const [searchQuery, setSearchQuery] = useState("");
     const productImageRefs = useRef<Record<number, HTMLDivElement | null>>({});
     const launchToBox = useFlyAnimationStore((state) => state.launchToBox);
 
@@ -78,24 +79,37 @@ export function ProductSelection({
         [box, grade, selectedProducts],
     );
 
-    const visibleProducts = useMemo(
-        () =>
-            products.filter(
-                (product) => product.category_id === activeCategory,
-            ),
-        [products, activeCategory],
-    );
+    const visibleProducts = useMemo(() => {
+        const normalizedQuery = searchQuery.trim().toLowerCase();
+        return products.filter((product) => {
+            const matchesCategory =
+                activeCategory === null ||
+                product.category_id === activeCategory;
+            if (!matchesCategory) return false;
+            if (!normalizedQuery) return true;
+            return (
+                product.name.toLowerCase().includes(normalizedQuery) ||
+                product.sku.toLowerCase().includes(normalizedQuery)
+            );
+        });
+    }, [products, activeCategory, searchQuery]);
 
     const progress =
         productLimit > 0
             ? Math.min(100, (productCount / productLimit) * 100)
             : 0;
 
-    const activeCat = categories.find((c) => c.id === activeCategory);
-    const categoryItems = categories.map((category) => ({
-        value: String(category.id),
-        label: `${category.name} (${category._count.products})`,
-    }));
+    const activeCat =
+        activeCategory === null
+            ? null
+            : (categories.find((c) => c.id === activeCategory) ?? null);
+    const categoryItems = [
+        { value: "ALL", label: `همه محصولات (${products.length})` },
+        ...categories.map((category) => ({
+            value: String(category.id),
+            label: `${category.name} (${category._count.products})`,
+        })),
+    ];
 
     return (
         <section
@@ -136,6 +150,37 @@ export function ProductSelection({
                         aria-label="دسته‌بندی محصولات"
                         className="flex flex-col gap-1"
                     >
+                        <button
+                            type="button"
+                            aria-pressed={activeCategory === null}
+                            onClick={() => setActiveCategory(null)}
+                            className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-right text-xs font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                                activeCategory === null
+                                    ? "bg-primary text-primary-foreground shadow-xs"
+                                    : "text-foreground hover:bg-muted/75"
+                            }`}
+                        >
+                            <span className="flex min-w-0 items-center gap-2">
+                                <Package
+                                    size={14}
+                                    className={`shrink-0 ${
+                                        activeCategory === null
+                                            ? "text-primary-foreground"
+                                            : "text-primary"
+                                    }`}
+                                />
+                                <span className="truncate">همه محصولات</span>
+                            </span>
+                            <span
+                                className={`shrink-0 text-[11px] tabular-nums ${
+                                    activeCategory === null
+                                        ? "text-primary-foreground/85"
+                                        : "text-muted-foreground"
+                                }`}
+                            >
+                                ({formatPersianNumber(products.length)})
+                            </span>
+                        </button>
                         {categories.map((category) => {
                             const isActive = activeCategory === category.id;
                             return (
@@ -186,36 +231,48 @@ export function ProductSelection({
 
                 {/* Main: Mobile Category Select + Spacious Product Grid */}
                 <div className="flex min-w-0 flex-col gap-3.5">
-                    {/* Mobile / Tablet Category Select */}
-                    <div className="lg:hidden">
-                        <Select
-                            value={
-                                activeCategory !== null
-                                    ? String(activeCategory)
-                                    : ""
-                            }
-                            items={categoryItems}
-                            onValueChange={(val) => {
-                                if (val) setActiveCategory(Number(val));
-                            }}
-                        >
-                            <SelectTrigger
-                                aria-label="دسته‌بندی محصولات"
-                                className="h-10 w-full rounded-xl text-xs font-semibold"
+                    {/* Mobile / Tablet Category Select + Search */}
+                    <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+                        <div className="sm:w-56 sm:shrink-0 lg:hidden">
+                            <Select
+                                value={
+                                    activeCategory === null
+                                        ? "ALL"
+                                        : String(activeCategory)
+                                }
+                                items={categoryItems}
+                                onValueChange={(val) => {
+                                    if (!val) return;
+                                    setActiveCategory(
+                                        val === "ALL" ? null : Number(val),
+                                    );
+                                }}
                             >
-                                <span className="flex min-w-0 items-center gap-2">
-                                    <Package
-                                        size={15}
-                                        className="shrink-0 text-primary"
-                                    />
-                                    <SelectValue placeholder="انتخاب دسته‌بندی">
-                                        {activeCat
-                                            ? `${activeCat.name} (${formatPersianNumber(activeCat._count.products)})`
-                                            : undefined}
-                                    </SelectValue>
-                                </span>
-                            </SelectTrigger>
-                            <SelectContent>
+                                <SelectTrigger
+                                    aria-label="دسته‌بندی محصولات"
+                                    className="h-11 w-full rounded-xl text-xs font-semibold md:h-10"
+                                >
+                                    <span className="flex min-w-0 items-center gap-2">
+                                        <Package
+                                            size={15}
+                                            className="shrink-0 text-primary"
+                                        />
+                                        <SelectValue placeholder="انتخاب دسته‌بندی">
+                                            {activeCat
+                                                ? `${activeCat.name} (${formatPersianNumber(activeCat._count.products)})`
+                                                : `همه محصولات (${formatPersianNumber(products.length)})`}
+                                        </SelectValue>
+                                    </span>
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="ALL">
+                                        <span className="flex w-full items-center justify-between gap-3">
+                                            <span>همه محصولات</span>
+                                            <span className="text-[11px] tabular-nums text-muted-foreground">
+                                                ({formatPersianNumber(products.length)})
+                                            </span>
+                                        </span>
+                                    </SelectItem>
                                 {categories.map((category) => (
                                     <SelectItem
                                         key={category.id}
@@ -235,20 +292,45 @@ export function ProductSelection({
                                 ))}
                             </SelectContent>
                         </Select>
+                        </div>
+
+                        <div className="relative min-w-0 flex-1">
+                            <Search
+                                size={15}
+                                className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground"
+                            />
+                            <Input
+                                type="search"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder="جستجو نام محصول یا کد کالا (SKU)..."
+                                aria-label="جستجوی محصولات"
+                                className="h-11 rounded-xl bg-card pr-9 pl-9 text-base shadow-none md:h-10 md:text-xs"
+                            />
+                            {searchQuery && (
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon-xs"
+                                    aria-label="پاک کردن جستجو"
+                                    onClick={() => setSearchQuery("")}
+                                    className="absolute top-1/2 left-1.5 -translate-y-1/2 text-muted-foreground"
+                                >
+                                    <X />
+                                </Button>
+                            )}
+                        </div>
                     </div>
 
                     {/* Active category header on desktop */}
-                    {activeCat && (
-                        <div className="hidden items-center justify-between border-b border-border/70 pb-2.5 lg:flex">
-                            <span className="text-sm font-bold text-foreground">
-                                {activeCat.name}
-                            </span>
-                            <span className="text-xs text-muted-foreground tabular-nums">
-                                {formatPersianNumber(visibleProducts.length)}{" "}
-                                محصول
-                            </span>
-                        </div>
-                    )}
+                    <div className="hidden items-center justify-between border-b border-border/70 pb-2.5 lg:flex">
+                        <span className="text-sm font-bold text-foreground">
+                            {activeCat ? activeCat.name : "همه محصولات"}
+                        </span>
+                        <span className="text-xs text-muted-foreground tabular-nums">
+                            {formatPersianNumber(visibleProducts.length)} محصول
+                        </span>
+                    </div>
 
                     {/* Spacious Product Grid */}
                     <div className="grid auto-rows-max grid-cols-2 content-start items-stretch gap-3 sm:grid-cols-3 sm:gap-4">

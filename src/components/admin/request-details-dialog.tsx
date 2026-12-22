@@ -41,6 +41,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
+import { toast } from "@/components/ui/toast";
 import {
     ALL_GIFT_STATUSES,
     formatPersianDateTime,
@@ -218,12 +219,10 @@ export function RequestDetailsDialog({
             setTimyarInfo(body);
 
             if (body.result?.sent) {
-                setTimyarFeedback({
-                    type: "success",
-                    text:
-                        body.message ??
-                        "درخواست با موفقیت به API تیمیار ارسال شد.",
-                });
+                const msg =
+                    body.message ?? "درخواست با موفقیت به API تیمیار ارسال شد.";
+                setTimyarFeedback({ type: "success", text: msg });
+                toast.success(msg);
                 router.refresh();
             } else if (
                 body.result?.status === "unconfigured" ||
@@ -260,6 +259,7 @@ export function RequestDetailsDialog({
                 JSON.stringify(timyarInfo.payload, null, 2),
             );
             setCopiedJson(true);
+            toast.success("متن JSON کپی شد.");
             window.setTimeout(() => setCopiedJson(false), 2000);
         } catch {
             setCopiedJson(false);
@@ -287,6 +287,7 @@ export function RequestDetailsDialog({
             }
 
             onStatusChanged?.(request.id, nextStatus);
+            toast.success("وضعیت درخواست به‌روزرسانی شد.");
             router.refresh();
         } catch {
             setStatusError("خطا در ارتباط با سرور.");

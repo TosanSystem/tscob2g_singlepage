@@ -213,7 +213,7 @@ export function MobileFloatingBoxDock({
                                     : "باز کردن پیش‌نمایش جعبه"
                             }
                             onClick={() => setPreviewOpen((prev) => !prev)}
-                            className="size-8 shrink-0"
+                            className="size-9 shrink-0"
                         >
                             <ChevronUp
                                 size={15}
@@ -281,7 +281,7 @@ export function MobileFloatingBoxDock({
                                     type="button"
                                     onClick={() => removeProduct(product.id)}
                                     aria-label={`حذف ${product.name}`}
-                                    className="absolute -top-1.5 -left-1.5 z-10 flex size-4 items-center justify-center rounded-full bg-destructive text-destructive-foreground shadow-xs"
+                                    className="absolute -top-1.5 -left-1.5 z-10 flex size-4 items-center justify-center rounded-full bg-destructive text-destructive-foreground shadow-xs after:absolute after:-inset-2"
                                 >
                                     <X size={10} strokeWidth={2.5} />
                                 </button>

@@ -81,7 +81,10 @@ export function AdminShell({
                     onOpenMobileMenu={() => setMobileMenuOpen(true)}
                 />
 
-                <main className="mx-auto w-full max-w-7xl flex-1 p-3 sm:p-6">
+                <main
+                    id="main-content"
+                    className="mx-auto w-full max-w-7xl flex-1 p-3 sm:p-6"
+                >
                     <motion.div
                         key={pathname}
                         initial={{ opacity: 0, y: 10 }}

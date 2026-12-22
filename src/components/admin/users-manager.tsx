@@ -535,6 +535,113 @@ export function UsersManager({
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="px-2 sm:px-4">
+                    {/* Mobile Card List */}
+                    <div className="flex flex-col gap-2.5 md:hidden">
+                        {users.map((user) => {
+                            const isOwnerTarget =
+                                user.roles.name.toLowerCase() === "owner";
+                            const canManageTarget =
+                                !isOwnerTarget || currentActorRole === "owner";
+
+                            return (
+                                <div
+                                    key={`m-${user.id}`}
+                                    className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3"
+                                >
+                                    <div className="flex items-start justify-between gap-2">
+                                        <div className="min-w-0">
+                                            <p className="truncate text-xs font-bold text-foreground">
+                                                {user.first_name}{" "}
+                                                {user.last_name}
+                                            </p>
+                                            <p
+                                                dir="ltr"
+                                                className="text-right font-mono text-[11px] text-muted-foreground"
+                                            >
+                                                @{user.username}
+                                            </p>
+                                        </div>
+                                        <Badge
+                                            variant="outline"
+                                            className={`text-[11px] ${
+                                                user.is_active
+                                                    ? "border-success/30 bg-success/15 text-success"
+                                                    : "border-destructive/30 bg-destructive/10 text-destructive"
+                                            }`}
+                                        >
+                                            {user.is_active ? "فعال" : "غیرفعال"}
+                                        </Badge>
+                                    </div>
+
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                        <Badge
+                                            variant={
+                                                user.roles.name === "owner" ||
+                                                user.roles.name === "admin"
+                                                    ? "default"
+                                                    : "secondary"
+                                            }
+                                            className="text-[11px]"
+                                        >
+                                            {user.roles.name}
+                                        </Badge>
+                                        <Badge
+                                            variant="outline"
+                                            className="text-[11px]"
+                                        >
+                                            {ACCESS_SCOPE_LABELS[
+                                                user.access_scope
+                                            ] ?? user.access_scope}
+                                        </Badge>
+                                    </div>
+
+                                    <p className="text-[11px] text-muted-foreground">
+                                        {user.companies?.company_name ?? "—"}
+                                        {user.department
+                                            ? ` (${user.department})`
+                                            : ""}
+                                    </p>
+
+                                    {canManageTarget && (
+                                        <div className="flex items-center gap-2 border-t border-border/60 pt-2">
+                                            <Button
+                                                type="button"
+                                                variant="outline"
+                                                size="sm"
+                                                onClick={() =>
+                                                    openEditModal(user)
+                                                }
+                                                className="h-9 flex-1 gap-1.5 text-xs"
+                                            >
+                                                <Pencil size={13} />
+                                                ویرایش و دسترسی‌ها
+                                            </Button>
+                                            {user.id !== currentActorId &&
+                                                !isOwnerTarget && (
+                                                    <Button
+                                                        type="button"
+                                                        variant="ghost"
+                                                        size="sm"
+                                                        onClick={() =>
+                                                            handleDeleteUser(
+                                                                user,
+                                                            )
+                                                        }
+                                                        className="h-9 gap-1 text-xs text-destructive"
+                                                    >
+                                                        <Trash2 size={14} />
+                                                        حذف
+                                                    </Button>
+                                                )}
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+
+                    {/* Desktop Table */}
+                    <div className="hidden md:block">
                     <Table>
                         <TableHeader>
                             <TableRow>
@@ -714,6 +821,7 @@ export function UsersManager({
                             })}
                         </TableBody>
                     </Table>
+                    </div>
                 </CardContent>
             </Card>
 

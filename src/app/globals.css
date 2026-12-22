@@ -115,7 +115,7 @@
 
   /* Muted */
   --muted: oklch(0.97 0.002 260);
-  --muted-foreground: oklch(0.55 0.012 270);
+  --muted-foreground: oklch(0.46 0.012 270);
 
   /* Destructive */
   --destructive: oklch(0.53 0.22 25);
@@ -249,8 +249,26 @@
     cursor: pointer;
   }
 
+  button,
+  a,
+  input,
+  textarea,
+  select,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
   html {
     @apply font-sans;
+  }
+
+  /* Prevent iOS Safari / WebKit auto-zoom on focus without disabling pinch-to-zoom */
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
   }
 }
 

@@ -31,7 +31,7 @@ import {
 } from "@/features/gift-configurator/types";
 
 const fieldClass =
-    "h-10 rounded-lg border-border bg-card text-right text-xs shadow-none placeholder:text-muted-foreground/65 focus-visible:ring-primary";
+    "h-11 rounded-lg border-border bg-card text-right text-base shadow-none placeholder:text-muted-foreground/65 focus-visible:ring-primary md:h-10 md:text-xs";
 
 export function CustomerForm({
     products,
@@ -240,12 +240,24 @@ export function CustomerForm({
                                 <span className="text-primary">*</span>
                             </span>
                             <Input
+                                autoComplete="name"
+                                aria-invalid={Boolean(
+                                    form.formState.errors.contactName,
+                                )}
+                                aria-describedby={
+                                    form.formState.errors.contactName
+                                        ? "contactName-error"
+                                        : undefined
+                                }
                                 className={fieldClass}
                                 placeholder="مثال: محمد رضایی"
                                 {...form.register("contactName")}
                             />
                             {form.formState.errors.contactName && (
-                                <span className="font-normal text-primary">
+                                <span
+                                    id="contactName-error"
+                                    className="font-normal text-primary"
+                                >
                                     {form.formState.errors.contactName.message}
                                 </span>
                             )}
@@ -257,12 +269,24 @@ export function CustomerForm({
                                 <span className="text-primary">*</span>
                             </span>
                             <Input
+                                autoComplete="organization"
+                                aria-invalid={Boolean(
+                                    form.formState.errors.companyName,
+                                )}
+                                aria-describedby={
+                                    form.formState.errors.companyName
+                                        ? "companyName-error"
+                                        : undefined
+                                }
                                 className={fieldClass}
                                 placeholder="مثال: شرکت توسعه فناوری"
                                 {...form.register("companyName")}
                             />
                             {form.formState.errors.companyName && (
-                                <span className="font-normal text-primary">
+                                <span
+                                    id="companyName-error"
+                                    className="font-normal text-primary"
+                                >
                                     {form.formState.errors.companyName.message}
                                 </span>
                             )}
@@ -273,12 +297,24 @@ export function CustomerForm({
                                 سمت <span className="text-primary">*</span>
                             </span>
                             <Input
+                                autoComplete="organization-title"
+                                aria-invalid={Boolean(
+                                    form.formState.errors.jobTitle,
+                                )}
+                                aria-describedby={
+                                    form.formState.errors.jobTitle
+                                        ? "jobTitle-error"
+                                        : undefined
+                                }
                                 className={fieldClass}
                                 placeholder="مثال: مدیر خرید"
                                 {...form.register("jobTitle")}
                             />
                             {form.formState.errors.jobTitle && (
-                                <span className="font-normal text-primary">
+                                <span
+                                    id="jobTitle-error"
+                                    className="font-normal text-primary"
+                                >
                                     {form.formState.errors.jobTitle.message}
                                 </span>
                             )}
@@ -291,12 +327,26 @@ export function CustomerForm({
                             </span>
                             <Input
                                 dir="ltr"
+                                type="tel"
+                                inputMode="tel"
+                                autoComplete="tel"
+                                aria-invalid={Boolean(
+                                    form.formState.errors.phone,
+                                )}
+                                aria-describedby={
+                                    form.formState.errors.phone
+                                        ? "phone-error"
+                                        : undefined
+                                }
                                 className={`${fieldClass} text-left`}
                                 placeholder="09123456789 یا 021-12345678"
                                 {...form.register("phone")}
                             />
                             {form.formState.errors.phone && (
-                                <span className="font-normal text-primary">
+                                <span
+                                    id="phone-error"
+                                    className="font-normal text-primary"
+                                >
                                     {form.formState.errors.phone.message}
                                 </span>
                             )}

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { DirectionProvider } from "@/components/ui/direction";
+import { Toaster } from "@/components/ui/toast";
 import {
     getSiteUrl,
     SITE_DEFAULT_TITLE,
@@ -71,8 +72,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             dir="rtl"
         >
             <body className="min-h-full flex flex-col">
+                <a
+                    href="#main-content"
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-primary-foreground focus:shadow-lg"
+                >
+                    پرش به محتوای اصلی
+                </a>
                 <DirectionProvider direction="rtl">
                     <SmoothScrollProvider>{children}</SmoothScrollProvider>
+                    <Toaster />
                 </DirectionProvider>
             </body>
         </html>

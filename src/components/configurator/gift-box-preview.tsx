@@ -141,7 +141,7 @@ export function GiftBoxPreview({
                                         onClick={() =>
                                             onRemoveItem(slot.product.id)
                                         }
-                                        className="absolute -top-1 -left-1 z-10 size-5 rounded-full opacity-100 shadow-xs transition-opacity sm:opacity-0 sm:group-hover:opacity-100"
+                                        className="absolute -top-1 -left-1 z-10 size-5 rounded-full opacity-100 shadow-xs transition-opacity after:absolute after:-inset-2 sm:opacity-0 sm:group-hover:opacity-100"
                                     >
                                         <X />
                                     </Button>

@@ -131,7 +131,7 @@ export function LoginForm() {
                             aria-invalid={Boolean(
                                 form.formState.errors.username,
                             )}
-                            className="h-10 bg-card text-left text-xs shadow-none"
+                            className="h-11 bg-card text-left text-base shadow-none md:h-10 md:text-xs"
                             {...form.register("username")}
                         />
                         {form.formState.errors.username && (
@@ -152,13 +152,13 @@ export function LoginForm() {
                                 aria-invalid={Boolean(
                                     form.formState.errors.password,
                                 )}
-                                className="h-10 bg-card pr-10 text-left text-xs shadow-none"
+                                className="h-11 bg-card pr-10 text-left text-base shadow-none md:h-10 md:text-xs"
                                 {...form.register("password")}
                             />
                             <Button
                                 type="button"
                                 variant="ghost"
-                                size="icon-xs"
+                                size="icon-sm"
                                 onClick={() =>
                                     setShowPassword((prev) => !prev)
                                 }
@@ -167,7 +167,7 @@ export function LoginForm() {
                                         ? "مخفی کردن رمز عبور"
                                         : "نمایش رمز عبور"
                                 }
-                                className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                                className="absolute top-1/2 right-1.5 -translate-y-1/2 text-muted-foreground after:absolute after:-inset-1.5 hover:text-foreground"
                             >
                                 {showPassword ? <EyeOff /> : <Eye />}
                             </Button>

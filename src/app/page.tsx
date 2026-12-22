@@ -51,7 +51,10 @@ export default function Home() {
     };
 
     return (
-        <main className="relative mx-auto flex min-h-[100dvh] w-full max-w-5xl items-center justify-center overflow-x-clip px-3 py-6 sm:px-6 sm:py-10">
+        <main
+            id="main-content"
+            className="relative mx-auto flex min-h-[100dvh] w-full max-w-5xl flex-col items-center justify-center gap-4 overflow-x-clip px-3 py-6 sm:px-6 sm:py-10"
+        >
             {/* Subtle TSCO ambient radial accent */}
             <div
                 aria-hidden="true"
@@ -196,6 +199,12 @@ export default function Home() {
                     </CardContent>
                 </Card>
             </MotionPage>
+            <Link
+                href="/login"
+                className="text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
+            >
+                ورود همکاران و پنل مدیریت
+            </Link>
         </main>
     );
 }

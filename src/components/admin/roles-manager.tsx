@@ -36,6 +36,7 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { toast } from "@/components/ui/toast";
 import { formatPersianNumber } from "@/features/admin/constants";
 import { SYSTEM_ROLES } from "@/features/auth/types";
 
@@ -170,6 +171,8 @@ export function RolesManager({
     >({});
     const [savingRoleId, setSavingRoleId] = useState<number | null>(null);
     const [deletingRoleId, setDeletingRoleId] = useState<number | null>(null);
+    const [deleteTarget, setDeleteTarget] =
+        useState<RoleWithPermissions | null>(null);
     const [createOpen, setCreateOpen] = useState(false);
     const [createPermIds, setCreatePermIds] = useState<number[]>([]);
     const [feedback, setFeedback] = useState<string | null>(null);
@@ -261,9 +264,9 @@ export function RolesManager({
             } | null;
 
             if (!response.ok) {
-                setErrorMsg(
-                    result?.error ?? "ذخیره دسترسی‌های نقش انجام نشد.",
-                );
+                const msg = result?.error ?? "ذخیره دسترسی‌های نقش انجام نشد.";
+                setErrorMsg(msg);
+                toast.error(msg);
                 return;
             }
 
@@ -279,10 +282,13 @@ export function RolesManager({
                 ...prev,
                 [role.id]: buildSnapshot(nextRole),
             }));
-            setFeedback(`دسترسی‌های نقش «${role.name}» با موفقیت ذخیره شد.`);
+            const successMsg = `دسترسی‌های نقش «${role.name}» با موفقیت ذخیره شد.`;
+            setFeedback(successMsg);
+            toast.success(successMsg);
             router.refresh();
         } catch {
             setErrorMsg("خطا در ارتباط با سرور.");
+            toast.error("خطا در ارتباط با سرور.");
         } finally {
             setSavingRoleId(null);
         }
@@ -303,7 +309,9 @@ export function RolesManager({
             } | null;
 
             if (!response.ok) {
-                setErrorMsg(result?.error ?? "حذف نقش انجام نشد.");
+                const msg = result?.error ?? "حذف نقش انجام نشد.";
+                setErrorMsg(msg);
+                toast.error(msg);
                 return;
             }
 
@@ -313,10 +321,14 @@ export function RolesManager({
                 delete next[role.id];
                 return next;
             });
-            setFeedback(`نقش «${role.name}» حذف شد.`);
+            const successMsg = `نقش «${role.name}» حذف شد.`;
+            setFeedback(successMsg);
+            toast.success(successMsg);
+            setDeleteTarget(null);
             router.refresh();
         } catch {
             setErrorMsg("خطا در ارتباط با سرور.");
+            toast.error("خطا در ارتباط با سرور.");
         } finally {
             setDeletingRoleId(null);
         }
@@ -373,7 +385,9 @@ export function RolesManager({
             setCreateOpen(false);
             form.reset({ name: "", description: "" });
             setCreatePermIds([]);
-            setFeedback(`نقش جدید «${result.role.name}» ساخته شد.`);
+            const successMsg = `نقش جدید «${result.role.name}» ساخته شد.`;
+            setFeedback(successMsg);
+            toast.success(successMsg);
             router.refresh();
         } catch {
             form.setError("root", { message: "خطا در ارتباط با سرور." });
@@ -683,7 +697,7 @@ export function RolesManager({
                                                     deletingRoleId === role.id
                                                 }
                                                 onClick={() =>
-                                                    handleDeleteRole(role)
+                                                    setDeleteTarget(role)
                                                 }
                                                 className="gap-1 text-xs"
                                             >
@@ -879,6 +893,55 @@ export function RolesManager({
                             </Button>
                         </DialogFooter>
                     </form>
+                </DialogContent>
+            </Dialog>
+
+            {/* Delete Role Confirmation Dialog */}
+            <Dialog
+                open={Boolean(deleteTarget)}
+                onOpenChange={(open) => {
+                    if (!open) setDeleteTarget(null);
+                }}
+            >
+                <DialogContent className="sm:max-w-md">
+                    <DialogHeader>
+                        <DialogTitle className="text-base font-bold text-destructive">
+                            تایید حذف نقش
+                        </DialogTitle>
+                        <DialogDescription className="text-xs leading-6">
+                            آیا از حذف نقش{" "}
+                            <strong className="font-mono text-foreground">
+                                {deleteTarget?.name}
+                            </strong>{" "}
+                            مطمئن هستید؟ این عملیات قابل بازگشت نیست.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => setDeleteTarget(null)}
+                        >
+                            انصراف
+                        </Button>
+                        <Button
+                            type="button"
+                            variant="destructive"
+                            disabled={
+                                !deleteTarget ||
+                                deletingRoleId === deleteTarget.id
+                            }
+                            onClick={() => {
+                                if (deleteTarget) {
+                                    void handleDeleteRole(deleteTarget);
+                                }
+                            }}
+                        >
+                            {deletingRoleId === deleteTarget?.id
+                                ? "در حال حذف..."
+                                : "حذف قطعی نقش"}
+                        </Button>
+                    </DialogFooter>
                 </DialogContent>
             </Dialog>
         </div>

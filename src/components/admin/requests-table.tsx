@@ -23,6 +23,7 @@ import { RequestDetailsDialog } from "@/components/admin/request-details-dialog"
 import { RequestEditDialog } from "@/components/admin/request-edit-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { toast } from "@/components/ui/toast";
 import {
     Card,
     CardAction,
@@ -262,8 +263,10 @@ export function RequestsTable({
             anchor.click();
             anchor.remove();
             URL.revokeObjectURL(url);
+            toast.success("فایل اکسل درخواست‌ها دانلود شد.");
         } catch {
             setActionError("خطا در دانلود فایل اکسل.");
+            toast.error("خطا در دانلود فایل اکسل.");
         } finally {
             setExporting(false);
         }
@@ -497,6 +500,94 @@ export function RequestsTable({
                 )}
 
                 <CardContent className={compact ? "px-3 sm:px-5" : "px-2 sm:px-4"}>
+                    {/* Mobile Card List */}
+                    <div className="flex flex-col gap-2.5 md:hidden">
+                        {rows.length > 0 ? (
+                            rows.map((row) => {
+                                const statusMeta = GIFT_STATUS_META[row.status];
+                                const totalQty = row.items.reduce(
+                                    (sum, item) => sum + item.quantity,
+                                    0,
+                                );
+
+                                return (
+                                    <div
+                                        key={`m-${row.id}`}
+                                        className="flex flex-col gap-2.5 rounded-xl border border-border bg-card p-3"
+                                    >
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span
+                                                dir="ltr"
+                                                className="font-mono text-xs font-bold text-primary"
+                                            >
+                                                {row.tracking_code}
+                                            </span>
+                                            {!canReadStatus ? (
+                                                <span className="text-[11px] text-muted-foreground">
+                                                    محدودشده
+                                                </span>
+                                            ) : (
+                                                <Badge
+                                                    variant="outline"
+                                                    className={`text-[11px] ${statusMeta.badgeClass}`}
+                                                >
+                                                    {statusMeta.label}
+                                                </Badge>
+                                            )}
+                                        </div>
+
+                                        <div className="flex flex-col gap-0.5 text-xs">
+                                            <span className="font-semibold text-foreground">
+                                                {canReadContactName
+                                                    ? row.contact_name
+                                                    : "محدودشده"}
+                                            </span>
+                                            <span className="truncate text-[11px] text-muted-foreground">
+                                                {canReadCompany
+                                                    ? row.company_name_snapshot
+                                                    : "محدودشده"}
+                                            </span>
+                                        </div>
+
+                                        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2 text-[11px] text-muted-foreground">
+                                            <span>
+                                                {canReadBoxSize
+                                                    ? `جعبه ${row.box_sizes.code} (${formatPersianNumber(totalQty)} محصول)`
+                                                    : "محدودشده"}
+                                            </span>
+                                            <span>
+                                                {formatPersianDate(
+                                                    row.submitted_at,
+                                                )}
+                                            </span>
+                                        </div>
+
+                                        <div className="flex items-center justify-end gap-2">
+                                            <Button
+                                                type="button"
+                                                variant="outline"
+                                                size="sm"
+                                                onClick={() =>
+                                                    setDetailRequest(row)
+                                                }
+                                                className="h-9 flex-1 gap-1.5 text-xs"
+                                            >
+                                                <Eye size={14} />
+                                                جزئیات درخواست
+                                            </Button>
+                                        </div>
+                                    </div>
+                                );
+                            })
+                        ) : (
+                            <p className="py-8 text-center text-xs text-muted-foreground">
+                                درخواستی با این مشخصات پیدا نشد.
+                            </p>
+                        )}
+                    </div>
+
+                    {/* Desktop Table */}
+                    <div className="hidden md:block">
                     <Table>
                         <TableHeader>
                             <TableRow>
@@ -784,6 +875,7 @@ export function RequestsTable({
                             )}
                         </TableBody>
                     </Table>
+                    </div>
                 </CardContent>
             </Card>
 

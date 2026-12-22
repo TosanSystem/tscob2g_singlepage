@@ -112,13 +112,19 @@ export function NotificationsDropdown() {
             >
                 <Bell size={17} />
                 {unreadCount > 0 && (
-                    <Badge className="absolute -top-1.5 -left-1.5 h-4 min-w-4 px-1 text-[10px] font-bold">
+                    <Badge
+                        aria-live="polite"
+                        className="absolute -top-1.5 -left-1.5 h-4 min-w-4 px-1 text-[11px] font-bold"
+                    >
                         {formatPersianNumber(unreadCount)}
                     </Badge>
                 )}
             </PopoverTrigger>
 
-            <PopoverContent align="end" className="w-80 p-0 sm:w-96">
+            <PopoverContent
+                align="end"
+                className="w-[calc(100vw-1.5rem)] max-w-96 p-0 sm:w-96"
+            >
                 <PopoverHeader className="flex flex-row items-center justify-between px-4 py-3">
                     <div>
                         <PopoverTitle>اعلان‌ها</PopoverTitle>
@@ -145,7 +151,10 @@ export function NotificationsDropdown() {
 
                 <Separator />
 
-                <div className="flex max-h-80 flex-col gap-1 overflow-y-auto p-2">
+                <div
+                    data-lenis-prevent=""
+                    className="flex max-h-80 flex-col gap-1 overflow-y-auto p-2"
+                >
                     {isLoading ? (
                         <div className="flex flex-col gap-1.5 p-1">
                             <Skeleton className="h-14 w-full rounded-lg" />
@@ -187,7 +196,7 @@ export function NotificationsDropdown() {
                                             <p className="mt-0.5 line-clamp-2 text-[11px] font-normal whitespace-normal text-muted-foreground">
                                                 {item.description}
                                             </p>
-                                            <span className="mt-1 block text-[10px] text-muted-foreground/80">
+                                            <span className="mt-1 block text-[11px] text-muted-foreground">
                                                 {formatPersianDateTime(
                                                     item.created_at,
                                                 )}

@@ -261,7 +261,7 @@ export function AdminSearchBox({
                         }}
                         placeholder={placeholder}
                         aria-label="جستجوی درخواست‌ها"
-                        className="h-9 bg-muted/50 pr-9 pl-8 text-xs shadow-none"
+                        className="h-10 bg-muted/50 pr-9 pl-8 text-base shadow-none md:h-9 md:text-xs"
                     />
                     {query && (
                         <Button
