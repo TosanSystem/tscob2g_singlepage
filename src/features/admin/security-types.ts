@@ -65,6 +65,7 @@ export const AUDIT_ACTION_LABELS: Record<string, string> = {
     AUTH_LOGIN_FORBIDDEN: "ورود غیرمجاز",
     AUTH_LOGOUT: "خروج از سیستم",
     GIFT_REQUEST_SUBMITTED: "ثبت درخواست هدیه",
+    GIFT_REQUEST_RATE_LIMITED: "محدودیت نرخ ثبت درخواست",
     GIFT_REQUEST_STATUS_CHANGED: "تغییر وضعیت درخواست",
     GIFT_REQUEST_UPDATED: "ویرایش درخواست هدیه",
     GIFT_REQUEST_DELETED: "حذف درخواست هدیه",

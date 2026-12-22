@@ -92,8 +92,8 @@ export default function Home() {
 
                             <h1 className="max-w-xl text-balance text-2xl font-black leading-[1.4] tracking-tight sm:text-3xl lg:text-4xl">
                                 هدیه‌ای که{" "}
-                                <span className="text-primary">خودت</span> انتخاب
-                                می‌کنی
+                                <span className="text-primary">خودت</span>{" "}
+                                انتخاب می‌کنی
                             </h1>
 
                             <p className="mt-2.5 max-w-lg text-xs leading-6 text-muted-foreground sm:mt-3 sm:text-sm sm:leading-7">
@@ -199,12 +199,6 @@ export default function Home() {
                     </CardContent>
                 </Card>
             </MotionPage>
-            <Link
-                href="/login"
-                className="text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
-            >
-                ورود همکاران و پنل مدیریت
-            </Link>
         </main>
     );
 }

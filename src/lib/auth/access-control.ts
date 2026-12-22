@@ -10,11 +10,13 @@ import {
     type PermissionCode,
 } from "@/features/auth/types";
 import { getCurrentSession } from "@/lib/auth/session";
+import { isSessionRevoked } from "@/lib/auth/session-revocation";
 import { prisma } from "@/lib/prisma";
 
 export async function getAuthenticatedActor(): Promise<AuthActor | null> {
     const session = await getCurrentSession();
     if (!session) return null;
+    if (isSessionRevoked(session.id, session.issuedAt)) return null;
 
     const user = await prisma.users.findUnique({
         where: { id: session.id },

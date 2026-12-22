@@ -5,6 +5,7 @@ import { users_access_scope } from "@/../generated/prisma/client";
 import { recordAuditLog } from "@/lib/audit/log-activity";
 import { getAuthenticatedActor, hasPermission } from "@/lib/auth/access-control";
 import { hashPassword } from "@/lib/auth/password";
+import { revokeUserSessions } from "@/lib/auth/session-revocation";
 import { prisma } from "@/lib/prisma";
 
 export const runtime = "nodejs";
@@ -116,6 +117,19 @@ export async function PATCH(request: Request, { params }: RouteContext) {
         return NextResponse.json(
             { error: "نمی‌توانید حساب کاربری خودتان را غیرفعال کنید." },
             { status: 400 },
+        );
+    }
+
+    if (
+        id === actor.id &&
+        actor.role !== "owner" &&
+        (input.role_id !== undefined || input.access_scope !== undefined)
+    ) {
+        return NextResponse.json(
+            {
+                error: "تغییر نقش یا محدوده دسترسی حساب خودتان مجاز نیست.",
+            },
+            { status: 403 },
         );
     }
 
@@ -233,6 +247,10 @@ export async function PATCH(request: Request, { params }: RouteContext) {
             Boolean(input.password) ||
             input.is_active === false ||
             input.role_id !== undefined;
+
+        if (sensitiveChange) {
+            revokeUserSessions(id);
+        }
 
         await recordAuditLog({
             actor,

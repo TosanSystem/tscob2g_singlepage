@@ -72,6 +72,8 @@ export async function verifySessionToken(
             firstName: payload.firstName,
             lastName: payload.lastName,
             role,
+            issuedAt:
+                typeof payload.iat === "number" ? payload.iat : undefined,
         };
     } catch {
         return null;

@@ -37,6 +37,7 @@ export type SessionUser = {
     firstName: string;
     lastName: string;
     role: UserRole;
+    issuedAt?: number;
 };
 
 export type AuthActor = SessionUser & {

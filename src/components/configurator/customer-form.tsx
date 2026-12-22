@@ -8,6 +8,7 @@ import { useCallback, useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
 import type { ConfiguratorStep } from "@/components/configurator/configurator-stepper";
+import { GiftBoxPreview } from "@/components/configurator/gift-box-preview";
 import { OrderConfirmationModal } from "@/components/configurator/order-confirmation-modal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -148,7 +149,7 @@ export function CustomerForm({
         <>
             <section
                 id="customer-info"
-                className="mx-auto flex w-full max-w-2xl flex-col gap-5"
+                className="mx-auto flex w-full max-w-5xl flex-col gap-6"
             >
                 <div className="mx-auto max-w-lg text-center">
                     <h2 className="text-xl font-black tracking-tight text-foreground sm:text-2xl">
@@ -160,79 +161,13 @@ export function CustomerForm({
                     </p>
                 </div>
 
-                {/* Compact centered order summary strip */}
-                <div className="flex flex-col gap-3 rounded-2xl bg-muted/40 p-3.5 ring-1 ring-border/70 sm:flex-row sm:items-center sm:justify-between sm:p-4">
-                    <div className="flex min-w-0 items-center gap-3">
-                        <div className="flex items-center -space-x-2 space-x-reverse">
-                            {selectedProducts.slice(0, 4).map((product) => (
-                                <div
-                                    key={product.id}
-                                    title={product.name}
-                                    className="relative size-9 shrink-0 overflow-hidden rounded-lg bg-card ring-2 ring-background shadow-2xs"
-                                >
-                                    {product.image_url ? (
-                                        <Image
-                                            src={product.image_url}
-                                            alt={product.name}
-                                            fill
-                                            sizes="36px"
-                                            className="object-contain p-1"
-                                        />
-                                    ) : (
-                                        <ImageIcon
-                                            size={14}
-                                            className="m-auto mt-2.5 text-muted-foreground"
-                                        />
-                                    )}
-                                </div>
-                            ))}
-                            {selectedProducts.length > 4 && (
-                                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-[11px] font-bold text-primary ring-2 ring-background tabular-nums">
-                                    +
-                                    {formatPersianNumber(
-                                        selectedProducts.length - 4,
-                                    )}
-                                </span>
-                            )}
-                        </div>
-
-                        <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="text-xs font-bold text-foreground">
-                                    {box?.name ?? "جعبه متوسط"} ({box?.code ?? "M"})
-                                </span>
-                                <Badge
-                                    variant="secondary"
-                                    className="text-[10px]"
-                                >
-                                    {grade === "NORMAL"
-                                        ? "استاندارد"
-                                        : BOX_GRADE_LABELS[grade]}
-                                </Badge>
-                            </div>
-                            <p className="mt-0.5 text-[11px] text-muted-foreground tabular-nums">
-                                {formatPersianNumber(selectedProducts.length)}{" "}
-                                محصول انتخاب‌شده
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-2 border-t border-border/60 pt-2.5 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
-                        <span className="text-[11px] text-muted-foreground">
-                            جمع برآوردی
-                        </span>
-                        <span className="text-base font-black text-primary tabular-nums">
-                            {formatToman(totalPrice)}
-                        </span>
-                    </div>
-                </div>
-
-                {/* Centered visitor form */}
-                <form
-                    onSubmit={form.handleSubmit(onSubmit)}
-                    noValidate
-                    className="flex flex-col gap-5 rounded-2xl bg-card p-4 ring-1 ring-border/80 sm:p-6"
-                >
+                <div className="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start">
+                    {/* Visitor form */}
+                    <form
+                        onSubmit={form.handleSubmit(onSubmit)}
+                        noValidate
+                        className="flex flex-col gap-5 rounded-2xl bg-card p-4 ring-1 ring-border/80 sm:p-6"
+                    >
                     <div className="grid gap-4 sm:grid-cols-2">
                         <label className="flex flex-col gap-1.5 text-xs font-semibold">
                             <span>
@@ -457,6 +392,84 @@ export function CustomerForm({
                         </Button>
                     </div>
                 </form>
+
+                    {/* Big live box & contents preview */}
+                    <aside className="flex flex-col gap-4 rounded-2xl bg-muted/35 p-4 ring-1 ring-border/70 sm:p-6 lg:sticky lg:top-20">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <h3 className="text-sm font-bold text-foreground">
+                                    {box?.name ?? "جعبه متوسط"} (
+                                    {box?.code ?? "M"})
+                                </h3>
+                                <Badge
+                                    variant="secondary"
+                                    className="text-[11px]"
+                                >
+                                    {grade === "NORMAL"
+                                        ? "بسته‌بندی استاندارد"
+                                        : BOX_GRADE_LABELS[grade]}
+                                </Badge>
+                            </div>
+
+                            <span className="text-base font-black text-primary tabular-nums sm:text-lg">
+                                {formatToman(totalPrice)}
+                            </span>
+                        </div>
+
+                        <div className="flex items-center justify-center rounded-xl bg-background/70 p-3 ring-1 ring-border/60 sm:p-5">
+                            <GiftBoxPreview
+                                boxCode={box?.code ?? "M"}
+                                boxName={box?.name}
+                                items={slotItems}
+                            />
+                        </div>
+
+                        <div className="flex flex-col gap-2">
+                            <div className="flex items-center justify-between text-xs">
+                                <span className="font-bold text-foreground">
+                                    محتویات جعبه
+                                </span>
+                                <span className="text-muted-foreground tabular-nums">
+                                    {formatPersianNumber(
+                                        selectedProducts.length,
+                                    )}{" "}
+                                    محصول انتخاب‌شده
+                                </span>
+                            </div>
+
+                            {selectedProducts.length > 0 && (
+                                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
+                                    {selectedProducts.map((product) => (
+                                        <div
+                                            key={product.id}
+                                            className="flex items-center gap-2.5 rounded-xl bg-card p-2 ring-1 ring-border/60"
+                                        >
+                                            <div className="relative size-9 shrink-0 overflow-hidden rounded-lg bg-muted/50">
+                                                {product.image_url ? (
+                                                    <Image
+                                                        src={product.image_url}
+                                                        alt={product.name}
+                                                        fill
+                                                        sizes="36px"
+                                                        className="object-contain p-1"
+                                                    />
+                                                ) : (
+                                                    <ImageIcon
+                                                        size={14}
+                                                        className="m-auto mt-2.5 text-muted-foreground"
+                                                    />
+                                                )}
+                                            </div>
+                                            <span className="min-w-0 truncate text-xs font-medium text-foreground">
+                                                {product.name}
+                                            </span>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    </aside>
+                </div>
             </section>
 
             <OrderConfirmationModal

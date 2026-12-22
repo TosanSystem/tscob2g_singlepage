@@ -2,6 +2,7 @@ import "server-only";
 
 import type { audit_logs_severity, Prisma } from "@/../generated/prisma/client";
 import type { AuthActor } from "@/features/auth/types";
+import { getTrustedClientIp } from "@/lib/auth/rate-limit";
 import { prisma } from "@/lib/prisma";
 
 export function getRequestClientMeta(request?: Request): {
@@ -12,10 +13,8 @@ export function getRequestClientMeta(request?: Request): {
         return { ipAddress: null, userAgent: null };
     }
 
-    const forwardedFor = request.headers.get("x-forwarded-for");
-    const firstIp = forwardedFor?.split(",")[0]?.trim();
-    const realIp = request.headers.get("x-real-ip")?.trim();
-    const ipAddress = (firstIp || realIp || "").slice(0, 64) || null;
+    const trustedIp = getTrustedClientIp(request);
+    const ipAddress = trustedIp === "unknown" ? null : trustedIp;
     const userAgent =
         request.headers.get("user-agent")?.trim().slice(0, 300) || null;
 

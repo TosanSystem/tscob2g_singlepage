@@ -96,6 +96,10 @@ const ITEMS_COLUMNS: SheetColumnConfig[] = [
     { key: "submittedAt", width: 18, header: "تاریخ ثبت" },
 ];
 
+function sanitizeExcelString(value: string): string {
+    return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+}
+
 function applySheetHeaderBanner(
     sheet: ExcelJS.Worksheet,
     lastColLetter: string,
@@ -476,18 +480,21 @@ export async function buildRequestsExcelBuffer({
             const itemsSummary =
                 req.items.length > 0
                     ? req.items
-                          .map(
-                              (item) =>
+                          .map((item) =>
+                              sanitizeExcelString(
                                   `• ${item.product_name_snapshot} (${item.sku_snapshot})`,
+                              ),
                           )
                           .join("\n")
                     : "—";
 
             const visitorReqText = canReadVisitorRequests
                 ? req.visitor_requests.length > 0
-                    ? req.visitor_requests
-                          .map(resolveVisitorRequestLabel)
-                          .join("، ")
+                    ? sanitizeExcelString(
+                          req.visitor_requests
+                              .map(resolveVisitorRequestLabel)
+                              .join("، "),
+                      )
                     : "—"
                 : "محدودشده";
 
@@ -495,12 +502,20 @@ export async function buildRequestsExcelBuffer({
 
             row.values = [
                 idx + 1,
-                req.tracking_code,
+                sanitizeExcelString(req.tracking_code),
                 canReadStatus ? GIFT_STATUS_META[req.status].label : "محدودشده",
-                canReadContactName ? req.contact_name : "محدودشده",
-                canReadJobTitle ? req.contact_job_title || "—" : "محدودشده",
-                canReadPhone ? req.contact_phone : "محدودشده",
-                canReadCompany ? req.company_name_snapshot : "محدودشده",
+                canReadContactName
+                    ? sanitizeExcelString(req.contact_name)
+                    : "محدودشده",
+                canReadJobTitle
+                    ? sanitizeExcelString(req.contact_job_title || "—")
+                    : "محدودشده",
+                canReadPhone
+                    ? sanitizeExcelString(req.contact_phone)
+                    : "محدودشده",
+                canReadCompany
+                    ? sanitizeExcelString(req.company_name_snapshot)
+                    : "محدودشده",
                 canReadBoxSize
                     ? `${req.box_sizes.name} (${req.box_sizes.code})`
                     : "محدودشده",
@@ -512,7 +527,9 @@ export async function buildRequestsExcelBuffer({
                 req.box_price_snapshot ?? 0,
                 req.total_price_snapshot ?? 0,
                 visitorReqText,
-                canReadNotes ? req.customer_notes || "—" : "محدودشده",
+                canReadNotes
+                    ? sanitizeExcelString(req.customer_notes || "—")
+                    : "محدودشده",
                 formatPersianDateTime(req.submitted_at),
             ];
 
@@ -669,15 +686,19 @@ export async function buildRequestsExcelBuffer({
 
             row.values = [
                 idx + 1,
-                req.tracking_code,
+                sanitizeExcelString(req.tracking_code),
                 canReadStatus ? GIFT_STATUS_META[req.status].label : "محدودشده",
-                canReadCompany ? req.company_name_snapshot : "محدودشده",
-                canReadContactName ? req.contact_name : "محدودشده",
+                canReadCompany
+                    ? sanitizeExcelString(req.company_name_snapshot)
+                    : "محدودشده",
+                canReadContactName
+                    ? sanitizeExcelString(req.contact_name)
+                    : "محدودشده",
                 canReadBoxSize
                     ? `${req.box_sizes.code} — ${BOX_GRADE_LABELS[req.box_grade] ?? req.box_grade}`
                     : "محدودشده",
-                item.product_name_snapshot,
-                item.sku_snapshot,
+                sanitizeExcelString(item.product_name_snapshot),
+                sanitizeExcelString(item.sku_snapshot),
                 item.quantity,
                 item.unit_price_snapshot,
                 formatPersianDateTime(req.submitted_at),

@@ -135,6 +135,24 @@ export async function POST(request: Request) {
 
         const uniquePermissionIds = Array.from(new Set(input.permissionIds));
 
+        if (actor.role !== "owner" && uniquePermissionIds.length > 0) {
+            const requestedPerms = await prisma.permissions.findMany({
+                where: { id: { in: uniquePermissionIds } },
+                select: { code: true },
+            });
+            const missingPerm = requestedPerms.find(
+                (perm) => !actor.permissions.includes(perm.code),
+            );
+            if (missingPerm) {
+                return NextResponse.json(
+                    {
+                        error: `شما مجاز به اعطای دسترسی «${missingPerm.code}» که خودتان ندارید نیستید.`,
+                    },
+                    { status: 403 },
+                );
+            }
+        }
+
         const created = await prisma.roles.create({
             data: {
                 name: normalizedName,

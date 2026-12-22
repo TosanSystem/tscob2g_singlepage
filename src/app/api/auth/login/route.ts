@@ -8,23 +8,13 @@ import { DUMMY_PASSWORD_HASH, verifyPassword } from "@/lib/auth/password";
 import {
     checkLoginRateLimit,
     clearLoginAttempts,
+    getTrustedClientIp,
     recordFailedLogin,
 } from "@/lib/auth/rate-limit";
 import { setSessionCookie } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
 
 export const runtime = "nodejs";
-
-function getClientIp(request: Request): string {
-    const forwardedFor = request.headers.get("x-forwarded-for");
-    if (forwardedFor) {
-        const firstIp = forwardedFor.split(",")[0]?.trim();
-        if (firstIp) return firstIp;
-    }
-
-    const realIp = request.headers.get("x-real-ip")?.trim();
-    return realIp || "unknown";
-}
 
 export async function POST(request: Request) {
     let body: unknown;
@@ -51,8 +41,9 @@ export async function POST(request: Request) {
     }
 
     const input = parsed.data;
-    const rateLimitKey = `${getClientIp(request)}:${input.username.toLowerCase()}`;
-    const rateStatus = checkLoginRateLimit(rateLimitKey);
+    const normalizedUsername = input.username.toLowerCase();
+    const rateLimitKey = `${getTrustedClientIp(request)}:${normalizedUsername}`;
+    const rateStatus = checkLoginRateLimit(rateLimitKey, normalizedUsername);
 
     if (!rateStatus.allowed) {
         await recordAuditLog({
@@ -104,7 +95,7 @@ export async function POST(request: Request) {
         );
 
         if (!user || !user.is_active || !passwordMatches) {
-            recordFailedLogin(rateLimitKey);
+            recordFailedLogin(rateLimitKey, normalizedUsername);
 
             await recordAuditLog({
                 actorUserId: user?.id ?? null,
@@ -182,7 +173,7 @@ export async function POST(request: Request) {
             );
         }
 
-        clearLoginAttempts(rateLimitKey);
+        clearLoginAttempts(rateLimitKey, normalizedUsername);
 
         const sessionUser: SessionUser = {
             id: user.id,

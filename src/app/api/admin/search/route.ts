@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import {
     buildGiftRequestScopeWhere,
+    canReadAttribute,
     getAuthenticatedActor,
     hasPermission,
 } from "@/lib/auth/access-control";
@@ -33,21 +34,39 @@ export async function GET(request: Request) {
         return NextResponse.json({ results: [] });
     }
 
+    const canReadContactName = canReadAttribute(
+        actor,
+        "gift_requests",
+        "contact_name",
+    );
+    const canReadCompany = canReadAttribute(
+        actor,
+        "gift_requests",
+        "company_name_snapshot",
+    );
+    const canReadStatus = canReadAttribute(actor, "gift_requests", "status");
+    const canReadBoxSize = canReadAttribute(
+        actor,
+        "gift_requests",
+        "box_size_id",
+    );
+
+    const searchOr: Array<Record<string, { contains: string }>> = [
+        { tracking_code: { contains: query } },
+    ];
+    if (canReadContactName) {
+        searchOr.push({ contact_name: { contains: query } });
+    }
+    if (canReadCompany) {
+        searchOr.push({ company_name_snapshot: { contains: query } });
+    }
+
     try {
         const scopeWhere = buildGiftRequestScopeWhere(actor);
 
-        const results = await prisma.gift_requests.findMany({
+        const rawResults = await prisma.gift_requests.findMany({
             where: {
-                AND: [
-                    scopeWhere,
-                    {
-                        OR: [
-                            { tracking_code: { contains: query } },
-                            { contact_name: { contains: query } },
-                            { company_name_snapshot: { contains: query } },
-                        ],
-                    },
-                ],
+                AND: [scopeWhere, { OR: searchOr }],
             },
             select: {
                 id: true,
@@ -66,6 +85,20 @@ export async function GET(request: Request) {
             orderBy: { submitted_at: "desc" },
             take: 8,
         });
+
+        const results = rawResults.map((row) => ({
+            id: row.id,
+            tracking_code: row.tracking_code,
+            contact_name: canReadContactName ? row.contact_name : "محدودشده",
+            company_name_snapshot: canReadCompany
+                ? row.company_name_snapshot
+                : "محدودشده",
+            status: canReadStatus ? row.status : "AWAITING_CONFIRMATION",
+            submitted_at: row.submitted_at,
+            box_sizes: canReadBoxSize
+                ? row.box_sizes
+                : { code: "—", name: "محدودشده" },
+        }));
 
         return NextResponse.json(
             { results },

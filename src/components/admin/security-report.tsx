@@ -62,7 +62,8 @@ import {
 const PAGE_SIZE = 15;
 
 function escapeCsvCell(value: string): string {
-    return `"${value.replaceAll('"', '""')}"`;
+    const neutralized = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+    return `"${neutralized.replaceAll('"', '""')}"`;
 }
 
 export function SecurityReport({
